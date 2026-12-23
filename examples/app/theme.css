@@ -2,7 +2,7 @@
    Everything the eight screens share is in this file: a product changes about this much. */
 @import url('../fonts/hanken-grotesk.css');
 :root {
-  --font: 'Hanken Grotesk', system-ui, sans-serif;
+  --font: 'Hanken Grotesk', 'Hanken Grotesk stand-in', system-ui, sans-serif;
   --frame: #0c1411;
   --bg: light-dark(#f3f6f3, #0c1411);
   --surface: light-dark(#fff, #151e1a);
@@ -243,7 +243,7 @@ body {
   .a-tools,
   .a-board,
   .a-body {
-    padding-inline: 18px;
+    padding-inline: 16px;
   }
   .a-head h1 {
     font-size: 27px;

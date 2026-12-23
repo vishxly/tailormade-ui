@@ -25,13 +25,9 @@ export function announce(text) {
 
 // state(box, { title, text, action, onAction }): empty, no match, error or no access, with a way forward
 export function state(box, { title, text, action, onAction }) {
-  box.replaceChildren(
-    el('h2', { textContent: title }),
-    el('p', { textContent: text }),
-    action
-      ? el('button', { type: 'button', className: 'a-btn u-press', textContent: action, onclick: onAction })
-      : null,
-  );
+  box.replaceChildren(el('h2', { textContent: title }), el('p', { textContent: text }));
+  if (action)
+    box.append(el('button', { type: 'button', className: 'a-btn u-press', textContent: action, onclick: onAction }));
   box.classList.add('a-state');
   return box;
 }
@@ -516,7 +512,8 @@ export function menu(button, items, { signal, context = false } = {}) {
               'button',
               {
                 type: 'button',
-                role: 'menuitem',
+                role: i.checked == null ? 'menuitem' : 'menuitemradio', // { checked: true or false } for a choice: the present one gets a tick
+                'aria-checked': i.checked == null ? null : String(i.checked),
                 tabIndex: -1,
                 className: i.danger ? 'danger' : '',
                 disabled: i.disabled,
@@ -538,9 +535,7 @@ export function menu(button, items, { signal, context = false } = {}) {
     );
     pop.showPopover();
     place(pop, at);
-    live()
-      .at(last ? -1 : 0)
-      ?.focus();
+    (pop.querySelector('[aria-checked=true]') || live().at(last ? -1 : 0))?.focus();
   };
   if (context)
     button.addEventListener(

@@ -93,6 +93,11 @@ This is what people look at longest, and where most attempts fail. Build it as H
 - **It is cropped on purpose,** full width of the column, its top 40-50% inside the first screen. The live part is in that half.
 - If visitors can use it, better still.
 
+A drawn screen looks real when it is *simplified in words, not in structure*: the whole layout in quiet greys, three to seven real texts where the story is,
+plain lines for the rest at the edges. The window fills at least two thirds of its stage and runs off one edge; a small window floating with air
+on four sides looks pasted in. One thing happens in it, with a cause you can see, and the picture that stands still tells the story too.
+Real pictures of a real product beat all of this if there are any.
+
 ## 7. Small scenes instead of icon cards
 
 Each feature gets a picture 200-240px high in a well: one object from the product, in one state, making the point without the

@@ -12,6 +12,7 @@
     page: [],
     fit: [],
     look: [],
+    craft: [],
   };
   // Set window.checkMarks = [] first to get the elements too, for example to draw a mark on each: { kind, e, text }
   const mark = (kind, e, text) => window.checkMarks?.push({ kind, e, text });
@@ -412,6 +413,65 @@
     )
       boxed.push(e);
   }
+  // Clutter: what a tidy screen would leave out until it is needed
+  for (const e of all) {
+    const s = getComputedStyle(e),
+      down = /auto|scroll/.test(s.overflowY) && e.scrollHeight > e.clientHeight + 1,
+      over = /auto|scroll/.test(s.overflowX) && e.scrollWidth > e.clientWidth + 1,
+      bar = down
+        ? e.offsetWidth - e.clientWidth - parseFloat(s.borderLeftWidth) - parseFloat(s.borderRightWidth)
+        : over
+          ? e.offsetHeight - e.clientHeight - parseFloat(s.borderTopWidth) - parseFloat(s.borderBottomWidth)
+          : 0;
+    if (e !== root && e !== document.body && bar > 12) sign(`Wide grey scrollbar, ${Math.round(bar)}px`, e);
+  }
+  const words = {};
+  for (const e of document.querySelectorAll('button,a[href],[role=button]')) {
+    const t = e.innerText?.trim();
+    const cell = e.closest('td,[role=gridcell]');
+    if (
+      t &&
+      /\p{L}/u.test(t) &&
+      t.length < 24 &&
+      shown(e) &&
+      (!cell ||
+        [...cell.parentElement.children].findIndex(c => c.innerText.trim()) <
+          [...cell.parentElement.children].indexOf(cell)) &&
+      !e.closest('nav,th,[role=rowheader],[role=tablist],[aria-hidden=true]')
+    )
+      (words[t] ??= []).push(e);
+  }
+  for (const [t, same] of Object.entries(words))
+    if (same.length > 4)
+      sign(`"${t}" is printed ${same.length} times. Show it when a row is pointed at or focused`, same[0]);
+  const hues = new Map();
+  for (const e of all) {
+    if (e.closest('svg,canvas,video,img,figure,[role=img]')) continue;
+    const s = getComputedStyle(e);
+    for (const c of [
+      s.backgroundColor,
+      hasText(e) ? s.color : '',
+      s.borderTopWidth !== '0px' ? s.borderTopColor : '',
+    ]) {
+      const h = c && tint(c);
+      if (h != null && c !== '') hues.set(Math.round(h / 36) % 10, e);
+    }
+  }
+  if (hues.size > 4)
+    sign(
+      `${hues.size} different colours. Keep one for actions and those that report a status`,
+      [...hues.values()].at(-1),
+    );
+  for (const e of document.querySelectorAll(
+    'button,a[href],input,select,[role=button],[role=menu],[role=tab],[popover]',
+  )) {
+    const s = getComputedStyle(e),
+      ms = s.transitionDuration.split(',').map(t => parseFloat(t) * 1000);
+    if (Math.max(...ms) > 0 && s.transitionProperty === 'all') sign('Every property is animated (transition: all)', e);
+    else if (Math.max(...ms) > 400) sign(`Slow to answer, ${Math.max(...ms)}ms`, e);
+    if (Math.max(...ms) > 0 && /ease-in(?!-)|cubic-bezier\(0\.42, 0, 1, 1\)/.test(s.transitionTimingFunction))
+      sign('Starts slowly (ease-in)', e);
+  }
   const deep = boxed.filter(e => boxed.some(p => p !== e && p.contains(e)));
   if (deep.length > 2) sign(`${deep.length} boxes inside boxes`, deep[0]);
   const eyebrows = [...document.querySelectorAll('h1,h2,h3')]
@@ -438,6 +498,143 @@
       new Set([...e.children].map(c => Math.round(c.getBoundingClientRect().top))).size === 1
     )
       sign('Three equal icon cards', e);
+
+  // Craft: small misses that read as mistakes. Measured, so each names its number
+  const fine = (t, e) => out.craft.push(`${t}: ${id(e)}`),
+    firstLine = e => {
+      const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+      for (let n; (n = w.nextNode());) {
+        if (!n.data.trim() || !shown(n.parentElement) || n.parentElement.closest('svg,select,option')) continue;
+        if (/center|right|end/.test(getComputedStyle(n.parentElement).textAlign)) return; // where it starts is chance
+        const r = document.createRange();
+        r.selectNodeContents(n);
+        return r.getClientRects()[0];
+      }
+    };
+  const faces = {};
+  for (const f of document.fonts) (faces[f.family.replace(/["']/g, '')] ??= []).push(f);
+  const used = new Set();
+  for (const e of all.filter(hasText)) {
+    if (e.closest('svg,[aria-hidden=true]')) continue;
+    const s = getComputedStyle(e),
+      px = parseFloat(s.fontSize),
+      own = faces[s.fontFamily.split(',')[0].replace(/["']/g, '').trim()],
+      tall = parseFloat(s.lineHeight) / px;
+    if (own) {
+      const most = Math.max(...own.map(f => +f.weight.replace('normal', 400).replace('bold', 700).split(' ').at(-1)));
+      const key = s.fontFamily + s.fontWeight + s.fontStyle;
+      if (!used.has(key)) {
+        used.add(key);
+        if (+s.fontWeight >= 600 && most < 600) fine(`Bold faked by the browser, only ${most} is loaded`, e);
+        if (s.fontStyle === 'italic' && !own.some(f => f.style !== 'normal'))
+          fine('Slanted by the browser, no italic is loaded', e);
+      }
+    }
+    if (+s.fontWeight < 400 && px < 18) fine(`Thin letters at ${px}px (weight ${s.fontWeight})`, e);
+    const text = e.textContent.trim();
+    if (text.length < 120 || e.children.length > 6) continue;
+    const r = document.createRange();
+    r.selectNodeContents(e);
+    const lines = new Set([...r.getClientRects()].map(b => Math.round(b.bottom / (px * 0.6)))).size;
+    if (lines < 3) continue;
+    if (text.length / lines > 95)
+      fine(`Lines of about ${Math.round(text.length / lines)} letters, aim for 60 to 75`, e);
+    if (tall < 1.3) fine(`${lines} lines set tight (${tall.toFixed(2)}), aim for 1.4 or more`, e);
+    if (s.textAlign === 'justify') fine('Stretched lines (text-align: justify)', e);
+  }
+  if (innerWidth < 600 && matchMedia('(pointer: coarse)').matches)
+    for (const e of document.querySelectorAll('input,textarea,select'))
+      if (
+        shown(e) &&
+        !/^(checkbox|radio|range|color|file|button|submit)$/.test(e.type) &&
+        parseFloat(getComputedStyle(e).fontSize) < 16
+      )
+        fine(`iPhones zoom the page at a field of ${getComputedStyle(e).fontSize}, needs 16px`, e);
+  // Neighbours that stand under one another and start 1 to 3px apart, and gaps in a row of equals that differ by as little
+  const edged = s =>
+    s.backgroundColor !== 'rgba(0, 0, 0, 0)' || (s.borderLeftWidth !== '0px' && s.borderLeftStyle !== 'none');
+  const starts = e => {
+    const s = getComputedStyle(e),
+      l =
+        /^(center|right|end|-webkit-center)$/.test(s.textAlign) || /center|end/.test(s.justifyContent)
+          ? null
+          : firstLine(e);
+    return [
+      edged(s) || e.matches('img,video,input,textarea,select') ? e.getBoundingClientRect().left : null,
+      l ? l.left : null,
+    ].filter(x => x != null);
+  };
+  for (const box of all) {
+    if (box.closest('svg,[aria-hidden=true]')) continue;
+    let turned = false;
+    for (let p = box; p && !turned; p = p.parentElement)
+      turned = getComputedStyle(p).transform !== 'none' || getComputedStyle(p).rotate !== 'none';
+    const own = getComputedStyle(box);
+    if (
+      turned ||
+      /center|end/.test(own.justifyItems) ||
+      (/flex/.test(own.display) && own.flexWrap !== 'nowrap') ||
+      (/flex/.test(own.display) && /column/.test(own.flexDirection) && /center|end/.test(own.alignItems))
+    )
+      continue; // turned, centred or wrapped on purpose
+    const kids = [...box.children].filter(
+      k =>
+        shown(k) &&
+        !/absolute|fixed/.test(getComputedStyle(k).position) &&
+        getComputedStyle(k).transform === 'none' &&
+        !k.matches('svg,br'),
+    );
+    if (kids.length < 2 || kids.length > 60) continue;
+    for (let i = 1; i < kids.length; i++) {
+      const a = kids[i - 1],
+        b = kids[i];
+      if (b.getBoundingClientRect().top < a.getBoundingClientRect().bottom - 1) continue;
+      const d = starts(a).flatMap(x => starts(b).map(y => Math.abs(x - y)));
+      const miss = Math.min(...d);
+      if (d.length && miss > 0.9 && miss < 3.6) fine(`Starts ${miss.toFixed(1)}px off the line above it`, b);
+    }
+    if (kids.length > 3 && kids.every(k => k.className === kids[0].className && k.tagName === kids[0].tagName)) {
+      const r = kids.map(k => k.getBoundingClientRect()),
+        down = r.every((x, i) => !i || x.top >= r[i - 1].bottom - 0.5),
+        across = r.every((x, i) => !i || x.left >= r[i - 1].right - 0.5);
+      if (down || across) {
+        const g = r.slice(1).map((x, i) => (down ? x.top - r[i].bottom : x.left - r[i].right)),
+          usual = [...g].sort((a, b) => a - b)[g.length >> 1],
+          odd = g.findIndex(x => Math.abs(x - usual) > 0.9 && Math.abs(x - usual) < 3.6);
+        if (odd >= 0) fine(`Gap of ${g[odd].toFixed(1)}px where the others are ${usual.toFixed(1)}px`, kids[odd + 1]);
+      }
+    }
+  }
+  for (const b of document.querySelectorAll('button,a[href]')) {
+    const icon = b.querySelector('svg,img');
+    if (!icon || !shown(b) || b.innerText?.trim() || b.childElementCount > 1) continue;
+    const x = b.getBoundingClientRect(),
+      y = icon.getBoundingClientRect();
+    if (x.width > 64 || y.width > x.width) continue;
+    const off =
+      Math.max(Math.abs(x.left + x.right - y.left - y.right), Math.abs(x.top + x.bottom - y.top - y.bottom)) / 2;
+    if (off > 1.4 && off < 12) fine(`Icon sits ${off.toFixed(1)}px off the middle of its button`, b);
+  }
+  for (const e of boxed) {
+    const p = e.parentElement,
+      a = getComputedStyle(p),
+      o = parseFloat(a.borderTopLeftRadius),
+      i = parseFloat(getComputedStyle(e).borderTopLeftRadius),
+      x = p.getBoundingClientRect(),
+      y = e.getBoundingClientRect(),
+      gap = y.left - x.left;
+    if (
+      boxed.includes(p) &&
+      gap > 1 &&
+      gap <= 16 &&
+      Math.abs(gap - (y.top - x.top)) < 2 &&
+      i > Math.max(2, o - gap) + 2.5
+    )
+      fine(
+        `Corner of ${i}px inside one of ${o}px, ${Math.round(gap)}px in: ${Math.max(2, Math.round(o - gap))}px would run even`,
+        e,
+      );
+  }
 
   const heads = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')]
     .filter(e => e.checkVisibility({ visibilityProperty: true }))

@@ -14,7 +14,7 @@ description: >-
   bugs that change nothing people see.
 license: MIT
 metadata:
-  version: "0.11.0"
+  version: "0.12.0"
 ---
 
 # Tailormade UI
@@ -70,15 +70,21 @@ to find one idea in the subject that carries a real fact, and how far to take it
 For a new look or any theme work also read `references/foundations.md` (colour, type, spacing, density, depth, dark mode). `scripts/palette.mjs`
 turns one brand colour into a full light and dark set with safe contrast.
 
-Almost every build also needs these two:
+Almost every build also needs these:
 
 - `references/motion.md` when adding or changing anything interactive: micro-interactions from a tick
   to a page change, with timing. Working code is in `assets/micro.css` and `assets/micro.js`.
+- `references/quiet.md` for every app or work screen, once it works: what to take away, what to show only on demand, how few colours,
+  boxes and words are enough, thin scrollbars. This is what separates a clean screen from a complete one.
+- `references/states.md` whenever data is loaded, saved or missing: what the screen shows when it is not full, and what happens when things fail.
 - `references/details.md` for the last pass: the optical, text and behaviour details people feel but
   cannot name.
 
 And when they apply:
 
+- `references/platform.md` before writing script or CSS for windows, menus, themes, scrolling, type or phone screens: what the browser already does.
+- `references/words.md` when you write or review texts, errors and questions, and for anything about money, consent or cancelling.
+- `references/feel.md` when something is dragged, swiped, held or toggled quickly, when a page jumps while it loads, or when asked to review motion.
 - `references/clean.md` for a software or developer product page that should look clean, precise and modern ("like Linear,
   Vercel, Stripe, Aceternity"). Surfaces and buttons in `assets/clean.css`.
 - `references/pieces.md` when a page needs movement or a special part (moving cards, turning words, a sticky story, a dock, a
@@ -142,7 +148,7 @@ Test: swap in a competitor's name. If the page still fits, it is not yet designe
 4. **States and behaviour:** hover, focus, active, disabled, loading, empty, error, keyboard. Then
    motion (`motion.md`): list the moments that need feedback, build those, leave the rest still.
 5. **Responsive:** rethink the layout at phone width rather than only stacking it.
-6. **Detail pass** with `details.md`, then remove one thing that is not earning its place.
+6. **Take-away pass** (`quiet.md`) on work screens, then the **detail pass** with `details.md`.
 7. **Look at it** (section 6).
 
 Use the stack and libraries already there. Do not add a UI library, font or icon set to an existing
@@ -171,6 +177,7 @@ again, write down the three weakest things, fix them, and do it once more. Ask:
 
 - At a quarter of the size, what comes first? Is it what this person needs first?
 - How many buttons are filled? Each should be something to do now, and the row should show why.
+- How many colours, boxes and repeated words are there without touching anything? Compare with the limits in `quiet.md`.
 - How many texts end in "…"? A name, time, phone number or status never should.
 - Does the same fact look the same in every place it appears?
 - After an action, does the change show where the person is looking?
@@ -178,6 +185,13 @@ again, write down the three weakest things, fix them, and do it once more. Ask:
 - With the name covered, could this belong to anyone else?
 
 If you could not run the screen, say so plainly.
+
+**What the user corrects is worth keeping.** When they change or reject a design decision, offer to write it down as one strict line with its reason in the project's
+`DESIGN.md` (value, token or component, no "prefer"), and to name that file in their `CLAUDE.md` or `AGENTS.md`. Write only what they said; if a script can check it, propose the
+check instead. Read `DESIGN.md` before you start, if there is one.
+
+**When the direction is open**, build two or three really different versions of the deciding part on one page, with a switch, and let them choose. Different means another
+layout or idea, not another colour. Delete the page afterwards.
 
 ## 7. When asked to review
 

@@ -6,7 +6,7 @@ A design skill for Claude Code and other coding agents. It designs and builds **
 schedules, forms, reports, AI chat) that work with a keyboard, on a phone, with no data and with far too much, and **websites**
 that look made for their subject.
 
-> **Beta, version 0.11.** Tested in Chrome and Edge. Not yet tested in Safari, in Firefox, on real phones or with a screen
+> **Beta, version 0.12.** Tested in Chrome and Edge. Not yet tested in Safari, in Firefox, on real phones or with a screen
 > reader. Found a fault? Please open an issue with the page and a picture.
 
 | [![Halo, a speaker you can see through](site/pictures/show-halo.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/halo.html) | [![Northwire, payments](site/pictures/show-northwire.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/northwire.html) |
@@ -130,7 +130,12 @@ and film need photographs or an artist. Results vary with the model and the brie
 | `references/match.md` | Matching a link or screenshot with your own content, and what must stay out |
 | `references/chat.md` | Chat with an assistant that people can trust and stop |
 | `references/components.md` | Buttons and inputs up to Kanban, calendar, Gantt and AI chat |
+| `references/states.md` | Everything a screen can be besides full: empty, failing, out of date, offline, finished |
+| `references/words.md` | Buttons, errors, questions, and honest choices about money and consent |
+| `references/platform.md` | What the browser already does, so you write less script |
+| `references/quiet.md` | The take-away pass: what a clean work screen leaves out, and what waits until it is needed |
 | `references/motion.md` | Micro-interactions and animation, with timings |
+| `references/feel.md` | Gestures, interruptions, pages that jump while loading, and content that breaks layouts |
 | `references/showpiece.md` | Signature effects, light, materials, tactile controls |
 | `references/libraries.md` | Choosing and restyling shadcn/ui, Radix, Sonner and others |
 | `references/foundations.md` | Colour, type, spacing, depth, dark mode |

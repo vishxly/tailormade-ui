@@ -36,7 +36,6 @@ export async function openBrowser(name = 'page-check') {
       '--no-first-run',
       '--no-default-browser-check',
       '--disable-extensions',
-      '--hide-scrollbars',
       'about:blank',
     ],
     { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] },

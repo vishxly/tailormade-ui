@@ -140,7 +140,11 @@ try {
       });
   const visit = async (u, settle = 700) => {
     const loaded = new Promise(r => on.set('Page.loadEventFired', r));
-    const nav = await send('Page.navigate', { url: u });
+    let nav = await send('Page.navigate', { url: u });
+    if (/ABORTED/.test(nav.errorText)) {
+      await wait(600); // the page before was still going somewhere
+      nav = await send('Page.navigate', { url: u });
+    }
     if (nav.errorText) throw new Error(`${u}: ${nav.errorText}`);
     await Promise.race([loaded, wait(15000)]);
     await wait(settle);
@@ -171,6 +175,7 @@ try {
         page: 'page',
         fit: 'text-fit',
         look: 'generic-look',
+        craft: 'craft',
       },
       say = {
         unknown: 'Text over an image or see-through layer: ',
@@ -179,7 +184,7 @@ try {
     for (const [k, v] of Object.entries(r))
       for (const t of v.first)
         add(
-          /unknown|fit|look/.test(k) ? 'LOOK' : 'FAIL',
+          /unknown|fit|look|craft/.test(k) ? 'LOOK' : 'FAIL',
           /^Colour alone/.test(t) ? 'colour-only' : rule[k] || 'check-by-eye',
           (say[k] || '') + t,
           at,
@@ -217,6 +222,34 @@ try {
   await visit(url);
   for (const t of (await run(base)).page.first)
     if (/^Sideways/.test(t)) add('FAIL', 'reflow', `${t} (320 wide is the same as 400% zoom)`, at);
+  // A phone on its side: nothing may cover most of what is left. Then lines, words and letters set wider, as readers may do (WCAG 1.4.12)
+  at = 'phone on its side';
+  await size(812, 375);
+  await visit(url);
+  for (const t of (await run(base)).page.first) if (/^Sideways/.test(t)) add('FAIL', 'reflow', t, at);
+  const covered =
+    await run(`(() => { scrollTo(0, 600); let h = 0; for (const e of document.querySelectorAll('body *')) { const s = getComputedStyle(e), r = e.getBoundingClientRect();
+    if (/fixed|sticky/.test(s.position) && !e.matches('dialog,[popover]') && !e.parentElement.closest('[data-seen]') && s.pointerEvents !== 'none' && r.width > innerWidth * .6 && r.height > 8 && r.height < innerHeight * .95 && (r.top < 4 || r.bottom > innerHeight - 4) && r.bottom > 0 && r.top < innerHeight) { e.dataset.seen = 1; h += r.height; } }
+    return h / innerHeight; })()`);
+  if (covered > 0.4)
+    add(
+      'LOOK',
+      'fit-height',
+      `Fixed bars take ${Math.round(covered * 100)}% of the height. Let them scroll away when it is low`,
+      at,
+    );
+  at = 'wider text';
+  await size(390, 844);
+  await visit(url);
+  const before = new Set((await run(base)).overlap.first);
+  await run(
+    `document.head.append(Object.assign(document.createElement('style'), { textContent: '* { line-height: 1.5 !important; letter-spacing: .12em !important; word-spacing: .16em !important } p { margin-bottom: 2em !important }' }))`,
+  );
+  await wait(200);
+  const wider = await run(base);
+  for (const t of wider.overlap.first)
+    if (!before.has(t)) add('LOOK', 'text-spacing', `Text over text when letters are set wider: ${t}`, at);
+  for (const t of wider.page.first) if (/^Sideways/.test(t)) add('LOOK', 'text-spacing', t, at);
   // A common small phone, and one step to either side of every width where the page's own styles change
   const turns = await run(
     `(() => {
@@ -231,6 +264,7 @@ try {
                     all.add(v + 1);
                   }
                 }
+              if (r.containerQuery && /width|inline-size/.test(r.containerQuery)) for (const v of [480, 600, 700, 800, 900, 1000, 1150, 1300]) all.add(v); // parts that follow their own width: walk through
               if (r.cssRules) dig(r.cssRules);
             }
           };
@@ -243,7 +277,7 @@ try {
         return [...all]
           .filter(v => ![390, 820, 1440].includes(v))
           .sort((a, b) => a - b)
-          .slice(0, 14);
+          .slice(0, 18);
       })()`,
   );
   for (const w of [...new Set([360, ...turns])]) {
@@ -342,7 +376,10 @@ try {
               );
             };
           const ring =
-            look(e) || (e.parentElement && e.parentElement.matches(':has(:focus-visible)') && look(e.parentElement));
+            look(e) ||
+            [e.parentElement, e.parentElement?.parentElement, e.parentElement?.parentElement?.parentElement].some(
+              p => p && p !== document.body && p.offsetHeight < 400 && p.matches(':has(:focus-visible)') && look(p),
+            );
           const x = Math.min(innerWidth - 1, Math.max(0, r.x + r.width / 2)),
             y = Math.min(innerHeight - 1, Math.max(0, r.y + r.height / 2)),
             top = document.elementFromPoint(x, y),
@@ -391,14 +428,18 @@ try {
               clip: { x: Math.max(0, x), y: Math.max(0, y), width, height, scale: 1 },
             })
           ).data;
-      const on = await look(),
-        still = on === (await look());
-      await run('__f.blur()');
-      await wait(40);
-      const off = await look();
-      await run('__f.focus({ preventScroll: true })');
-      await wait(40);
-      f.ring = still && on !== off && on === (await look()); // it must come back with the focus, or something else on the page moved
+      for (const pause of [0, 400]) {
+        await wait(pause); // a heavy page may still be drawing: look again before saying so
+        const on = await look(),
+          still = on === (await look());
+        await run('__f.blur()');
+        await wait(40);
+        const off = await look();
+        await run('__f.focus({ preventScroll: true })');
+        await wait(40);
+        f.ring = still && on !== off && on === (await look()); // it must come back with the focus, or something else on the page moved
+        if (f.ring) break;
+      }
     }
     if (!f.ring) add('FAIL', 'focus-ring', `${f.id} shows no focus ring`, at);
     if (f.off) {
@@ -804,7 +845,7 @@ try {
   const words = `(document.body.innerText.trim() + [...document.querySelectorAll('input,select,textarea')].map(e => e.value).join('|'))`,
     normal = {},
     count =
-      '[...document.querySelectorAll("a[href],button,input,select")].filter(e => e.checkVisibility() && !e.closest("tr,li,[role=row]")).length',
+      '[...document.querySelectorAll("a[href],button,input,select")].filter(e => e.checkVisibility() && !e.closest("tr,li,[role=row]") && (e.closest("nav,header,aside,form") || [...e.parentElement.children].filter(x => x.tagName === e.tagName && x.className === e.className).length < 4)).length',
     full = {}; // rows may go, the frame may not
   if (states.length)
     for (const [name, w, h] of [
@@ -867,7 +908,47 @@ try {
       await shot(`${s}-${name}`);
     }
 
-  // 7. Reduced motion and weight
+  // 7. What jumps while the page arrives on a slow line, with nothing saved from before
+  await media('light');
+  const { identifier } = await send('Page.addScriptToEvaluateOnNewDocument', {
+    source: `window.__moved = []; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput)
+      for (const s of e.sources) { const n = s.node?.nodeType === 1 ? s.node : s.node?.parentElement;
+        if (n) __moved.push([Math.round(Math.hypot(s.currentRect.x - s.previousRect.x, s.currentRect.y - s.previousRect.y)), e.value,
+          '<' + n.tagName.toLowerCase() + '> ' + (n.innerText || n.className || '').toString().trim().slice(0, 40)]); } }).observe({ type: 'layout-shift', buffered: true });`,
+  });
+  await send('Network.setCacheDisabled', { cacheDisabled: true });
+  await send('Network.emulateNetworkConditions', {
+    offline: false,
+    latency: 150,
+    downloadThroughput: 400000,
+    uploadThroughput: 90000,
+  });
+  for (const [name, w, h] of [
+    ['phone', 390, 844],
+    ['desktop', 1440, 900],
+  ]) {
+    at = `${name}, slow line`;
+    await size(w, h);
+    await visit(url, 1200);
+    const moved = (await run('window.__moved')).filter(m => m[0] > 3 && m[1] > 0.005).sort((a, b) => b[0] - a[0]);
+    if (moved.length)
+      add(
+        'LOOK',
+        'layout-shift',
+        `Moved ${moved[0][0]}px by itself while loading: ${moved[0][2]}. Reserve its room`,
+        at,
+      );
+  }
+  await send('Network.setCacheDisabled', { cacheDisabled: false });
+  await send('Network.emulateNetworkConditions', {
+    offline: false,
+    latency: 0,
+    downloadThroughput: -1,
+    uploadThroughput: -1,
+  });
+  await send('Page.removeScriptToEvaluateOnNewDocument', { identifier });
+
+  // 8. Reduced motion and weight
   at = 'reduced motion';
   await size(1440, 900);
   await media('light', 'reduce');

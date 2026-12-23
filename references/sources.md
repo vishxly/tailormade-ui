@@ -18,6 +18,12 @@ notion.com, github.com, motion.so (a video-making product, not the Motion animat
 21st.dev, boardui.com (component lists and page previews),
 reactbits.dev, untitledui.com/react, ui.shadcn.com, ui.aceternity.com (component list, one page preview and the licence; no code used).
 
+Design skills read on GitHub, December 2026, chosen from the 906 listed on ui-skills.com. Ideas only, written anew and tested here; no text or code copied:
+Emil Kowalski (12 skills: motion, gestures, layout shift, interruption, worst-case content, taste), Raphael Salaja (defaults, alignment, states, colour, overlays, keyboard, viewports,
+stress, restraint), Jakub Krehel (layout, typography, polish, writing, motion, variants), Karl, kemiljk (subtraction, affordances, contracts, repetition, perceived speed), Filip Wojda
+(regards: layout and critique from a study of 247 sites), Paul Bakaus (impeccable: distil, quieter), Hassan El Mghari (hallmark: gates), Leon Lin (taste-skill), Meng To (pricing, product proof),
+Benji Taylor (stageshow: product pictures), ibelick (baseline-ui), Jakub Antalik (transitions.dev), mrstev3n (honest flows, states), s0xdk (refactoring-ui). All but a few are MIT or Apache 2.0.
+
 Licences read: Vercel guidelines, Emil Kowalski's skills and Sonner, shadcn/ui, Radix, Motion, Untitled UI React
 and Magic UI are MIT; React Aria is Apache 2.0; React Bits is MIT plus Commons Clause and may not be
 redistributed. The motion timings and curves here follow Emil Kowalski's MIT-licensed standards (Copyright (c) 2026

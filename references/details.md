@@ -13,6 +13,20 @@ Go through this in the last pass. Skip what does not apply.
 - List dividers start at the text edge; section dividers run full width.
 - Shadow light comes from one direction across the product.
 
+## Alignment
+
+A miss of 1 to 4px looks like a mistake; 16px looks like a decision. The check measures these on the running page; judge the rest on a picture
+at double size.
+
+- One column, one x for text, icons and controls. A page has two or three such lines, not six.
+- Repeated things have one gap. At least twice as much between groups as inside them, and more above a heading than below it.
+- The padding of a box is never smaller than the gap between what is in it.
+- Two sizes of text on one line share a baseline: "£32 /month" is not centred. A picture beside text that can wrap sits at the top.
+- An icon beside a word is centred on the height of its capitals. Round and pointed shapes are drawn about 10% larger than square ones.
+- What is parked outside the page casts no shadow into it: skip links, closed drawers and messages.
+- Whole pixels: a window centred with `translate(-50%, -50%)` at an odd width is blurred.
+- Raised things: light on the top edge, two shadows below, one small and near, one large and soft. The higher it is, the weaker the near one.
+
 ## Text
 
 - Dates: "2 min ago" when recent, exact date on request or after a week. Show the time zone if people
@@ -46,5 +60,5 @@ or five.
 
 ## Restraint
 
-After all this, remove something: a border that space already explains, an icon beside an obvious word,
+On a work screen do the whole take-away pass (`quiet.md`). Elsewhere, after all this, remove something: a border that space already explains, an icon beside an obvious word,
 a label that repeats the heading, a shadow on something that does not float.

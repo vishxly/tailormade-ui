@@ -1,6 +1,7 @@
 // Inputs and controls the browser does not have. Use with app.css and inputs.css. A plain date, time, colour or single choice is not here:
 // <input type="date">, "time", "color" and <select> are better than any copy of them.
 import { el, listbox, place, announce } from './app.js';
+import { drag, resist, settle } from '../micro.js';
 
 // tags(input, { options, free, max, value, name, onChange }): several answers from a list (or your own, with free). Each can be removed by key or button
 export function tags(
@@ -394,34 +395,43 @@ export function pager(nav, { page = 1, pages = 1, onPage } = {}) {
   return draw;
 }
 
-// sheet(dialog): a <dialog class="a-sheet"> that rises from the bottom on phones and can be pulled down to close; a normal window on wide screens. Returns open()
+// sheet(dialog): a <dialog class="a-sheet"> that rises from the bottom on phones. It follows the finger, gives way a little when pulled up,
+// closes on a long pull or a short flick, and can be caught again on its way. A normal window on wide screens. Returns open()
 export function sheet(dialog) {
   const grip = el('div', { className: 'grip', 'aria-hidden': 'true' });
   dialog.prepend(grip);
-  let y0 = 0,
-    t0 = 0,
-    y = 0;
-  grip.addEventListener('pointerdown', e => {
-    grip.setPointerCapture(e.pointerId);
-    y0 = e.clientY;
-    t0 = e.timeStamp;
-    dialog.classList.add('pull');
-  });
-  grip.addEventListener('pointermove', e => {
-    if (!dialog.classList.contains('pull')) return;
-    y = Math.max(0, e.clientY - y0);
+  let now = 0,
+    run;
+  const set = y => {
+    now = y;
     dialog.style.translate = `0 ${y}px`;
-  });
-  const end = e => {
-    if (!dialog.classList.contains('pull')) return;
-    dialog.classList.remove('pull');
-    dialog.style.translate = '';
-    if (e.type === 'pointerup' && (y > dialog.offsetHeight * 0.3 || (y > 24 && y / (e.timeStamp - t0) > 0.5)))
-      dialog.close();
-    y = 0;
+    dialog.style.setProperty('--shown', 1 - Math.max(0, y) / dialog.offsetHeight);
   };
-  grip.addEventListener('pointerup', end);
-  grip.addEventListener('pointercancel', end);
+  const clear = () => {
+    dialog.style.translate = '';
+    dialog.style.removeProperty('--shown');
+  };
+  drag(grip, {
+    start() {
+      now = dialog.getBoundingClientRect().top - (innerHeight - dialog.offsetHeight); // wherever it is, also halfway
+      run?.cancel();
+      dialog.classList.add('pull');
+      set(now);
+      return now;
+    },
+    move: y => set(y < 0 ? -resist(-y, 160) : y),
+    end(y, speed, letGo) {
+      const away = letGo && speed > -0.1 && (y > dialog.offsetHeight * 0.4 || (y > 12 && speed > 0.3)),
+        from = now;
+      set(away ? dialog.offsetHeight : 0);
+      run = settle(dialog, from, now, speed, { ms: 300 });
+      run.onfinish = () => {
+        if (away) dialog.close();
+        dialog.classList.remove('pull');
+        clear();
+      };
+    },
+  });
   dialog.addEventListener('click', e => {
     if (e.target !== dialog) return;
     const r = dialog.getBoundingClientRect();

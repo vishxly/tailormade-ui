@@ -181,6 +181,151 @@
   rotate: 180deg;
 }
 
+/* Scrollbars: a thin rounded bar without a track or arrows, darker under the pointer. Windows draws a wide grey one otherwise */
+@supports selector(::-webkit-scrollbar) {
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    border-radius: 10px;
+    background: color-mix(in srgb, currentColor 28%, transparent) padding-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    border-width: 2px;
+    background-color: color-mix(in srgb, currentColor 55%, transparent);
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, currentColor 35%, transparent) transparent;
+  }
+}
+
+/* Scroller that fades at the ends it hides, and only there: <div class="u-fade">. Nothing happens where nothing scrolls */
+@property --fade-a {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@property --fade-b {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+@keyframes u-fade {
+  0% {
+    --fade-a: 0px;
+    --fade-b: 32px;
+  }
+  12%,
+  88% {
+    --fade-a: 32px;
+    --fade-b: 32px;
+  }
+  100% {
+    --fade-a: 32px;
+    --fade-b: 0px;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  .u-fade {
+    mask-image: linear-gradient(
+      rgb(0 0 0 / 0),
+      rgb(0 0 0 / 0.4) calc(var(--fade-a) * 0.35),
+      rgb(0 0 0 / 0.85) calc(var(--fade-a) * 0.7),
+      #000 var(--fade-a),
+      #000 calc(100% - var(--fade-b)),
+      rgb(0 0 0 / 0.85) calc(100% - var(--fade-b) * 0.7),
+      rgb(0 0 0 / 0.4) calc(100% - var(--fade-b) * 0.35),
+      rgb(0 0 0 / 0)
+    );
+    animation: u-fade linear both;
+    animation-timeline: scroll(self);
+  }
+}
+
+/* Row tools: <li class="u-row">…<span class="u-tools"><button aria-label="Reply">. Out of the way until the row is pointed at
+   or holds the focus. On touch they stay, so keep them to one or two there */
+.u-row {
+  position: relative;
+}
+.u-tools {
+  display: inline-flex;
+  gap: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .u-tools {
+    --ctl: 28px; /* the kit's buttons follow this */
+    position: absolute;
+    top: -14px;
+    right: 8px;
+    padding: 3px;
+    border-radius: 9px;
+    background: var(--raised, Canvas);
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, currentColor 10%, transparent),
+      0 4px 14px rgb(0 0 0 / 0.1);
+  }
+  .u-row:not(:hover, :has(:focus-visible), :has([aria-expanded='true'])) > .u-tools {
+    opacity: 0;
+    pointer-events: none; /* they lie over the row above */
+  }
+}
+
+/* Hold to confirm: <button class="u-hold">Hold to delete</button> with hold() from micro.js. Fills slowly, lets go fast */
+.u-hold {
+  position: relative;
+  overflow: hidden;
+  touch-action: manipulation;
+  user-select: none;
+}
+.u-hold::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--danger, #b3261e);
+  color: var(--on-danger, #fff);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 200ms var(--out);
+}
+.u-hold.holding::after {
+  clip-path: inset(0);
+  transition: clip-path var(--hold, 1500ms) linear;
+}
+
+/* Segments: the chosen look is a second copy on top, cut to the chosen one, so ground and word change colour together.
+   <div class="u-segments" role="tablist"> or a radiogroup; segments() from micro.js makes the copy. The copy is .u-segments > .on and gives the ground; its items are spans with the classes of yours */
+.u-segments {
+  position: relative;
+  max-width: 100%;
+}
+.u-segments > button,
+.u-segments > .on > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.u-segments > .on {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  gap: inherit;
+  padding: inherit;
+  background: var(--accent, #1f5f46);
+  color: var(--on-accent, #fff);
+  pointer-events: none;
+  clip-path: inset(0 var(--r, 100%) 0 var(--l, 0) round var(--radius, 8px));
+  transition: clip-path var(--slow) cubic-bezier(0.77, 0, 0.175, 1);
+}
+
 /* Tabs: one marker, moved by micro.js */
 .u-tabs {
   position: relative;
@@ -258,6 +403,11 @@
 :is(.u-dialog, .u-drawer)[open]::backdrop {
   background: rgb(0 0 0 / 0.4);
 }
+/* On its way out it no longer takes clicks */
+:is(.u-dialog, .u-drawer, .u-pop):not([open], :popover-open),
+:is(.u-dialog, .u-drawer):not([open])::backdrop {
+  pointer-events: none;
+}
 @starting-style {
   .u-dialog[open] {
     opacity: 0;
@@ -275,7 +425,9 @@
 .u-toasts {
   position: fixed;
   right: 16px;
-  bottom: max(16px, env(safe-area-inset-bottom));
+  bottom: calc(
+    var(--below, 0px) + max(16px, env(safe-area-inset-bottom))
+  ); /* --below: the height of a bar or composer it must not cover */
   z-index: 100;
   display: grid;
   gap: 8px;

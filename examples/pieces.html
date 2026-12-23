@@ -3,12 +3,12 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pieces for landing pages</title><link rel="icon" href="data:,">
-<link rel="stylesheet" href="fonts/geist.css">
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="fonts/geist.css">
 <link rel="stylesheet" href="fonts/geist-mono.css">
 <link rel="stylesheet" href="../assets/micro.css"><link rel="stylesheet" href="../assets/clean.css"><link rel="stylesheet" href="../assets/showpiece.css"><link rel="stylesheet" href="../assets/pieces.css">
 <style>
 :root { --accent: #b4451b; --control: light-dark(#777a83, #8b8e97); }
-body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 Geist, system-ui, sans-serif; overflow-x: clip; overflow-wrap: anywhere; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 Geist, 'Geist stand-in', system-ui, sans-serif; overflow-x: clip; overflow-wrap: anywhere; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px 28px; margin-top: 32px; align-items: start; } .wide { grid-column: 1 / -1; }
 .demo { display: grid; place-items: center; min-height: 240px; padding: 24px; box-sizing: border-box; } .demo > * { min-width: 0; max-width: 100%; } .scene { position: relative; display: block; min-height: 260px; padding: 0; background: #0c1016; } .scene.light { background: var(--well); } .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .scene .c-btn { position: absolute; right: 12px; bottom: 12px; min-height: 44px; }
 .grid h3 { margin-top: 14px; } .pad { padding: 20px; } .brand { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font-weight: 600; color: inherit; text-decoration: none; } .push { margin-left: auto; } .big { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 500; line-height: 1.25; letter-spacing: -.025em; text-align: center; }

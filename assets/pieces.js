@@ -353,7 +353,8 @@ export function dock(list, { max = 1.5, reach = 110 } = {}) {
   list.addEventListener('focusout', () => set(() => 1));
 }
 
-// tip(el, text): waits a little, hides on Escape, never holds anything essential
+// tip(el, text): waits a little, but not for the next one once the first has shown. Hides on Escape, never holds anything essential
+let tipped = 0;
 export function tip(el, text) {
   const pop = make('div', {
     className: 'p-tip u-pop',
@@ -368,6 +369,7 @@ export function tip(el, text) {
   const show = ms => {
       clearTimeout(t);
       t = setTimeout(() => {
+        pop.style.transitionDuration = Date.now() - tipped < 300 ? '0s' : '';
         if (!pop.matches(':popover-open')) pop.showPopover();
         const a = el.getBoundingClientRect(),
           w = pop.offsetWidth,
@@ -380,9 +382,11 @@ export function tip(el, text) {
     },
     hide = () => {
       clearTimeout(t);
-      if (pop.matches(':popover-open')) pop.hidePopover();
+      if (!pop.matches(':popover-open')) return;
+      tipped = Date.now();
+      pop.hidePopover();
     };
-  el.addEventListener('pointerenter', e => e.pointerType !== 'touch' && show(400));
+  el.addEventListener('pointerenter', e => e.pointerType !== 'touch' && show(Date.now() - tipped < 300 ? 0 : 400));
   el.addEventListener('pointerleave', hide);
   el.addEventListener('focus', () => el.matches(':focus-visible') && show(0));
   el.addEventListener('blur', hide);

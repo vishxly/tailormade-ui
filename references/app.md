@@ -7,6 +7,7 @@ This guide is for new screens. For one that people already use, `refine.md` come
 ## Frame
 
 - Content is the brightest thing; navigation recedes once the user has arrived.
+- When it works, do the take-away pass in `quiet.md`. It wins over anything here that adds a button, a colour or a box.
 - Page header: title, a little context, one primary action. Everything else is secondary or in a menu. On a screen people open with one question,
   **the answer is the title**: "November kept £1,600", "Kiln 2 is free until 06:00", not "Finance" and "Calendar". Judges named this first, every time.
 - One screen has one rule for time. An entry covers all the hours it lasts in every view of it; a session until 20:00 never sits only under "Morning".
@@ -19,9 +20,9 @@ This guide is for new screens. For one that people already use, `refine.md` come
 ## Its own character
 
 A tool used all day should be calm, not anonymous. Give it, at the least: the product's name set with some care in
-the header, two grounds that differ (such as a coloured bar or list beside a white work area), a typeface chosen for
-its numbers, and one part that could only belong here (`idea.md`). White, grey and one accent is where a design
-starts, not where it ends. `examples/app/` shows eight screens that get all of this from one theme file.
+the header, a typeface chosen for its numbers, exact spacing, and one part that could only belong here (`idea.md`). Two grounds that differ
+help when the frame holds many places to go. Give the character to those few things and keep every row plain: a coloured square,
+a coloured picture and a pill on each line is decoration, not character. `examples/app/` shows eight screens that get all of this from one theme file.
 
 ## Screens people work from
 
@@ -37,8 +38,9 @@ more than a good table.
   row keeps the same action in a quiet style. Seven filled buttons are no advice at all.
 - **Order and emphasis agree.** The row that most needs action is at the top and has the filled button. Say the rule in
   the heading: "Broken promises first, then the largest". Sorting by one column alone rarely gives the right order.
-- **Daily jobs are visible.** If people do two things to a row every day, both have a button in every row, on the phone
-  too. "⋯" is for the rare rest.
+- **Daily jobs are visible, in a queue.** If people do two things to every row that arrives, both have a button in the row, on the phone
+  too. "⋯" is for the rare rest. In a conversation, an inbox or a plain list it is the other way round: people read there, so
+  the tools wait until a row is pointed at or focused.
 - **Say what would solve it.** Beside the problem, name the row that fixes it: "Corner House alone would cover it".
 - **Say what happens if nobody acts,** beside what happens if they act now, in the unit they are paid for: "120 loaves short by noon", "Ready at 11:10, van at 11:30". A trend is a fact; this is a reason to stand up.
 - **After it is reported,** the next step takes the place of the button ("It is put right"), and the chart marks when.
@@ -87,7 +89,7 @@ mark, so a bar that shows days late never shows money paid somewhere else.
 - Sticky header when it scrolls; freeze the first column when it is wide. Scroll sideways inside the
   table, never the page.
 - Light row lines or stripes, not both, and no full grid of borders. Highlight the hovered row.
-- One or two actions: show them. More: a menu. On touch they are always visible, never hover-only.
+- Row actions: on hover and focus, unless the table is a queue. More than two: a menu. On touch they are always reachable, never hover-only.
 - Selecting rows shows a bulk bar with the count. "Select all" must say whether it means this page or
   every result.
 - Show active filters, with one click to clear. Say when columns are hidden.

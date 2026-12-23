@@ -8,8 +8,8 @@
   --line: #e2e7e1;
   --green: #1f7a5c;
   --tape: #f7cb3c;
-  --sans: 'Hanken Grotesk', system-ui, sans-serif;
-  --italic: Besley, Georgia, serif;
+  --sans: 'Hanken Grotesk', 'Hanken Grotesk stand-in', system-ui, sans-serif;
+  --italic: Besley, 'Besley stand-in', Georgia, serif;
   --out: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
 }

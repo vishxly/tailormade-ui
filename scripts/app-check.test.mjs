@@ -201,6 +201,116 @@ const cases = [
     'no fail',
   ],
   [
+    'wide grey scrollbar',
+    js(
+      '<style>#ws::-webkit-scrollbar{width:auto}#ws::-webkit-scrollbar{width:17px}</style><div id="ws" tabindex="0" role="region" aria-label="List" style="flex:none;height:90px;overflow:auto"><p>One</p><p>Two</p><p>Three</p><p>Four</p><p>Five</p></div>',
+    ),
+    'generic-look',
+    'LOOK',
+  ],
+  [
+    'the same action printed on every row',
+    js(
+      '<ul style="flex:none;list-style:none;padding:0">' +
+        ['Ada', 'Ben', 'Cleo', 'Dov', 'Eli', 'Fay']
+          .map(n => `<li>${n} <button class="a-btn">Reply</button></li>`)
+          .join('') +
+        '</ul>',
+    ),
+    'generic-look',
+    'LOOK',
+  ],
+  ['everything animated', css('.a-btn { transition: all 200ms !important }'), 'generic-look', 'LOOK'],
+  [
+    'content that jumps when late words arrive',
+    page
+      .replace('<h1', '<p id="late" style="margin:0"></p><h1')
+      .replace(
+        '</body>',
+        '<script>addEventListener("load", () => setTimeout(() => { document.getElementById("late").innerHTML = "Your trial ends today.<br>Add a card." }, 300))</script></body>',
+      ),
+    'layout-shift',
+    'LOOK',
+  ],
+  [
+    'craft: starts 2px off the line above',
+    js('<div style="flex:none"><p style="margin:0">First line</p><p style="margin:0 0 0 2px">Second line</p></div>'),
+    'craft',
+    'LOOK',
+  ],
+  [
+    'craft: one gap is 2px larger',
+    js(
+      '<div style="flex:none">' +
+        [8, 8, 10, 8].map(g => `<p class="g" style="margin:0 0 ${g}px">A line</p>`).join('') +
+        '<p class="g" style="margin:0">A line</p></div>',
+    ),
+    'craft',
+    'LOOK',
+  ],
+  [
+    'craft: lines set tight',
+    js(
+      '<p style="flex:none;width:300px;line-height:1.1">The workshop opens at eight and the first jobs are on the bench before nine, which leaves the morning for repairs that need two people and the afternoon for the ones that do not. </p>',
+    ),
+    'craft',
+    'LOOK',
+  ],
+  [
+    'craft: lines far too long',
+    js(
+      '<p style="flex:none;font-size:11px;max-width:none">The workshop opens at eight and the first jobs are on the bench before nine, which leaves the morning for repairs that need two people and the afternoon for the ones that do not. The workshop opens at eight and the first jobs are on the bench before nine, which leaves the morning for repairs that need two people and the afternoon for the ones that do not. The workshop opens at eight and the first jobs are on the bench before nine, which leaves the morning for repairs that need two people and the afternoon for the ones that do not. </p>',
+    ),
+    'craft',
+    'LOOK',
+  ],
+  [
+    'craft: bold that was never loaded',
+    js(
+      '<p style="flex:none;font:700 16px Only400">Heavy words</p>',
+      "document.fonts.add(new FontFace('Only400', 'local(\"Arial\")', { weight: '400' }));",
+    ),
+    'craft',
+    'LOOK',
+  ],
+  [
+    'craft: small field on a phone',
+    js('<label style="flex:none">Name <input class="a-input" style="font-size:13px!important"></label>'),
+    'craft',
+    'LOOK',
+  ],
+  [
+    'craft: icon off the middle',
+    js(
+      '<button class="a-btn icon" aria-label="Add" style="flex:none;display:block;width:48px;height:48px"><svg width="16" height="16" style="display:block;margin:0 0 0 20px"><path d="M0 8h16" stroke="currentColor"/></svg></button>',
+    ),
+    'craft',
+    'LOOK',
+  ],
+  [
+    'craft: inner corner rounder than the outer',
+    js(
+      '<div style="flex:none;padding:8px;border:1px solid;border-radius:12px;width:260px"><div style="border:1px solid;border-radius:12px;height:90px">Text</div></div>',
+    ),
+    'craft',
+    'LOOK',
+  ],
+  [
+    'bars that fill a phone on its side',
+    js('<div style="position:fixed;inset:auto 0 0;height:170px;background:Canvas">Basket</div>'),
+    'fit-height',
+    'LOOK',
+  ],
+  [
+    'words that collide when set wider',
+    page.replace(
+      '<main',
+      '<div style="flex:none;width:300px"><div style="margin:0;height:44px">Two lines of words that fit in here now, and only just fit, as you can see</div><div style="margin:0">Below them</div></div><main',
+    ),
+    'text-spacing',
+    'LOOK',
+  ],
+  [
     'slider with no focus ring',
     js(
       '<style>#sl{flex:none;height:48px;width:200px;outline:0!important}#sl::-webkit-slider-thumb{appearance:none;width:24px;height:24px;border-radius:50%;background:#333}</style><input id="sl" type="range" aria-label="Volume">',

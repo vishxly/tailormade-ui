@@ -107,6 +107,35 @@ say on the picture that it is a stand-in. People drawn in code work best as simp
 like accidents. Tell the user
 which pictures would lift the page most.
 
+## Look at it as a juror
+
+Open the pictures of the page, not its code, and take one look for each question. Write the answers down.
+
+1. **One second.** What did you see? A word, a thing, a picture. If the answer is "a website", nothing leads.
+2. **Squint.** Two or three large masses, or many equal ones?
+3. **Cover the name.** Could it be a competitor, in the first screen *and* at the prices and the footer?
+4. **Edges.** Follow the left edge of all texts down the page: two or three lines, or six?
+5. **Space.** Is the gap between sections clearly larger than any inside one? Is an empty place chosen, or left over?
+6. **Type.** Is the headline four times the size of the text or more? More than five sizes? One word alone on a last line?
+7. **Colour.** Which one holds the page, which helps, where is the accent? In ten places it means nothing.
+8. **Pictures.** Do they show the thing, in one light? Is one a grey box, a fake screen of bars, a stock mix?
+9. **Sameness.** One word for the shape of each section. The same word twice in a row is a template showing.
+10. **Substance.** Would they leave knowing what they came for? A thin page with perfect manners loses to a full one, every time.
+11. **Phone.** Its own picture crop, its own line breaks, one clear thing first.
+12. **Collisions.** Does anything lie over a headline or a button at any scroll position?
+
+Repair in this order: the idea, what leads, composition, type, pictures, colour, details, motion. When something you removed leaves a gap, close the gap or make what
+remains larger; do not fill it with an ornament. Three rounds at the most, and say what is still weak.
+
+## Prices
+
+- Three plans at the most, or two. Who each is for in one line; then only the three to six limits that differ.
+- What makes people move up is visible, in the unit they count in. One plan may be recommended, quietly.
+- Monthly and yearly without the numbers jumping; the saving in money, not only in percent. Say what is added (tax, fees) before the button.
+- The same verb on every button. Beside it what happens next: trial length, card or no card.
+- Below: a comparison in groups, and the four real worries: cancelling, reaching a limit, refunds, data.
+- On a phone the plans stand under one another, never in a table that scrolls sideways.
+
 ## By kind
 
 | Kind | Lead with | Do not bury |

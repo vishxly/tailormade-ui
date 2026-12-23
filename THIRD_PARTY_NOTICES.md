@@ -62,5 +62,5 @@ SOFTWARE.
 
 ## Fonts in examples/fonts and site/fonts
 
-Archivo, Barlow, Besley, Barlow Condensed, DM Mono, Geist, Geist Mono, Hanken Grotesk, IBM Plex Sans, Instrument Sans, Solway and Zen Maru Gothic are under the SIL Open Font License 1.1.
+Archivo, Barlow Condensed, Besley, Geist, Geist Mono, Hanken Grotesk and Instrument Sans are under the SIL Open Font License 1.1.
 Each family's copyright line and licence are in `<family>-OFL.txt` beside the fonts. Keep them with the fonts.

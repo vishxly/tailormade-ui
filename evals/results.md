@@ -131,3 +131,13 @@ Versions: impeccable 4.13.1, taste-skill 2.5.1, frontend-design 1.1.1, ui-ux-pro
 Give each skill a brief in a folder with a neutral letter, photograph every page the same way, shuffle the letters, and let
 judges who know nothing about the skills rank the pictures. Write a new brief each time: once a brief has shaped the
 guidance, it no longer proves anything.
+
+## A user's own comparison, and the answer to it
+
+On 23 December 2026 a user had the same work screen (a list of projects, their comments, open questions and a composer) built once with version 0.11 and once with Emil Kowalski's
+emil-design-eng, and found his clean and ours cluttered. No judges were needed: ours showed "Reply" on every message, a coloured square and a coloured picture on every row, four buttons
+for a choice most people never make, and wide grey scrollbars. The causes were ours: guides that said what to add and hardly what to take away, and a check that hid scrollbars.
+
+With 0.12 an agent that had seen neither picture built the screen again from the same content. By the maker's own count on the screenshots, without outside judges: eight
+action words in the conversation (Hide, Answer, View twice, Resolve, Reply three times) became two; five colours of project squares and three of avatars are gone, and one blue and one
+orange are left; no name breaks into two lines. The builder also reported nine faults in the skill, which are repaired in the same version.

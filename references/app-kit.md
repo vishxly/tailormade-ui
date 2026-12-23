@@ -34,7 +34,7 @@ the kit, so `render`, `sub` and `body` return text or `el('span', { className },
 |---|---|
 | `dataTable` | Draws only rows on screen. One row is in the Tab order; arrows, Page and Home/End move; `x` or Shift-click selects. Header box means every row that matches. Bulk bar floats, so nothing jumps. Loading, empty, no match and error built in. Hidden columns on phones become a second line (`sub`) |
 | `panel` | Opens beside the list, which stays usable. Next and previous. Escape closes and focus returns. Covers the page on narrow screens, with the rest made inert |
-| `menu` | Arrows, type-ahead, flips at edges, focus returns |
+| `menu` | Arrows, type-ahead, flips at edges, focus returns. `checked` on an item makes it a choice and ticks the present one |
 | `command` | Ctrl K or Cmd K. Loose matching, so "gorep" finds "Go to Reports". No animation |
 | `combobox` | Typing filters, Escape restores the old value, leaving keeps a valid choice |
 | `form` | Checks on leaving a field, clears at once when fixed, summary for three or more, focus to the first, keeps input when the server fails, warns before leaving. `words` for a form that sends or books, so it never says "Not saved" about a message |
@@ -42,6 +42,7 @@ the kit, so `render`, `sub` and `body` return text or `el('span', { className },
 | `lineChart`, `bars` | Labels on the lines, pointer and arrow keys read values, data as a table |
 | `gantt` | Drag or arrows move, the end resizes, Shift + arrows too. Later tasks follow in working days. One undo restores everything |
 | `state` | Title, reason, one way forward |
+| `hold`, `swap`, `segments`, `drag`, `settle`, `resist` in `micro.js`; `.u-tools` and scrollbars in `micro.css` | Hold to confirm, a word that changes softly, a marker whose colours split at its edge, a finger with real speed, tools that wait, thin scrollbars. Why and when: `quiet.md`, `feel.md` |
 | `menu` with `{ context: true }` | Opens at the pointer on right-click and with Shift + F10. The same actions also need a button |
 
 More parts, each in its own file, so a page loads only what it uses. All on `examples/parts.html`:
@@ -93,9 +94,14 @@ It opens the page on phone, tablet and desktop, light and dark, at 360 wide and 
 targets, missing names or labels, sideways scrolling (also inside the main area), text over text, boxes that
 only a mouse can use, controls pushed out of their box, script errors, missing files, long text that breaks the layout, invisible or covered focus,
 keyboard traps, windows and menus with no role or name or that ignore Escape or lose focus, missing loading,
-empty or error states, motion that ignores reduced motion, and too many elements. It also asks (LOOK) about texts cut
+empty or error states, motion that ignores reduced motion, and too many elements. It also asks (LOOK) about wide grey scrollbars, one action printed on every row,
+more than four colours, slow or `transition: all` controls, what jumps while the page loads on a slow line, texts cut
 to "…", sliced or cut off by their box, states that wipe the whole screen, and signs of a generic look. Treat those as faults
 unless you can say why not.
+
+**It measures craft too** (LOOK `craft`), on every size: a line that starts 1 to 3px off the one above, one gap that differs by 2px, an icon off the middle of its button, an inner
+corner rounder than its box allows, bold or italic faked by the browser, tight or endless lines, thin small letters, and fields that make iPhones zoom. It also turns the
+phone on its side, sets letters wider, and walks through the widths of parts that follow their own container.
 
 It presses up to 16 different buttons once to find windows and menus, and sends up to three forms, first empty, then filled in. It fails a form that only
 loads the page again, does nothing, breaks, opens a blank frame or loads the site into its own frame, and it checks the result like any other screen.
@@ -115,4 +121,4 @@ it on a local or test address, never on live data.
 5. A pass means nothing is broken. It does not mean the screen is good. A screen can pass and still be dull, cramped
    and slow to read. Do the second look in SKILL.md section 6 every time.
 6. It does not drag, send twice or press Stop, and it writes only one plain sentence. Test those by hand; a real mouse finds bugs that scripted events miss.
-7. Changed the check itself? Run `node <skill>/scripts/app-check.test.mjs`, which breaks a good screen in over 40 ways.
+7. Changed the check itself? Run `node <skill>/scripts/app-check.test.mjs`, which breaks a good screen in over 60 ways.

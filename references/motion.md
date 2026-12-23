@@ -10,7 +10,7 @@ you use and map the variables to the project's tokens.
 ## Decide first
 
 1. How often will one person see it? 100 times a day: none. Tens: barely there. Sometimes: normal.
-   Once: may delight.
+   Once: may delight. **Started from the keyboard: none, ever.** Shortcuts, the command menu and arrow keys answer at once.
 2. What does it say? Where it came from, what changed, that it worked, that it did not. If nothing,
    leave it still.
 3. Can the user interrupt it? It must never block the next click or key.
@@ -26,7 +26,7 @@ feedback elsewhere. In an app, feedback only.
 | `--base` | 180ms | menu, tooltip, tab |
 | `--slow` | 280ms | dialog, drawer, accordion |
 
-Exit takes about 70% of enter: leaving things should get out of the way. A bigger distance means a
+Stay under 300ms; only windows, drawers and toasts may take longer. Exit takes about 70% of enter: leaving things should get out of the way. A bigger distance means a
 little longer. Siblings enter 20-40ms apart, six at most, so nobody waits for a list.
 
 Curves: enter and exit `cubic-bezier(.23,1,.32,1)`; moving across the screen
@@ -59,7 +59,10 @@ the finger drags or throws, with little bounce.
 | Field error* | Message opens in place with an icon. One small shake only for a wrong password |
 | Field valid | Quiet tick, only where validity was in doubt |
 | Menu, popover* | From .96 and transparent, origin at the trigger |
-| Tab, segmented control* | Marker slides to the new tab; content swaps at once |
+| Tab, segmented control* | Marker slides to the new tab; content swaps at once. With a filled marker, `segments()` changes ground and word at the same edge. In an app used all day: no slide |
+| Word or icon that changes in place* | `swap()`: a 2px blur hides the crossing, so the eye sees one thing change |
+| Hold to confirm* | Fills evenly while held, back in 200ms when let go (`feel.md`) |
+| Row tools* | Appear on hover and focus without moving the text: `.u-tools` |
 | Accordion* | `grid-template-rows: 0fr` to `1fr`; chevron turns |
 | Chip added or removed | Fade and scale; neighbours close the gap |
 | Search | Keep old results dimmed while new ones load |
@@ -102,10 +105,21 @@ the finger drags or throws, with little bounce.
 - Animate `transform`, `opacity`, sometimes `clip-path`. The accordion grid trick is an accepted
   exception for short content. Never `transition: all`.
 - Transitions for things users toggle, because they reverse midway; keyframes for one-way or looping
-  motion.
+  motion. Dragging, catching and interrupting: `feel.md`.
+- `translateY(100%)` moves a thing by its own height, whatever that is. Never start from `scale(0)`; .95 with a fade looks real.
 - Content must be visible without JavaScript or scrolling. Never start a headline hidden or fully clipped:
   if a script fails or the browser pauses animation, it stays that way.
 - Loops pause off screen and when the tab is hidden. Test with the CPU slowed four times.
+
+## Several things at once
+
+- List everything that moves on one event. Most of it should not: the panel moves, what is in it is simply there.
+- **Together** is the default. **One after another** only where order says something, 30 to 80ms apart, under 300ms in all. Equal steps look like a machine: let the
+  first move furthest and the pauses shrink.
+- Never in turn: menu items, tab contents, table rows, anything opened many times a day.
+- What leaves gives up its place at once, so the rest closes the gap while it fades.
+- Forward comes from the right, back from the left. A small change is short, a large one longer.
+- Everything can be clicked as soon as it can be seen.
 
 ## Reduced motion
 
@@ -115,5 +129,5 @@ information: the toast still appears, progress still shows. Stop loops, parallax
 ## Final check
 
 Play each at quarter speed in the browser's animation panel. Look for jumps, a wrong origin, blurred
-text, two things competing. Then click quickly ten times: it must keep up. If it would annoy you on
+text, two things competing. A crossfade that still looks wrong gets `filter: blur(2px)` halfway. Look again the next day. Then click quickly ten times: it must keep up. If it would annoy you on
 day 30, shorten or remove it.
