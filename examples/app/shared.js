@@ -27,7 +27,8 @@ document
       el('a', { href: f + '.html', textContent: n, 'aria-current': f === here ? 'page' : null }),
     ),
   );
-document.querySelector('.a-side [aria-current]')?.scrollIntoView({ inline: 'center', block: 'nearest' }); // on phones the row of pages scrolls
+const current = document.querySelector('.a-side [aria-current]'), row = current?.closest('.a-side');
+if (row) row.scrollLeft = current.offsetLeft - (row.clientWidth - current.offsetWidth) / 2; // on phones the row of pages scrolls. Not scrollIntoView: in a frame that moves the page around it too
 export const commands = (extra = []) =>
   command(() => [
     ...extra,

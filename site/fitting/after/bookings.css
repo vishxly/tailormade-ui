@@ -1,0 +1,52 @@
+/* Bookings page only. Loaded after style.css, which Customers shares, so nothing here can reach that page. */
+.bookings { --grey: #56635f; --line: #dce3e1; --bg: #f3f6f5; --warn: #b87700; --bad: #c22f2f; --good: #2b8a48; font-size: 16px; line-height: 1.4; color: #1c2826; overflow-wrap: anywhere; }
+.bookings .nav { font-size: 14px; line-height: normal; } .bookings .nav a { color: #eaf6f4; } .bookings .nav a.on { color: #fff; }
+.bookings .nav a { padding: 10px 6px; margin: -10px -6px; }
+.bookings .box { padding: 16px 20px 12px; }
+.bookings h1 { font-size: 22px; line-height: 36px; margin-bottom: 8px; } .bookings h2 { font-size: 20px; margin: 0 0 16px; }
+
+.bookings .btn { font: inherit; font-size: 15px; font-weight: 600; min-height: 36px; padding: 6px 14px; touch-action: manipulation; }
+.bookings .btn.light:hover { background: #e8f3f1; color: var(--brand-dark); }
+.bookings .btn:active { background: #094a42; color: #fff; }
+.bookings :focus-visible, .bookings .btn:focus-visible { outline: 2px solid var(--brand-dark); outline-offset: 2px; } .bookings .nav a:focus-visible { outline-color: #fff; outline-offset: -4px; }
+
+.bookings input, .bookings select { min-height: 36px; padding: 5px 10px; border-color: #7d8a87; border-radius: var(--radius); background: #fff; color: inherit; }
+.bookings ::placeholder { color: var(--grey); opacity: 1; }
+#q { width: 260px; margin-right: 8px; }
+
+.bookings .tabs { display: flex; border-bottom: 1px solid var(--line); }
+.tabs button { font: inherit; color: var(--grey); background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 6px 12px; min-height: 40px; cursor: pointer; touch-action: manipulation; }
+.tabs button:hover { color: var(--brand-dark); } .tabs button.on { color: var(--brand); border-bottom-color: var(--brand); font-weight: 600; }
+
+.bookings table { font-variant-numeric: tabular-nums; }
+.bookings th { font-size: 14px; font-weight: 600; text-transform: none; padding: 6px 8px; white-space: nowrap; } .bookings td { padding: 3px 8px; height: 40px; }
+.bookings tr > :first-child { padding-left: 0; } .bookings tbody tr:hover { background: #f3f8f7; }
+.bookings .who { white-space: normal; min-width: 8em; font-weight: 600; } .bookings .price { text-align: right; padding-right: 28px; }
+.bookings .pill { margin: 0 8px 0 2px; } .st.late { color: var(--bad); font-weight: 600; } .bookings .none { color: var(--grey); padding: 24px 0; white-space: normal; background: #fff; }
+/* "x" keeps one column, so it never lands where "Returned" was just pressed */
+.bookings .act { --returned: 96px; } .bookings .act .btn { min-height: 32px; padding: 4px 8px; vertical-align: middle; } .act .back { min-width: var(--returned); } .bookings .act .del { min-width: 36px; padding: 0; margin-left: 8px; font-size: 22px; line-height: 1; font-weight: 400; border-color: transparent; background: none; color: var(--grey); } .bookings .act .del:first-child { margin-left: calc(var(--returned) + 12px); }
+.bookings .act .del:hover { color: var(--bad); border-color: var(--bad); background: #fff; }
+
+#new { width: min(420px, 100% - 30px); max-height: none; margin: 80px auto auto; padding: 20px; border: 0; border-radius: var(--radius); color: inherit; box-shadow: 0 2px 6px rgba(0,0,0,.18), 0 16px 40px rgba(0,0,0,.2); }
+#new::backdrop { background: rgba(0,0,0,.4); } #new p { margin: 0 0 14px; } #new select { min-width: 160px; } #new #msg:empty { margin: 0; } #msg { font-weight: 600; } #new .btn + .btn { margin-left: 6px; }
+
+@media (max-width: 960px) { .bookings table, .bookings .act .back { font-size: 15px; } .bookings th, .bookings td { padding-inline: 5px; } .bookings .price { padding-right: 14px; } .bookings .act { --returned: 84px; } }
+
+@media (max-width: 760px) {
+  .bookings .nav a { padding-bottom: 18px; margin-bottom: -18px; } /* a thumb-sized link; the bar stays as tall as on Customers */
+  .bookings .box { margin: 10px 0; padding: 12px 13px; border-width: 1px 0; }
+  .bookings .btn, .bookings input, .bookings select, .bookings .tabs button { min-height: 44px; font-size: 16px; } .bookings h1 { line-height: 44px; }
+  .bookings .tabs { flex-wrap: wrap; } .tabs button { padding: 6px 9px; min-width: 44px; }
+  .find { display: flex; align-items: center; gap: 10px; margin: 12px 0; } #q { flex: 1; min-width: 0; margin: 0; }
+
+  /* Each booking becomes a short block: same facts, same order, nothing off the side */
+  .bookings table, .bookings tbody { display: block; font-size: 16px; } .bookings thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bookings tbody tr { display: grid; grid-template-columns: 86px auto 1fr auto; column-gap: 4px; row-gap: 2px; padding: 11px 0; border-top: 1px solid var(--line); }
+  .bookings td { display: block; height: auto; padding: 0; border: 0; white-space: normal; } .bookings .from, .bookings .to, .bookings .act { white-space: nowrap; } .bookings .none { grid-column: 1 / -1; padding: 16px 0; }
+  .bookings .pill { margin: 0 6px 0 0; } .st, .ref, .price { grid-row: 1; } .bookings .price { grid-column: 3 / -1; padding: 0; }
+  .who { grid-area: 2 / 1 / auto / -1; font-size: 17px; } .van { grid-area: 3 / 1 / auto / 3; } .from { grid-area: 4 / 1; } .to { grid-area: 4 / 2; } .to::before { content: "to "; }
+  .act { grid-area: 3 / 3 / span 2 / -1; text-align: right; align-self: end; } .bookings .act .btn { min-width: 44px; min-height: 44px; } .bookings .act .back { min-width: 84px; font-size: 15px; } .bookings .act .del, .bookings .act .del:first-child { margin-left: 4px; }
+
+  #new { margin-top: 15px; } #new .dates { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: center; } #new select { width: 100%; }
+}
+@media (max-width: 359px) { .act { grid-area: 5 / 1 / auto / -1; } }

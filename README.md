@@ -1,6 +1,6 @@
 # tailormade-ui
 
-**Interfaces made to measure.**
+**Interfaces made to measure.** See it working: [vishxly.github.io/tailormade-ui](https://vishxly.github.io/tailormade-ui/)
 
 A design skill for Claude Code and other coding agents. It designs and builds **app screens** (dashboards, tables, boards,
 schedules, forms, reports, AI chat) that work with a keyboard, on a phone, with no data and with far too much, and **websites**

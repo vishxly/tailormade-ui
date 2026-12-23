@@ -14,7 +14,7 @@ description: >-
   bugs that change nothing people see.
 license: MIT
 metadata:
-  version: "0.10.0"
+  version: "0.10.1"
 ---
 
 # Tailormade UI

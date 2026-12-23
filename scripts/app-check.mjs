@@ -399,6 +399,13 @@ try {
       await run('__f.focus({ preventScroll: true })');
     }
     if (!f.ring) add('FAIL', 'focus-ring', `${f.id} shows no focus ring`, at);
+    if (f.off) {
+      // a heavy page scrolls a moment later: look again before saying so
+      await wait(500);
+      f.off = await run(
+        '(r => r.bottom < 1 || r.top > innerHeight - 1 || r.right < 1 || r.left > innerWidth - 1)(__f.getBoundingClientRect())',
+      );
+    }
     if (f.off) add('FAIL', 'focus-hidden', `${f.id} takes focus off screen`, at);
     else if (f.hidden) add('FAIL', 'focus-hidden', `${f.id} is covered by something else while focused`, at);
   }

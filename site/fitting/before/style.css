@@ -1,0 +1,14 @@
+/* Rentwell office styles. Used by every page. */
+:root { --brand: #0f7a6c; --brand-dark: #0b5c52; --grey: #b5b5b5; --line: #eee; --bg: #fafafa; --warn: #f0a500; --bad: #e85d5d; --good: #58b368; --radius: 4px; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Source Sans 3", Arial, sans-serif; font-size: 14px; background: var(--bg); color: #444; }
+.nav { background: var(--brand); color: #fff; padding: 10px 15px; display: flex; gap: 18px; } .nav a { color: #cfe8e4; text-decoration: none; } .nav a.on { color: #fff; font-weight: bold; }
+.box { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 13px; margin: 15px; }
+h1 { font-size: 19px; margin: 0 0 11px; } h2 { font-size: 15px; }
+table { width: 100%; border-collapse: collapse; } th { text-align: left; color: var(--grey); font-size: 11px; text-transform: uppercase; padding: 5px; } td { padding: 5px; border-top: 1px solid var(--line); white-space: nowrap; }
+.btn { background: var(--brand); color: #fff; border: none; border-radius: var(--radius); padding: 5px 9px; cursor: pointer; } .btn:hover { background: var(--brand-dark); } .btn:focus { outline: none; } .btn.light { background: #fff; color: var(--brand); border: 1px solid var(--brand); }
+.pill { display: inline-block; width: 10px; height: 10px; border-radius: 10px; } .pill.out { background: var(--good); } .pill.late { background: var(--bad); } .pill.booked { background: var(--warn); } .pill.back { background: var(--grey); }
+.tabs span { display: inline-block; padding: 6px 10px; cursor: pointer; color: var(--grey); } .tabs span.on { color: var(--brand); border-bottom: 2px solid var(--brand); }
+input, select { border: 1px solid #ddd; border-radius: 3px; padding: 4px; font: inherit; } .muted { color: var(--grey); } .right { float: right; }
+.modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,.4); } .modal.open { display: block; } .modal .in { background: #fff; width: 420px; margin: 80px auto; padding: 20px; border-radius: var(--radius); }
+.card { display: inline-block; width: 230px; margin: 0 10px 10px 0; padding: 12px; border: 1px solid var(--line); vertical-align: top; }

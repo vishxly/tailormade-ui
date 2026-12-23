@@ -13,6 +13,8 @@
     fit: [],
     look: [],
   };
+  // Set window.checkMarks = [] first to get the elements too, for example to draw a mark on each: { kind, e, text }
+  const mark = (kind, e, text) => window.checkMarks?.push({ kind, e, text });
   const cv = Object.assign(document.createElement('canvas'), { width: 1, height: 1 });
   const cx = cv.getContext('2d', { willReadFrequently: true });
   const rgba = c => {
@@ -161,7 +163,10 @@
       need = px >= 24 || (px >= 18.66 && +s.fontWeight >= 700) ? 3 : 4.5,
       r = ratio(mix, bg);
     if (r < need && over(e, bg.by)) out.unknown.push(id(e));
-    else if (r < need) out.contrast.push(`${id(e)}: ${r.toFixed(2)}, needs ${need}`);
+    else if (r < need) {
+      out.contrast.push(`${id(e)}: ${r.toFixed(2)}, needs ${need}`);
+      mark('contrast', e, r);
+    }
   }
   const min = matchMedia('(pointer: coarse)').matches || innerWidth < 600 ? 44 : 24;
   for (const e of document.querySelectorAll(
@@ -176,13 +181,20 @@
     const wide = Math.max(b.width, ...more.map(p => parseFloat(p.width) || 0)),
       tall = Math.max(b.height, ...more.map(p => parseFloat(p.height) || 0));
     const inline = e.tagName === 'A' && getComputedStyle(e).display === 'inline';
-    if (!inline && (wide < min - 0.5 || tall < min - 0.5))
+    if (!inline && (wide < min - 0.5 || tall < min - 0.5)) {
       out.targets.push(`${id(e)}: ${Math.round(wide)}x${Math.round(tall)}, aim for ${min}`);
+      mark('target', e, `${Math.round(wide)} × ${Math.round(tall)}`);
+    }
     const field = /^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName) && !/^(submit|button|reset|image)$/.test(e.type);
     if (field) {
-      if (!e.labels?.length && !e.getAttribute('aria-label') && !e.getAttribute('aria-labelledby'))
+      if (!e.labels?.length && !e.getAttribute('aria-label') && !e.getAttribute('aria-labelledby')) {
         out.labels.push(id(e));
-    } else if (!name(e)) out.names.push(id(e));
+        mark('label', e);
+      }
+    } else if (!name(e)) {
+      out.names.push(id(e));
+      mark('name', e);
+    }
   }
   for (const i of document.images) if (!i.hasAttribute('alt')) out.names.push(`<img> no alt: ${i.src.slice(-40)}`);
   const root = document.documentElement,
@@ -198,7 +210,10 @@
     if (e.closest(real) || e.querySelector(real) || e.parentElement.closest('svg')) continue;
     const r = e.getBoundingClientRect(),
       points = getComputedStyle(e).cursor === 'pointer' && getComputedStyle(e.parentElement).cursor !== 'pointer';
-    if ((points || e.onclick) && !(r.width > innerWidth * 0.9 && r.height > innerHeight * 0.9)) out.mouse.push(id(e)); // a full-screen backdrop is fine
+    if ((points || e.onclick) && !(r.width > innerWidth * 0.9 && r.height > innerHeight * 0.9)) {
+      out.mouse.push(id(e)); // a full-screen backdrop is fine
+      mark('mouse', e);
+    }
   }
 
   // Text drawn over text. Compares the middle band of each line, so tight headings do not count. A layer with its own ground may cover text.
@@ -351,10 +366,12 @@
         return !(e.offsetWidth >= box.scrollWidth - 1);
       });
     if (own.length) wide.splice(0, wide.length, ...own.sort((a, b) => far(b) - far(a))); // name what pushes, not the bars that only follow the page's width
-    if (wide.length || !cut)
+    if (wide.length || !cut) {
+      mark('wide', box, box.scrollWidth - box.clientWidth);
       out.page.push(
         `Sideways overflow${box === root ? '' : ` inside <${box.tagName.toLowerCase()}>`}: ${box.scrollWidth} in ${box.clientWidth}. Look at: ${wide.slice(0, 3).map(id).join(' | ')}`,
       );
+    }
   }
 
   // Signs of a look nobody chose (SKILL.md, section 4). Each can be right for a product, so these are questions, not faults.

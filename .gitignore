@@ -1,2 +1,4 @@
 # Reports of the matching tool
 match/
+# Local preview settings
+.claude/
