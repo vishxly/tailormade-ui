@@ -395,8 +395,10 @@ try {
         still = on === (await look());
       await run('__f.blur()');
       await wait(40);
-      f.ring = still && on !== (await look());
+      const off = await look();
       await run('__f.focus({ preventScroll: true })');
+      await wait(40);
+      f.ring = still && on !== off && on === (await look()); // it must come back with the focus, or something else on the page moved
     }
     if (!f.ring) add('FAIL', 'focus-ring', `${f.id} shows no focus ring`, at);
     if (f.off) {

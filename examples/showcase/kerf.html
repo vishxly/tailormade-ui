@@ -1,0 +1,93 @@
+<!doctype html>
+<!-- Kerf, laser-cut parts. A made-up business. The gear is path traced from scenes/kerf.glsl with scripts/render.mjs -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerf: send a drawing, get the part</title>
+<meta name="description" content="Laser-cut metal from a single piece. Choose steel, thickness and number, and see the price.">
+<meta name="theme-color" content="#08090d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230b0c11'/%3E%3Cpath d='M6 22 26 10' stroke='%23ff7a2e' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="pictures/kerf.webp">
+<link rel="stylesheet" href="../fonts/archivo.css"><link rel="stylesheet" href="base.css">
+<style>
+:root { --font: Archivo, system-ui, sans-serif; --bg: #08090d; --ink: #f4f5f8; --grey: #a5a9b6; --tile: #12141b; --hot: #ff7a2e; --heavy: 620; color-scheme: dark; }
+.hero { position: relative; min-height: max(760px, 100svh); overflow: hidden; display: grid; align-content: space-between; padding: 150px 0 34px; }
+.hero > img { position: absolute; right: 0; top: 0; width: max(100%, 1240px); height: 100%; max-width: none; object-fit: cover; object-position: 62% 40%; animation: heat 1.6s ease-out both; }
+@keyframes heat { from { filter: brightness(0.25); } }
+.hero::before { content: ''; position: absolute; z-index: 1; inset: 0 0 auto; height: 190px; background: linear-gradient(#08090df2, #08090d00); }
+.hero > .wrap { position: relative; z-index: 1; }
+h1 { max-width: 6.2em; font-size: clamp(54px, 7.1vw, 118px); line-height: 0.9; font-weight: 720; font-stretch: 112%; letter-spacing: -0.055em; }
+.hero .lead { max-width: 19em; margin-top: 26px; color: #d3d6df; }
+.quote { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1fr) auto auto; align-items: end; gap: 12px 34px; padding: 20px 20px 20px 30px; border-radius: 34px; background: #14161e9e; box-shadow: inset 0 0 0 1px #ffffff1f, 0 40px 90px #000a; backdrop-filter: blur(26px) saturate(1.4); }
+.quote label, .quote fieldset { display: grid; gap: 4px; margin: 0; padding: 0; border: 0; min-width: 0; font-size: 16px; color: #cfd2dc; }
+.quote legend { padding: 0; }
+.metals { display: flex; gap: 4px; margin-top: 4px; }
+.metals label { position: relative; display: grid; align-content: center; min-height: 48px; padding: 0 17px; border-radius: 24px; background: #ffffff12; color: var(--ink); font-size: 17px; font-weight: 550; cursor: pointer; }
+.metals input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.metals label:hover { background: #ffffff22; }
+.metals label:has(:checked) { background: #fff; color: #0b0c11; }
+.metals label:has(:focus-visible) { outline: 3px solid var(--hot); outline-offset: 2px; }
+.quote input[type=range] { width: 100%; height: 48px; margin: 0; appearance: none; background: none; cursor: pointer; }
+.quote input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--hot) var(--v), #ffffff33 var(--v)); }
+.quote input[type=range]::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -10px; border-radius: 50%; background: #fff; box-shadow: 0 0 24px #ff7a2e; }
+.quote input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: #ffffff33; }
+.quote input[type=range]::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--hot); }
+.quote input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: #fff; }
+.quote b { color: var(--ink); font-weight: 600; }
+.quote output { min-width: 3.1em; font-size: 50px; line-height: 54px; font-weight: 700; letter-spacing: -0.06em; text-align: end; font-variant-numeric: tabular-nums; }
+.quote .btn { background: var(--hot); color: #1d0a00; }
+.quote .btn:hover { background: #ff935a; }
+.how { padding: 150px 0 40px; }
+.how h2 { max-width: 10em; margin-bottom: 54px; }
+.tile { min-height: 420px; box-shadow: inset 0 0 0 1px #ffffff12; }
+.tile b { font-size: clamp(64px, 8vw, 116px); line-height: 0.9; font-weight: 700; letter-spacing: -0.065em; }
+.tile h3 { margin-top: auto; }
+.photo { min-height: 560px; }
+.photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 74% 40%; }
+.photo > div { position: relative; margin-top: auto; }
+.photo p { color: #d3d6df; }
+.drop { align-items: center; justify-content: center; text-align: center; border: 2px dashed #ffffff40; box-shadow: none; background: #0c0e14; }
+.drop h3 { margin: 0; } .drop .btn { margin-top: 24px; }
+.drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.drop:has(:focus-visible) { border-color: var(--hot); }
+.drop.over { border-color: var(--hot); background: #1b120d; }
+.end { padding: 150px 0 120px; text-align: center; }
+.end h2 { font-size: clamp(46px, 8vw, 120px); font-weight: 720; font-stretch: 112%; }
+.end .btn { margin-top: 34px; background: var(--hot); color: #1d0a00; }
+@media (max-width: 1100px) { .quote { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .metals { flex-wrap: wrap; } .quote fieldset { grid-column: 1 / -1; } .quote output { text-align: start; } }
+@media (max-width: 860px) {
+  .hero { padding: 108px 0 20px; min-height: 900px; }
+  .hero > img { top: 330px; height: 430px; width: 700px; right: -110px; mask: linear-gradient(#0000, #000 14% 80%, #0000); }
+  h1 { max-width: none; font-size: clamp(40px, 12.8vw, 62px); }
+  .hero .lead { max-width: 15em; margin-top: 16px; }
+  .quote { gap: 14px 18px; padding: 20px; border-radius: 28px; }
+  .quote .btn { padding: 0 18px; }
+  .how { padding: 80px 0 20px; } .how h2 { margin-bottom: 30px; }
+  .end { padding: 100px 0 80px; }
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><a class="brand" href="#top">Kerf</a><a href="#how">How it works</a><a class="keep" href="#send">Send a drawing</a></nav>
+<main id="top">
+<section class="hero"><img src="pictures/kerf.webp" width="2200" height="1375" alt="A steel gear lifting out of the sheet it was cut from, its edges still glowing">
+  <div class="wrap"><h1>Send a drawing. Get the part.</h1><p class="lead">Laser-cut metal from a single piece, on your bench in three days.</p></div>
+  <form class="quote wrap" id="quote"><fieldset><legend>Metal</legend><div class="metals"><label><input type="radio" name="metal" value="1" checked>Steel</label><label><input type="radio" name="metal" value="1.7">Stainless</label><label><input type="radio" name="metal" value="1.45">Aluminium</label></div></fieldset>
+    <label><span>Thickness <b id="thick">3 mm</b></span><input type="range" id="mm" min="1" max="12" value="3" aria-label="Thickness in millimetres"></label><label><span>How many <b id="many">10</b></span><input type="range" id="n" min="1" max="100" value="10" aria-label="How many"></label><output id="sum" for="mm n">£61</output><a class="btn" href="#send">Send a drawing</a></form>
+</section>
+<section class="how wrap" id="how"><h2>One gear, or a hundred. The same care.</h2><div class="tiles">
+  <article class="tile photo w8"><img src="pictures/kerf.webp" width="2200" height="1375" alt="" loading="lazy"><div><h3>A cut as thin as a hair</h3><p>A tenth of a millimetre of light takes the metal away. What stays is your part.</p></div></article>
+  <article class="tile w4"><b>0.1</b><h3>millimetres, every time</h3><p>Measured on the first part and the last.</p></article>
+  <article class="tile w4"><b>3</b><h3>days to your door</h3><p>Drawing in by noon, cut the same evening.</p></article>
+  <label class="tile drop w8" id="send"><h3 id="dropsay">Drop your drawing here</h3><p>DXF, SVG or PDF. It stays on your computer: this page is only an example.</p><span class="btn">Choose a file</span><input type="file" id="file" accept=".dxf,.svg,.pdf"></label></div></section>
+<section class="end wrap"><h2>Draw it tonight. Hold it on Friday.</h2><a class="btn" href="#send">Send a drawing</a></section>
+</main>
+<footer class="foot wrap"><p>Kerf is a made-up business.</p><a href="../../index.html#samples">Made with tailormade-ui</a></footer>
+<p class="sr" role="status" id="live"></p>
+<script type="module">
+const $ = id => document.getElementById(id), price = () => { const m = +$('mm').value, n = +$('n').value, f = +document.querySelector('[name=metal]:checked').value; $('thick').textContent = `${m} mm`; $('many').textContent = n; $('sum').textContent = '£' + Math.round(18 + n * (1.9 + m * 0.8) * f * (1 - Math.min(0.35, n / 260))).toLocaleString('en-GB'); $('mm').style.setProperty('--v', `${(m - 1) / 11 * 100}%`); $('n').style.setProperty('--v', `${(n - 1) / 99 * 100}%`); };
+$('quote').addEventListener('input', price); price();
+const got = f => { if (!f) return; const ok = /\.(dxf|svg|pdf)$/i.test(f.name); $('dropsay').textContent = ok ? `${f.name} fits. We would cut it tonight.` : `${f.name} is not a drawing we can read. Try DXF, SVG or PDF.`; $('live').textContent = $('dropsay').textContent; };
+$('file').addEventListener('change', e => got(e.target.files[0])); for (const [n, on] of [['dragover', true], ['dragleave', false], ['drop', false]]) $('send').addEventListener(n, e => { e.preventDefault(); $('send').classList.toggle('over', on); if (n === 'drop') got(e.dataTransfer.files[0]); });
+</script>
+</body></html>

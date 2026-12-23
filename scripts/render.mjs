@@ -1,14 +1,19 @@
 // Renders a picture with real light from a small GLSL scene: a landscape, a product, a field of silk. No dependencies, no 3D program.
-//   node render.mjs scene.glsl --out picture.webp [--size 2400x1500] [--samples 64] [--quality 0.84]
+//   node render.mjs scene.glsl --out picture.webp [--size 2400x1500] [--samples 64] [--quality 0.84] [--cut]
+// --cut leaves the set away and keeps only the subject, on nothing, to lay over a headline (scenes that use studio.glsl).
 // The scene file defines  vec4 shade(vec2 p, vec2 size, inout uint seed)  and returns linear light and alpha for the pixel position p (0,0 is bottom left).
 // It is called once per sample with p jittered inside the pixel; use rnd(seed) for soft shadows, bounces and blur. References: references/render.md
 import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { openBrowser } from './chrome.mjs';
 
 const args = process.argv.slice(2),
   opt = (n, d) => (args.includes('--' + n) ? args[args.indexOf('--' + n) + 1] : d),
-  known = ['out', 'size', 'samples', 'quality'],
-  wrong = args.find((a, i) => (a.startsWith('--') ? !known.includes(a.slice(2)) : i && !args[i - 1].startsWith('--'))),
+  known = ['out', 'size', 'samples', 'quality', 'cut'],
+  wrong = args.find((a, i) =>
+    a.startsWith('--') ? !known.includes(a.slice(2)) : i && (!args[i - 1].startsWith('--') || args[i - 1] === '--cut'),
+  ),
   file = args[0],
   out = opt('out'),
   [w, h] = opt('size', '2400x1500').split('x').map(Number),
@@ -32,6 +37,17 @@ float rnd(inout uint s){s=s*747796405u+2891336453u;uint r=((s>>((s>>28u)+4u))^s)
 `,
   TAIL = `
 void main(){vec2 p=gl_FragCoord.xy+uOff;uint s=hash(uint(p.x)+hash(uint(p.y)+hash(uint(uFrame)+7u)));vec2 j=vec2(rnd(s),rnd(s))-.5;vec4 c=shade(p+j,uSize,s);if(any(isnan(c))||any(isinf(c)))c=vec4(0,0,0,1);frag=vec4(min(c.rgb,vec3(24.))*c.a,c.a);}`;
+
+// #include "name.glsl" looks beside the scene first, then among the skill's own parts in assets/render
+const source = f =>
+  fs.readFileSync(f, 'utf8').replace(/^[ \t]*#include "([\w./-]+)".*$/gm, (_, name) => {
+    const at = [
+      path.join(path.dirname(f), name),
+      path.join(path.dirname(fileURLToPath(import.meta.url)), '../assets/render', name),
+    ].find(p => fs.existsSync(p));
+    if (!at) throw new Error(`${f} includes ${name}, which is neither beside it nor in assets/render`);
+    return source(at);
+  });
 
 const b = await openBrowser('render');
 try {
@@ -110,7 +126,7 @@ try {
   };
   const start = performance.now(),
     type = /\.png$/i.test(out) ? 'image/png' : /\.jpe?g$/i.test(out) ? 'image/jpeg' : 'image/webp',
-    code = HEAD + fs.readFileSync(file, 'utf8') + TAIL,
+    code = HEAD + (args.includes('--cut') ? '#define CUT true\n' : '') + source(file) + TAIL,
     from = JSON.stringify(code);
   // a large picture takes longer than one answer may: start it, then ask now and then
   await b.run(

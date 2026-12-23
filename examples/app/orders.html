@@ -12,7 +12,7 @@
   <main class="a-main">
     <div class="a-split">
       <div style="display:flex;flex-direction:column;flex:1;min-width:0" id="left">
-        <header class="a-head"><div><h1>Orders</h1><p id="late"></p></div><button class="a-btn u-press" id="find">Find <span class="a-kbd">Ctrl K</span></button><button class="a-btn icon u-press" id="more" aria-label="View options">⋯</button></header>
+        <header class="a-head"><div><h1 id="title">Orders</h1><p id="late"></p></div><button class="a-btn u-press" id="find">Find <span class="a-kbd">Ctrl K</span></button><button class="a-btn icon u-press" id="more" aria-label="View options">⋯</button></header>
         <div class="a-tools"><div class="a-seg" id="tabs" role="radiogroup" aria-label="Order status"></div><input class="a-input a-search" type="search" id="q" aria-label="Search orders" placeholder="Search customer or order…"></div>
         <div id="list" tabindex="-1" style="display:flex;flex:1;min-height:0;outline:0"><div id="table" style="flex:1;min-width:0"></div></div>
       </div>
@@ -47,7 +47,7 @@ function show(o) {
 }
 function tabs() { $('tabs').replaceChildren(...TABS.map(t => el('label', {}, el('input', { type: 'radio', name: 'status', value: t, checked: t === tab, onchange: () => { tab = t; apply(); keep(); } }), t, el('span', { className: 'a-num a-muted', textContent: t === 'All' || t === 'Shipped' ? '' : orders.filter(match[t] || (o => o.status === t)).length })))); }
 const apply = () => table.filter(tab === 'All' ? null : match[tab] || (o => o.status === tab));
-function refresh() { const f = document.activeElement?.name === 'status'; tabs(); if (f) $('tabs').querySelector(':checked').focus(); table.refresh(); const n = orders.filter(late).length; $('late').textContent = n ? `${n} late, ${orders.filter(o => o.status === 'To pack' && !late(o)).length} more to pack` : 'Nothing is late'; }
+function refresh() { const f = document.activeElement?.name === 'status'; tabs(); if (f) $('tabs').querySelector(':checked').focus(); table.refresh(); const n = orders.filter(late).length; $('title').textContent = n ? `${n} ${n === 1 ? 'order is' : 'orders are'} late` : 'Nothing is late'; $('late').textContent = `${orders.filter(o => o.status === 'To pack' && !late(o)).length} more to pack`; }
 function load() { table.status('loading'); $('late').textContent = 'Loading…'; setTimeout(() => { table.set(orders); apply(); refresh(); if ($('q').value) table.query($('q').value); }, 350); }
 $('q').value = params.get('q') || ''; $('q').oninput = () => { table.query($('q').value); keep(); };
 menu($('more'), () => [{ label: 'Compact rows', hint: document.body.dataset.density ? 'On' : 'Off', run: () => { document.body.toggleAttribute('data-density'); if (document.body.hasAttribute('data-density')) document.body.dataset.density = 'compact'; table.refresh(); } }, { label: 'Reload orders', run: load }]);

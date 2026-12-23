@@ -67,17 +67,14 @@ filters. Keep it to about a third of the first screen and off small text; beside
 too, or it becomes the brightest thing on the page. Avoid detailed faces and hands. If a shape looks wrong, make it simpler,
 not more detailed. Look at it large and at phone size.
 
-**Four worked examples,** to see how far to go. Do not reuse their ideas: they belong to a builder, a care home, a
-developer service and a pottery studio.
+**Worked examples,** to see how far to go. Do not reuse their ideas: they belong to a speaker, a care home, a developer service, a workshop and a calendar.
 
-- `examples/money-owed/` (app): payments are bricks laid up to a line at Friday's wages. The wall and the days-late plates
-  are loud; the list, form and panel are plain. The same mark means the same thing in all three.
-- `examples/rota-website/` (website): every name is a sewn name tape. It makes the working rota, the price label, the notes
-  and the trial form, and an empty shift is an unsewn outline.
-- `examples/pottery-studio/` (app, three screens): light slip on dark clay marks what is used, pounds or kiln hours, and bare clay is what is left.
-  The same trail is the month's money, the week's kilns and the charts inside the assistant's answers. On a phone it changes shape, not size.
-- `examples/webhook-website/` (website): a retry schedule is a slide rule with a glass cursor. It opens the page large, then
-  works as a row per endpoint, the record of one event, the pause and the price slider.
+- `examples/showcase/halo.html`: a speaker "you can see through". Its name stands behind the ring, in huge letters, and you read it through the hole. The picture proves the sentence.
+- `examples/showcase/handover.html`: a week of shifts is seven by three clay tiles, and the empty place is the shift nobody has. Further down the real rota has the same gap, and the same orange tile drops into it.
+- `examples/showcase/sendwell.html`: "we keep knocking" is a row of closed doors, and light from the one that opens. The control below has one door for every attempt.
+- `examples/showcase/kerf.html`: a gear leaves its steel sheet with the cut still hot. Beside it you choose metal, thickness and number, and see the price.
+- `examples/showcase/cadence.html`: seven panes of glass, one a day. Each colour stays that day's colour in the calendar.
+- `examples/app/` (eight work screens): no picture at all. A dark quiet frame, one bright sheet, and the answer as the title. That is the right amount for a tool.
 
 ## 6. Test it
 

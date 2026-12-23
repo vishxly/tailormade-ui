@@ -122,8 +122,7 @@ Limits: choices stated, not watched, and the new description was written after s
 
 ## Notes
 
-Our winning pages are in `examples/money-owed`, `examples/rota-website`, `examples/webhook-website` and `examples/pottery-studio`, with most of the
-faults the judges named put right afterwards. The scores above are for the pages before those fixes.
+The pages that were judged have since been replaced by newer examples. They are in the history of this repository, version 0.10.
 
 Versions: impeccable 4.13.1, taste-skill 2.5.1, frontend-design 1.1.1, ui-ux-pro-max 08bf7cb, interface-design 2f9be32.
 

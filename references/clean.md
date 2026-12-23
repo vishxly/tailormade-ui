@@ -13,8 +13,8 @@ details is a template. A clean page with a hundred is a product.
 ## 1. One object, large, then its mark
 
 Find an **object** that explains the product by itself (`idea.md`), and give it a third of the first screen: real scale, real
-material, the accent at full strength, something to drag or read. A retry schedule as a slide rule with a glass cursor. A
-colour tool as a paint card. The first of these is built out in `examples/webhook-website/`. A few marks a few pixels wide are not an object; nobody saves them.
+material, the accent at full strength, something to drag or read. A week as seven panes of
+coloured glass. A retry as a row of doors. Both are built out in `examples/showcase/`, and `render.md` shows how to draw them. A few marks a few pixels wide are not an object; nobody saves them.
 
 **The frame weighs less than the content.** A thick bezel, a grey tray, tinted sheets that turn muddy where they overlap, a glare
 across the text: all of these make the picture duller than the thing it shows. The words or marks people came for are the

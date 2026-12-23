@@ -21,7 +21,7 @@ This guide is for new screens. For one that people already use, `refine.md` come
 A tool used all day should be calm, not anonymous. Give it, at the least: the product's name set with some care in
 the header, two grounds that differ (such as a coloured bar or list beside a white work area), a typeface chosen for
 its numbers, and one part that could only belong here (`idea.md`). White, grey and one accent is where a design
-starts, not where it ends. `examples/pottery-studio/` shows how far a daily tool can go: money, assistant and calendar in one material.
+starts, not where it ends. `examples/app/` shows eight screens that get all of this from one theme file.
 
 ## Screens people work from
 

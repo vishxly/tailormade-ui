@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- Handover, rotas for care homes. A made-up product. The week of clay is path traced from scenes/handover.glsl with scripts/render.mjs -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Handover: every shift, covered</title>
+<meta name="description" content="The rota for care homes that sees the gap before you do, and asks the right person.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg%3E%3Crect x='3' y='3' width='12' height='12' rx='4' fill='%23f7c52f'/%3E%3Crect x='17' y='3' width='12' height='12' rx='4' fill='%23ff5a24'/%3E%3Crect x='3' y='17' width='12' height='12' rx='4' fill='%232c9be8'/%3E%3Crect x='17' y='17' width='12' height='12' rx='4' fill='%236f4fd6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" as="image" href="pictures/handover.webp">
+<link rel="stylesheet" href="../fonts/instrument-sans.css"><link rel="stylesheet" href="base.css">
+<style>
+:root { --font: 'Instrument Sans', system-ui, sans-serif; --bg: #fff; --ink: #1b1238; --grey: #5d5676; --tile: #f5f3fb; --early: #f7c52f; --late: #35a7f0; --night: #7857de; --new: #ff5a24; }
+.hero { position: relative; overflow: hidden; background: #e8e2f1; }
+.hero > img { position: absolute; left: 50%; bottom: 0; width: max(100%, 1180px); max-width: none; translate: -50% 0; }
+.hero::after { content: ''; position: absolute; inset: auto 0 0; height: 160px; background: linear-gradient(#fff0, #fff); }
+.top { position: relative; padding: 136px 0 min(46vw, 740px); text-align: center; }
+h1 { font-size: clamp(56px, 9.4vw, 140px); line-height: 0.92; font-weight: 600; letter-spacing: -0.065em; }
+.top .lead { max-width: 23em; margin: 22px auto 0; color: #453c63; }
+.top .acts { justify-content: center; margin-top: 28px; }
+.rota { position: relative; z-index: 2; margin-top: -90px; padding: 30px; border-radius: 36px; background: #fff; box-shadow: 0 40px 110px #4a35802e, 0 0 0 1px #1b12380d; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.bar h2 { font-size: 26px; letter-spacing: -0.035em; }
+.grid { display: grid; grid-template-columns: 74px repeat(7, minmax(0, 1fr)); gap: 8px; }
+.grid > * { display: grid; align-content: center; }
+.grid .d { padding-bottom: 4px; font-weight: 600; text-align: center; }
+.grid .r { color: var(--grey); font-weight: 500; }
+.s { min-height: 74px; padding: 8px; border-radius: 20px; background: color-mix(in oklab, var(--c) 30%, #fff); font-size: 16px; line-height: 1.25; font-weight: 500; text-align: center; box-shadow: inset 0 -4px 0 color-mix(in oklab, var(--c) 34%, transparent); }
+button.s { border: 0; background: none; box-shadow: inset 0 0 0 2.5px var(--new); color: #b2320a; font-weight: 600; animation: ask 2.4s ease-in-out infinite; }
+@keyframes ask { 50% { box-shadow: inset 0 0 0 2.5px var(--new), 0 0 0 8px #ff5a2424; } }
+.s.new { background: var(--new); color: #2a0b00; box-shadow: inset 0 -4px 0 #0000001f, 0 16px 34px #ff5a2459; animation: land 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+@keyframes land { from { translate: 26px -120px; rotate: 14deg; scale: 1.15; } }
+.pick { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; padding: 16px 18px; border-radius: 24px; background: var(--tile); font-weight: 500; }
+.pick[hidden] { display: none; }
+.pick span { margin-inline-end: auto; }
+.pick button { min-height: 46px; padding: 0 20px; border: 0; border-radius: 23px; background: #fff; font-weight: 600; box-shadow: 0 1px 3px #1b123826; }
+.pick button:hover { background: var(--ink); color: #fff; }
+.more { padding: 150px 0 40px; }
+.more h2 { max-width: 11em; margin-bottom: 52px; }
+.tile.a { background: #ffe9a6; } .tile.b { background: #cfeaff; } .tile.c { background: #ded4ff; } .tile.d { background: #ffd9c9; }
+.tile p { color: #3d3458; }
+.tile .fig { margin-top: auto; font-size: clamp(76px, 9vw, 132px); line-height: 0.86; font-weight: 600; letter-spacing: -0.07em; }
+.tile .note { margin-top: auto; color: var(--ink); padding: 18px 20px; border-radius: 24px 24px 24px 6px; background: #fff; font-weight: 500; }
+.tile .note + .note { margin: 10px 0 0 auto; border-radius: 24px 24px 6px 24px; background: var(--ink); color: #fff; }
+.end { padding: 150px 0 120px; text-align: center; }
+.end h2 { font-size: clamp(48px, 8vw, 118px); }
+.end .lead { margin: 18px auto 30px; color: var(--grey); }
+@media (max-width: 860px) {
+  .hero > img { width: 860px; }
+  .top { padding: 108px 0 400px; }
+  .rota { margin-top: -60px; padding: 16px; border-radius: 28px; }
+  .grid { grid-template-columns: 56px repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .grid .off { display: none; }
+  .s { font-size: 15px; padding: 6px; }
+  .more { padding: 90px 0 20px; } .more h2 { margin-bottom: 30px; }
+  .end { padding: 100px 0 80px; }
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><a class="brand" href="#top">Handover</a><a href="#rota">The rota</a><a href="#more">Why it works</a><a class="keep" href="#start">Start free</a></nav>
+<main id="top">
+<section class="hero"><img src="pictures/handover.webp" width="2200" height="1375" alt="A week of shifts as soft clay tiles, seven across and three down. One is missing, and an orange tile is on its way"><div class="top wrap"><h1>Every shift, covered</h1><p class="lead">The rota for care homes. It sees the gap before you do, and asks the right person.</p><div class="acts"><a class="btn" href="#rota">Fill the gap</a></div></div></section>
+<section class="rota wrap" id="rota" aria-labelledby="rt"><div class="bar"><h2 id="rt">11 to 17 January</h2><p id="state" role="status">One shift is open</p></div><div class="grid" id="grid"></div><div class="pick" id="pick" hidden></div></section>
+<section class="more wrap" id="more"><h2>You keep the people. It keeps the rules.</h2><div class="tiles">
+  <article class="tile a w7"><h3>Rest is not up for discussion</h3><p>Nobody is asked before they have had their hours off. Not even when you are desperate.</p><p class="fig" style="color:var(--ink)">11 h</p></article>
+  <article class="tile b w5"><h3>One tap to say yes</h3><p>No app to learn for your staff. It is a text.</p><p class="note">Thursday late, 14:00 to 21:30. Can you?</p><p class="note">Yes!</p></article>
+  <article class="tile c w5"><h3>Someone who can give medicines</h3><p>On every shift, or Handover will not call it full.</p><p class="fig" style="color:var(--ink)">24/7</p></article>
+  <article class="tile d w7"><h3>Next month starts from this one</h3><p>Copy it, move the names that change, and go home on time on Sunday.</p><p class="fig" style="color:var(--ink)">9 min</p></article></div></section>
+<section class="end wrap" id="start"><h2>Have your Sunday back</h2><p class="lead">Free for 30 days. £2.50 a person after that.</p><div class="acts" style="justify-content:center"><a class="btn" href="#rota">Try the rota</a></div></section>
+</main>
+<footer class="foot wrap"><p>Handover is a made-up product.</p><a href="../../index.html#samples">Made with tailormade-ui</a></footer>
+<script type="module">
+const $ = id => document.getElementById(id), el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); if (p.style) e.style.cssText = p.style; e.append(...k); return e; }, DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], ROWS = [['Early', '--early', ['Joan', 'Femi', 'Priya', 'Bea', 'Carol', 'Joan', 'Femi']], ['Late', '--late', ['Tomasz', 'Bea', 'Lewis', null, 'Denise', 'Priya', 'Tomasz']], ['Night', '--night', ['Grace', 'Marek', 'Grace', 'Paul', 'Sunita', 'Paul', 'Marek']]];
+const off = i => ([0, 1, 5, 6].includes(i) ? ' off' : ''); let who = null;
+function draw(focus) {
+  $('grid').replaceChildren(el('span'), ...DAYS.map((d, i) => el('span', { className: 'd' + off(i), textContent: `${d} ${11 + i}` })), ...ROWS.flatMap(([n, c, names]) => [el('span', { className: 'r', textContent: n }), ...names.map((p, i) => p ? el('span', { className: 's' + off(i), style: `--c:var(${c})`, textContent: p }) : who ? el('span', { className: 's new', textContent: who }) : el('button', { type: 'button', className: 's', id: 'gap', ariaLabel: 'Thursday late is open. Fill it', textContent: 'Open', onclick: ask }))]));
+  $('state').textContent = who ? 'Every shift is covered' : 'One shift is open'; if (who) { $('pick').hidden = false; const undo = el('button', { type: 'button', textContent: 'Take it back', onclick: () => { who = null; $('pick').hidden = true; draw(true); } }); $('pick').replaceChildren(el('span', { textContent: `${who} said yes. Thursday late is covered.` }), undo); undo.focus({ preventScroll: true }); } else if (focus) $('gap').focus({ preventScroll: true });
+}
+function ask() { $('pick').hidden = false; $('pick').replaceChildren(el('span', { textContent: 'Rested, trained and free on Thursday:' }), ...['Aisha', 'Carol', 'Femi'].map(n => el('button', { type: 'button', textContent: `Ask ${n}`, onclick: () => { who = n; draw(); } }))); $('pick').querySelector('button').focus({ preventScroll: true }); }
+draw();
+</script>
+</body></html>

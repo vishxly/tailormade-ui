@@ -1,7 +1,6 @@
 # Chat with an assistant
 
-Working part: `assets/app/chat.js` with `chat.css`. Used for real in `examples/app/ask.html` and, with charts and bookings inside
-the answers, in `examples/pottery-studio/assistant.html`. If the project already has shadcn/ui,
+Working part: `assets/app/chat.js` with `chat.css`. Used for real in `examples/app/ask.html`. If the project already has shadcn/ui,
 AI Elements or the like, keep those and match the behaviour below.
 
 ## Before the chat

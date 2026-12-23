@@ -1,0 +1,84 @@
+<!doctype html>
+<!-- Sendwell, webhooks that arrive. A made-up product. The doors are path traced from scenes/sendwell.glsl with scripts/render.mjs -->
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sendwell: webhooks that keep knocking</title>
+<meta name="description" content="Send one event. Sendwell delivers it, and tries again for three days if nobody answers.">
+<meta name="theme-color" content="#1b2c85">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%231e309a'/%3E%3Cpath d='M11 6h10v20H11z' fill='%23ffc355'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="pictures/sendwell.webp">
+<link rel="stylesheet" href="../fonts/hanken-grotesk.css"><link rel="stylesheet" href="../fonts/geist-mono.css"><link rel="stylesheet" href="base.css">
+<style>
+:root { --font: 'Hanken Grotesk', system-ui, sans-serif; --mono: 'Geist Mono', ui-monospace, monospace; --bg: #0d1547; --ink: #f6f7ff; --grey: #b5bdec; --tile: #18236a; --gold: #ffc65c; --heavy: 620; color-scheme: dark; }
+.hero { position: relative; min-height: max(760px, 100svh); overflow: hidden; display: grid; align-content: space-between; }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 100%; }
+.hero::after { content: ''; position: absolute; inset: auto 0 0; height: 34%; background: linear-gradient(#0d154700, #0d1547); }
+.top { position: relative; padding-top: 116px; text-align: center; }
+h1 { font-size: clamp(50px, 8.2vw, 124px); line-height: 0.94; font-weight: 640; letter-spacing: -0.06em; }
+.top .lead { max-width: 24em; margin: 18px auto 0; color: #dfe4ff; }
+.line { position: relative; z-index: 2; margin-bottom: 30px; padding: 22px 28px 18px; border-radius: 34px; background: #0e1850a6; box-shadow: inset 0 0 0 1px #ffffff2b, 0 40px 90px #050a2ecc; backdrop-filter: blur(24px) saturate(1.4); }
+.line .say { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px; font-size: 18px; }
+.line b { font-size: 26px; font-weight: 620; letter-spacing: -0.03em; }
+.knocks { position: relative; margin-top: 12px; }
+.knocks ol { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.knocks li { display: grid; justify-items: center; gap: 10px; color: var(--grey); font-size: 16px; }
+.knocks i { width: 26px; height: 40px; border-radius: 6px 6px 2px 2px; background: #3a4bb0; box-shadow: inset -7px 0 0 -4px #ffffff40; transition: background 0.3s, box-shadow 0.3s; }
+.knocks .was i { background: #5b6bd6; }
+.knocks .here i { background: var(--gold); box-shadow: 0 0 40px 6px #ffc65cb3; }
+.knocks .here { color: #fff; font-weight: 600; }
+.knocks input { position: absolute; inset: -4px 0 0; width: 100%; height: calc(100% + 8px); margin: 0; opacity: 0; cursor: pointer; }
+.knocks:has(:focus-visible) { outline: 3px solid var(--gold); outline-offset: 8px; border-radius: 10px; }
+.parts { padding: 130px 0 40px; }
+.parts h2 { max-width: 10em; margin-bottom: 52px; }
+pre { margin: auto 0 0; padding: 24px; overflow-x: auto; border-radius: 22px; background: #0b1240; font: 15.5px/1.75 var(--mono); color: #dbe1ff; }
+pre i { font-style: normal; color: var(--gold); }
+.gold { background: var(--gold); color: #241600; } .gold p { color: #573a00; }
+.tile .fig { margin-top: auto; font-size: clamp(80px, 10vw, 150px); line-height: 0.84; font-weight: 640; letter-spacing: -0.07em; }
+.log { display: grid; gap: 10px; margin-top: auto; }
+.log li { display: grid; grid-template-columns: 74px 1fr auto; gap: 12px; padding: 13px 18px; border-radius: 18px; background: #ffffff12; font-variant-numeric: tabular-nums; }
+.log span:last-child { color: var(--grey); } .log .ok { background: var(--gold); color: #241600; font-weight: 600; } .log .ok span:last-child { color: #573a00; }
+.end { padding: 160px 0 130px; text-align: center; }
+.end h2 { font-size: clamp(48px, 8vw, 118px); }
+.end .btn { margin-top: 34px; background: var(--gold); color: #241600; }
+.end .btn:hover { background: #ffd789; }
+@media (max-width: 860px) {
+  .hero { min-height: max(820px, 100svh); }
+  .top { padding-top: 104px; }
+  .hero > img { object-position: 74% 100%; height: 92%; top: 0; }
+  .line { width: calc(100% - 24px); margin-bottom: 14px; padding: 18px 16px 14px; border-radius: 28px; }
+  .knocks i { width: 20px; height: 32px; }
+  .knocks li { font-size: 14px; }
+  .knocks li:not(.here) span { visibility: hidden; }
+  .knocks li span { white-space: nowrap; }
+  .log li { grid-template-columns: 62px 1fr; } .log span:last-child { grid-column: 2; }
+  .parts { padding: 84px 0 20px; } .parts h2 { margin-bottom: 30px; }
+  .end { padding: 100px 0 84px; }
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><a class="brand" href="#top">Sendwell</a><a href="#parts">How it works</a><a class="keep" href="#start">Start free</a></nav>
+<main id="top">
+<section class="hero"><img src="pictures/sendwell.webp" width="2200" height="1375" alt="A row of closed blue doors at night. One stands open, and golden light falls out of it">
+  <div class="top wrap"><h1>We keep knocking</h1><p class="lead">Send one event. If your customer’s server does not answer, Sendwell tries again for three days.</p></div>
+  <div class="line wrap" id="line"><p class="say"><b id="when">Attempt 7, after 19 hours</b><span id="what">Their server is back. Delivered.</span></p><div class="knocks"><ol id="doors"></ol><input type="range" id="try" min="1" max="10" value="7" aria-label="Attempt"></div></div>
+</section>
+<section class="parts wrap" id="parts"><h2>Fire it once. Forget about it.</h2><div class="tiles">
+  <article class="tile w7"><h3>One call from you</h3><p>We sign it, send it, and keep the proof.</p><pre tabindex="0" aria-label="Example"><code>await sendwell.send({
+  to: <i>'customer_812'</i>,
+  event: <i>'order.paid'</i>,
+  data: order,
+});</code></pre></article>
+  <article class="tile gold w5"><h3>Free for small shops</h3><p>Events a month, with every feature.</p><p class="fig" style="color:inherit">10,000</p></article>
+  <article class="tile w12"><h3>Every knock is written down</h3><p>So “we never got it” is a short conversation.</p><ul class="log"><li><span>21:13</span><span>order.paid to customer_812</span><span>503, no answer</span></li><li><span>21:18</span><span>order.paid to customer_812</span><span>503, no answer</span></li><li class="ok"><span>16:20</span><span>order.paid to customer_812</span><span>200 in 76 ms</span></li></ul></article></div></section>
+<section class="end wrap" id="start"><h2>Never lose an event again</h2><a class="btn" href="#top">Start free</a></section>
+</main>
+<footer class="foot wrap"><p>Sendwell is a made-up product.</p><a href="../../index.html#samples">Made with tailormade-ui</a></footer>
+<script type="module">
+const $ = id => document.getElementById(id), T = [['now', 'at once'], ['5 s', 'after 5 seconds'], ['1 min', 'after 1 minute'], ['10 min', 'after 10 minutes'], ['1 h', 'after 1 hour'], ['7 h', 'after 7 hours'], ['19 h', 'after 19 hours'], ['31 h', 'after 31 hours'], ['43 h', 'after 43 hours'], ['72 h', 'after 3 days']];
+$('doors').append(...T.map(([t]) => { const li = document.createElement('li'); li.append(document.createElement('i'), Object.assign(document.createElement('span'), { textContent: t })); return li; }));
+const show = () => { const n = +$('try').value; [...$('doors').children].forEach((d, i) => { d.className = i === n - 1 ? 'here' : i < n - 1 ? 'was' : ''; }); $('when').textContent = `Attempt ${n}, ${T[n - 1][1]}`; $('what').textContent = n === 1 ? 'They answer straight away. Delivered.' : n === 10 ? 'The last try. Delivered, or we tell you.' : `Nobody opened ${n - 1 === 1 ? 'once' : `${n - 1} times`}. This time: delivered.`; $('try').setAttribute('aria-valuetext', $('when').textContent + '. ' + $('what').textContent); };
+$('try').addEventListener('input', show); show();
+</script>
+</body></html>

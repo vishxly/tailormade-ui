@@ -1,20 +1,264 @@
-/* The example's own look: roasted-coffee neutrals and a copper-green accent. A product changes about this much. */
+/* The example's own look: a dark, quiet frame, one bright sheet to work on, and colour only where it means something.
+   Everything the eight screens share is in this file: a product changes about this much. */
 @import url('../fonts/hanken-grotesk.css');
 :root {
   --font: 'Hanken Grotesk', system-ui, sans-serif;
-  --bg: light-dark(#f3f1ee, #151311);
-  --surface: light-dark(#fffefc, #1c1a17);
-  --raised: light-dark(#fff, #262320);
-  --border: light-dark(#e6e1da, #34302b);
-  --control: light-dark(#857c71, #857c72);
-  --text: light-dark(#211d18, #ece7e0);
-  --muted: light-dark(#655d53, #aea598);
-  --accent: light-dark(#1f6b57, #7fcfb6);
-  --on-accent: light-dark(#fff, #0b2a20);
-  --tint: light-dark(#e6f1ed, #1f332c);
+  --frame: #0c1411;
+  --bg: light-dark(#f3f6f3, #0c1411);
+  --surface: light-dark(#fff, #151e1a);
+  --raised: light-dark(#fff, #1e2924);
+  --border: light-dark(#e6ebe6, #28332e);
+  --control: light-dark(#7c8a83, #75857d);
+  --text: light-dark(#0c1613, #eaf1ed);
+  --muted: light-dark(#53605a, #a2b1a9);
+  --accent: light-dark(#0b6b4d, #6fdcb0);
+  --on-accent: light-dark(#fff, #04261a);
+  --tint: light-dark(#e2f4eb, #17352a);
+  --ok: light-dark(#0f6d45, #7fdcae);
+  --warn: light-dark(#8a4d00, #f4bd66);
+  --danger: light-dark(#c01f2e, #ff9a96);
+  --danger-bg: light-dark(#fdebeb, #3b1b1d);
   --c1: light-dark(#0b7a58, #2fae86);
   --c2: light-dark(#4066c2, #5c82da);
   --c3: light-dark(#988710, #b39f18);
   --c4: light-dark(#835cbe, #9d79d7);
   --c5: light-dark(#c35a22, #de7949); /* chart series: checked with a colour-blind validator, in this order */
+  --radius: 12px;
+  --row: 50px;
+  --ctl: 40px;
+  --shadow: 0 1px 2px rgb(6 20 14 / 0.08), 0 18px 48px rgb(6 20 14 / 0.18);
+}
+body {
+  background: var(--frame);
+  font-size: 15px;
+}
+
+/* The frame */
+.a-shell {
+  grid-template-columns: 228px minmax(0, 1fr);
+}
+.a-side {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 22px 14px;
+  color: #a9b9b1;
+}
+.a-side strong {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 8px 26px;
+  color: #fff;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.a-side strong svg {
+  width: 32px;
+  height: 32px;
+  flex: none;
+}
+.a-side a {
+  gap: 12px;
+  min-height: 42px;
+  font-size: 15px;
+  font-weight: 500;
+}
+.a-side a svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.a-side a[aria-current] {
+  background: #29332e;
+  color: #fff;
+  font-weight: 600;
+}
+.a-side a:focus-visible {
+  outline-color: #fff;
+}
+@media (hover: hover) {
+  .a-side a:hover {
+    background: #1b2521;
+    color: #fff;
+  }
+}
+.a-main {
+  overflow: hidden;
+  margin: 10px 10px 10px 0;
+  border: 0;
+  border-radius: 24px;
+}
+.a-head {
+  padding: 26px 30px 20px;
+}
+.a-head h1 {
+  font-size: 30px;
+  line-height: 1.1;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+}
+.a-head p {
+  margin-top: 5px;
+  font-size: 16px;
+}
+.a-tools {
+  padding: 0 30px 16px;
+}
+.a-body {
+  padding-inline: 30px;
+}
+.a-body h2 {
+  font-size: 19px;
+  letter-spacing: -0.025em;
+}
+.lead {
+  font-size: clamp(28px, 3.3vw, 46px) !important;
+  line-height: 1.06 !important;
+  letter-spacing: -0.045em !important;
+}
+
+/* Controls */
+.a-btn {
+  border-radius: 20px;
+}
+.a-btn:not(.primary, .plain, .danger, .icon) {
+  border-color: transparent;
+  background: var(--soft);
+}
+.a-btn.icon {
+  background: none;
+}
+.a-btn.primary {
+  padding-inline: 20px;
+  background: var(--text);
+  border-color: var(--text);
+  color: var(--surface);
+}
+.a-kbd {
+  border: 0;
+  background: color-mix(in oklab, var(--text) 14%, var(--surface));
+}
+.a-seg {
+  padding: 4px;
+  border: 0;
+  border-radius: 22px;
+  background: var(--soft);
+}
+.a-seg label {
+  border-radius: 18px;
+}
+.a-search {
+  border-color: transparent;
+  border-radius: 20px;
+  background: var(--soft);
+}
+
+/* A status is a label you can read from across the room */
+.a-status {
+  width: fit-content;
+  padding: 3px 11px 3px 9px;
+  border-radius: 14px;
+  background: var(--soft);
+  font-weight: 500;
+}
+.a-status.danger {
+  background: var(--danger-bg);
+}
+.a-status.ok {
+  background: var(--tint);
+}
+.a-status.warn {
+  background: light-dark(#fdf0d8, #3a2b10);
+}
+.a-table th {
+  font-weight: 500;
+}
+.a-table .open {
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* The board */
+.a-board {
+  gap: 14px;
+  padding-inline: 30px;
+}
+.a-col {
+  border-radius: 20px;
+  background: var(--faint);
+}
+.a-card {
+  border: 0;
+  border-radius: 16px;
+  box-shadow:
+    0 0 0 1px var(--border),
+    0 2px 6px rgb(6 20 14 / 0.05);
+}
+.a-card .open {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.a-panel {
+  background: var(--surface);
+}
+.a-panel header h2 {
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+
+@media (max-width: 800px), (pointer: coarse) {
+  :root,
+  [data-density] {
+    --row: 60px;
+    --ctl: 44px;
+  }
+}
+@media (max-width: 800px) {
+  .a-shell {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .a-side {
+    flex-direction: row;
+    padding: 8px 10px;
+  }
+  .a-side strong {
+    display: none;
+  }
+  .a-side a {
+    min-height: 44px;
+    padding: 0 14px;
+  }
+  .a-main {
+    margin: 0;
+    border-radius: 24px 24px 0 0;
+  }
+  .a-head,
+  .a-tools,
+  .a-board,
+  .a-body {
+    padding-inline: 18px;
+  }
+  .a-head h1 {
+    font-size: 27px;
+  }
+}
+/* On a tablet the names come first: the frame gives them its room */
+@media (min-width: 801px) and (max-width: 1100px) {
+  .a-shell {
+    grid-template-columns: 172px minmax(0, 1fr);
+  }
+  .a-side {
+    padding-inline: 8px;
+  }
+  .a-side a {
+    gap: 9px;
+    padding-inline: 9px;
+  }
 }

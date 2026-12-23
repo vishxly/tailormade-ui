@@ -15,13 +15,18 @@ body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 Gei
 .logo { font-size: 20px; font-weight: 600; white-space: nowrap; color: var(--text); } .list { margin: 0; padding: 0; list-style: none; } .list li { padding: 14px 16px; } .mega-link { display: grid; padding: 12px; border-radius: 12px; color: inherit; text-decoration: none; } .mega-link:is(:hover, :focus-visible) { background: var(--well); } .mega-link span { color: var(--text); font-size: 14px; }
 dialog .pad { padding: 28px; } .p-steps .c-well { min-height: 300px; display: grid; place-items: center; font-size: 72px; font-weight: 500; letter-spacing: -.04em; }
 .still { box-sizing: border-box; display: grid; place-items: start center; height: 260px; padding-top: 34px; border-radius: 14px; overflow: hidden; } .still b { font-size: 26px; font-weight: 500; letter-spacing: -.02em; }
+/* The look: large type, one picture, quiet wells */
+:root { --accent: #1c1d22; }
+#top > .c-sec:first-child { padding-top: 84px; text-align: center; } #h1 { max-width: 11em; margin-inline: auto; font-size: clamp(46px, 7.4vw, 104px); line-height: .96; font-weight: 600; letter-spacing: -.06em; text-wrap: balance; } #top > .c-sec:first-child .c-lead { max-width: 30em; margin-inline: auto !important; font-size: 20px; }
+.glass { mix-blend-mode: multiply; display: block; width: 100%; max-width: 1240px; height: auto; margin: 6px 50% -40px; translate: -50% 0; }
+.c-h2 { letter-spacing: -.045em; } .c-sec > .c-h2 { font-size: clamp(36px, 4.6vw, 60px); line-height: 1; font-weight: 600; } .c-well { border-radius: 26px; } .grid .c-h3 { font-size: 20px; letter-spacing: -.025em; }
 </style>
 </head>
 <body>
 <header class="p-bar"><div class="p-shrink"><a class="brand" href="#top">Harbour Kit</a><button class="c-btn quiet" popovertarget="menu">Pieces</button><a class="c-btn push" href="#forms">Forms</a></div></header>
 <div popover id="menu" class="p-mega u-pop"><a class="mega-link" href="#cards"><strong>Cards</strong><span>Tilt, light, stack, expand</span></a><a class="mega-link" href="#words"><strong>Words</strong><span>Arrive, turn, mark, flap</span></a><a class="mega-link" href="#scroll"><strong>Scroll</strong><span>Lean, steps, line</span></a><a class="mega-link" href="#scenes"><strong>Scenes</strong><span>Flow, field, beams, globe</span></a></div>
 <main class="c-col" id="top">
-<section class="c-sec"><h1 class="c-h1" id="h1">Pieces for pages that should move people, not just move</h1><p class="c-lead" style="margin:20px 0 28px">Every piece works by keyboard, stands still when asked, and needs no library. A real page uses two or three.</p><button class="c-btn p-trace" id="trace">Main action</button></section>
+<section class="c-sec"><h1 class="c-h1" id="h1">Pieces for pages that should move people, not just move</h1><p class="c-lead" style="margin:20px 0 28px">Every piece works by keyboard, stands still when asked, and needs no library. A real page uses two or three.</p><button class="c-btn p-trace" id="trace">Main action</button><img class="glass" src="showcase/pictures/cadence.webp" width="2200" height="1240" alt=""></section>
 <hr class="c-rule">
 
 <section class="c-sec" id="cards"><h2 class="c-h2">Cards</h2><div class="grid">

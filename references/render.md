@@ -1,7 +1,8 @@
 # Pictures with real light, drawn by code
 
 For a landing page, a launch or a product that should stop people. One rendered picture does more than ten clever details: visitors decide in a second. Work screens do not need it.
-Worked examples, each a scene of 30 to 60 lines: `examples/showcase/` (a lake at night, a speaker in a studio, seven panes of glass, the planet), and the cloth hills in `site/source/hills.html`.
+Worked examples, each a scene of 20 to 60 lines: `examples/showcase/scenes/` (a speaker, a bicycle wheel, a glowing gear, clay tiles, doors at night, panes of glass, a lake, the planet), and
+the cloth hills in `site/source/hills.html`.
 
 ```bash
 node <skill>/scripts/render.mjs scene.glsl --out hero.webp --size 2400x1500 --samples 64
@@ -19,6 +20,10 @@ It needs Chrome, Edge or Chromium and a few seconds on a normal graphics chip. T
 
 ## 2. Draw it
 
+**A product or an object: use the studio.** `#include "studio.glsl"` brings the camera with its blur, the bouncing light, metal, gloss and glow. You write what stands there (`map`), what it is made
+of (`look`) and where the light comes from (`env`): `kerbside.glsl` and `handover.glsl` are the ones to start from. `--cut` renders the subject alone, on nothing.
+
+
 | Picture | How | Samples |
 |---|---|---|
 | Landscape in layers: hills, lake, mist | Ridges from noise, each paler with distance, a water line that mirrors them with ripples | 8 to 16 |
@@ -34,7 +39,7 @@ It needs Chrome, Edge or Chromium and a few seconds on a normal graphics chip. T
 
 ## 3. Use it
 
-- **Layers.** Render the subject once more with alpha 0 everywhere else, and lay it over the headline: huge letters stand *behind* the product. Both pictures need the same size, position and
+- **Layers.** Render the subject once more with `--cut`, and lay it over the headline: huge letters stand *behind* the product. Both pictures need the same size, position and
   `object-fit`. A near hill over the bottom of a window lets the window sink into the scene.
 - **Variants are cheap.** The same scene in three colours, and a picker that changes the whole page. Load both layers before you swap them.
 - **Text stays readable.** Check the words against the brightest place they touch, on a phone too. Move the camera or the picture, do not add a grey box.

@@ -5,7 +5,10 @@ The number is in `SKILL.md` under `metadata`. First digit: parts or commands wor
 ## 0.11.0, 23 December 2026
 
 - `scripts/render.mjs` and `references/render.md`: pictures with real light, drawn by code.
-- `examples/showcase/`: four pages built around such a picture.
+- `assets/render/studio.glsl`: a ready photo studio for it, so a new product scene takes about twenty lines.
+- `examples/showcase/`: eight pages built around such a picture. They replace the older example sites, the pottery studio, the unpaid bills and the warehouse.
+- `examples/app/`: a new look for all eight screens, from one theme file. The titles give the answer.
+- New look for both galleries.
 - A website: `index.html` and `site/`. The skill's own check runs live on it.
 - `check.js` can also give the elements it faults, to draw a mark on each: set `window.checkMarks = []` first.
 - The app check looks twice before it says that focus went off screen.

@@ -6,20 +6,22 @@ A design skill for Claude Code and other coding agents. It designs and builds **
 schedules, forms, reports, AI chat) that work with a keyboard, on a phone, with no data and with far too much, and **websites**
 that look made for their subject.
 
-> **Beta, version 0.10.** Tested in Chrome and Edge. Not yet tested in Safari, in Firefox, on real phones or with a screen
+> **Beta, version 0.11.** Tested in Chrome and Edge. Not yet tested in Safari, in Firefox, on real phones or with a screen
 > reader. Found a fault? Please open an issue with the page and a picture.
 
 | [![Halo, a speaker you can see through](site/pictures/show-halo.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/halo.html) | [![Northwire, payments](site/pictures/show-northwire.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/northwire.html) |
 |---|---|
-| [![Hush, a sleep app](site/pictures/show-hush.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/hush.html) | [![Cadence, a team calendar](site/pictures/show-cadence.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/cadence.html) |
+| [![Hush, a sleep app](site/pictures/show-hush.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/hush.html) | [![Kerf, laser-cut parts](site/pictures/show-kerf.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/kerf.html) |
+| [![Handover, rotas for care homes](site/pictures/show-handover.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/handover.html) | [![Kerbside, a bike repair van](site/pictures/show-kerbside.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/kerbside.html) |
+| [![Sendwell, webhooks](site/pictures/show-sendwell.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/sendwell.html) | [![Cadence, a team calendar](site/pictures/show-cadence.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/cadence.html) |
 
-Four made-up products. Every picture is drawn by code, with real light: no photographs, no stock, no 3D program. Click one to use it.
+Eight made-up products. Every picture is drawn by code, with real light: no photographs, no stock, no 3D program. Click one to use it.
 
 And the other half, screens people work in all day:
 
 | Orders | Installation schedule | Repair board |
 |---|---|---|
-| ![Orders](docs/app-orders.png) | ![Schedule](docs/app-installs.png) | ![Board](docs/app-repairs.png) |
+| ![Orders](docs/app-orders.webp) | ![Schedule](docs/app-installs.webp) | ![Board](docs/app-repairs.webp) |
 
 ## What makes it different
 
@@ -31,20 +33,11 @@ And the other half, screens people work in all day:
 - **Colours that are safe by construction.** One brand colour becomes a full light and dark set with the contrast worked out.
 - **Pictures that stop people.** `render.mjs` draws landscapes, products and glass with real light, from a scene your agent writes.
 - **One idea per design.** It teaches how to find something in the subject that carries the fact people came for.
-- **Complete examples:** four showcase pages, eight screens of one small product, a money-owed screen, a pottery studio app with money, assistant and calendar, five more pages, and two galleries of parts. All pass the check.
+- **Complete examples:** eight websites, eight screens of one app that share a single theme file, and two galleries of parts. All pass the check.
 - **Small and quiet.** Short guides read only when needed. No hooks, no background tasks.
 
 For marketing sites alone, a skill with a large library of photographs and effects may suit you better. Small tests against other skills, with
 their limits, are in [`evals/results.md`](evals/results.md).
-
-## It does websites too
-
-| Showpiece | Website | Single-page app |
-|---|---|---|
-| ![Laser-cutting showpiece](docs/laser-cutting-showpiece.png) | ![Bike repair website](docs/bike-repair-website.png) | ![Warehouse app](docs/warehouse-app.png) |
-
-All of these were built with this skill, using code only: no images or video. The businesses are fictional.
-Source is in [`examples/`](examples).
 
 ## Install
 
@@ -147,7 +140,7 @@ and film need photographs or an artist. Results vary with the model and the brie
 | `assets/app/` | Table, panel, menu, command menu, combobox, form, board, Gantt, 12 kinds of chart, AI chat, calendar, timeline of rooms or machines, date range, tags, tree, panes and more. `react.js` has the same for React. See them on `examples/parts.html` |
 | `scripts/app-check.mjs` | The strict check for app screens. Needs Node 18 or newer (tested on 24) and Chrome, Edge or Chromium |
 | `scripts/check.js` | Quick check to paste into any page: contrast, targets, labels, overflow, overlaps, headings, generic look |
-| `scripts/render.mjs` | Draws a picture with real light from a small scene file |
+| `scripts/render.mjs` | Draws a picture with real light from a small scene file. `assets/render/studio.glsl` is a ready photo studio for it |
 | `scripts/palette.mjs` | Makes a light and dark colour set from one brand colour |
 | `scripts/fonts.mjs` | Moves a site from Google Fonts to its own font files, licences included |
 | `scripts/app-check.test.mjs` | Proves the check still catches what it promises |
@@ -182,7 +175,7 @@ The pages need a small local server:
 npx serve .
 ```
 
-Then open `/` for the website, `/examples/showcase/halo`, `northwire`, `hush` or `cadence`, `/examples/pottery-studio/`, `/examples/money-owed/`, `/examples/rota-website/`, `/examples/webhook-website/`, `/examples/app/orders` (and its Money, Visits and Ask pages), `/examples/parts`, `/examples/laser-cutting-showpiece`, `/examples/warehouse-app` or `/examples/bike-repair-website`.
+Then open `/` for the website. Everything else is linked from there, or in `/examples/showcase/`, `/examples/app/orders`, `/examples/parts` and `/examples/pieces`.
 
 ## Publish your own version
 
