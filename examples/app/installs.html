@@ -1,0 +1,30 @@
+<!doctype html>
+<!-- Question this screen answers: if one job slips, what else moves? Dragging shows it before anything is saved elsewhere. Sample data. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Installations · Harrow Coffee</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/micro.css"><link rel="stylesheet" href="../../assets/app/app.css"><link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<a class="a-skip" href="#plan">Skip to plan</a>
+<div class="a-shell">
+  <nav class="a-side" aria-label="Main"></nav>
+  <main class="a-main">
+    <header class="a-head"><div><h1>Canal House Hotel bar</h1><p id="sub">Drag a bar to move it, or its end to change how long it takes</p></div><button class="a-btn u-press" id="find">Find <span class="a-kbd">Ctrl K</span></button></header>
+    <div id="plan" tabindex="-1"></div>
+  </main>
+</div>
+<script type="module">
+import { gantt, state, el } from '../../assets/app/app.js';
+import { toast } from '../../assets/micro.js';
+import { $, wanted, commands } from './shared.js';
+const start = new Date(2026, 11, 14), off = d => [0, 6].includes(new Date(2026, 11, 14 + d).getDay()) || [11, 14, 18].includes(d);
+const tasks = [{ id: 'a', name: 'Site survey', s: 0, n: 2, done: true }, { id: 'b', name: 'Order machine and grinders', s: 2, n: 5, after: ['a'] }, { id: 'c', name: 'Plumbing and drain', s: 2, n: 3, after: ['a'] }, { id: 'd', name: 'Electrical supply', s: 7, n: 2, after: ['c'] }, { id: 'e', name: 'Counter cut-outs', s: 7, n: 2, after: ['c'] }, { id: 'f', name: 'Install and connect', s: 9, n: 2, after: ['b', 'd', 'e'] }, { id: 'g', name: 'Water test and calibration', s: 15, n: 1, after: ['f'] }, { id: 'h', name: 'Staff training', s: 16, n: 2, after: ['g'] }];
+if (wanted === 'loading') { $('sub').textContent = 'Loading…'; $('plan').setAttribute('aria-busy', 'true'); $('plan').style.padding = '24px'; $('plan').append(...tasks.map((_, i) => el('div', { className: 'u-skeleton', style: `height:24px;margin:0 0 20px ${i * 7}%;width:${18 + i % 3 * 8}%` }))); }
+else if (wanted === 'empty') { $('sub').textContent = 'Nothing planned'; state($('plan'), { title: 'This installation has no tasks', text: 'Start with the site survey. Later tasks can wait for it.', action: 'Use the standard plan', onAction: () => location.assign(location.pathname) }); }
+else if (wanted === 'error') { $('sub').textContent = 'Last loaded at 09:12'; state($('plan'), { title: 'The plan could not be loaded', text: 'Your connection may have dropped. Nothing was changed.', action: 'Try again', onAction: () => location.assign(location.pathname) }); }
+else gantt($('plan'), { start, days: 35, today: 3, off, tasks, label: 'Installation plan', onChange: (text, undo) => toast(text, { action: 'Undo', onAction: undo }) });
+$('find').onclick = commands();
+</script>
+</body>
+</html>

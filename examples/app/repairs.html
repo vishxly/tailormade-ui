@@ -1,0 +1,33 @@
+<!doctype html>
+<!-- Question this screen answers: what is each machine waiting for? Columns are the real steps of the workshop. Sample data. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Repairs · Harrow Coffee</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/micro.css"><link rel="stylesheet" href="../../assets/app/app.css"><link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<a class="a-skip" href="#board">Skip to repairs</a>
+<div class="a-shell">
+  <nav class="a-side" aria-label="Main" id="side"></nav>
+  <main class="a-main"><div class="a-split"><div id="left" style="display:flex;flex-direction:column;flex:1;min-width:0">
+    <header class="a-head"><div><h1>Repairs</h1><p id="sub"></p></div><button class="a-btn u-press" id="find">Find <span class="a-kbd">Ctrl K</span></button></header>
+    <div class="a-board" id="board" tabindex="-1"></div><div id="note" hidden></div></div>
+    <aside id="panel"></aside></div></main>
+</div>
+<script type="module">
+import { board, panel, facts, state, el } from '../../assets/app/app.js';
+import { toast } from '../../assets/micro.js';
+import { $, wanted, commands } from './shared.js';
+const columns = [['in', 'Checked in'], ['find', 'Finding the fault'], ['parts', 'Waiting for parts'], ['fix', 'On the bench'], ['done', 'Ready to collect']].map(([id, name]) => ({ id, name }));
+const cards = [['in', 'Two-group machine will not heat', 'Alder Street Café', 1], ['in', 'Grinder jams on light roast', 'Juniper Kitchen', 1], ['find', 'Pump loud after descaling', 'Granary Wharf', 2], ['find', 'Display flickers when steaming', 'Kestrel Coworking', 4], ['parts', 'Boiler leak at lower seal', 'Canal House Hotel', 9, 'Seal kit due 18 Dec'], ['parts', 'Cracked group head', 'Mill Road Social', 6, 'Part due 21 Dec'], ['fix', 'Replace steam valve', 'Finch & Sons', 3], ['fix', 'Yearly service', 'Northgate Museum', 2], ['fix', 'Rewire power switch', 'Old Dairy Tearoom', 5], ['done', 'New burrs fitted', 'East Quay Roasters', 4]].map(([col, title, who, days, wait], i) => ({ id: `R-${310 + i}`, col, title, who, days, wait }));
+const sub = () => { const n = cards.filter(c => c.days > 7 && c.col !== 'done').length; $('sub').textContent = `${cards.filter(c => c.col !== 'done').length} in the workshop${n ? `, ${n} for over a week` : ''}`; };
+let last; const side = panel($('panel'), { behind: [$('left'), $('side')], onClose: () => document.querySelector(`[data-id="${last}"] .open`)?.focus() });
+if (wanted === 'loading') { $('sub').textContent = 'Loading…'; $('board').setAttribute('aria-busy', 'true'); $('board').append(...columns.map((c, i) => el('section', { className: 'a-col' }, el('h2', { textContent: c.name }), el('ul', { 'aria-hidden': 'true' }, ...Array.from({ length: 3 - i % 2 }, () => el('li', { className: 'u-skeleton', style: 'height:74px;margin-bottom:8px' })))))); }
+else if (wanted === 'empty' || wanted === 'error') { $('board').hidden = true; $('note').hidden = false; $('sub').textContent = wanted === 'empty' ? 'The workshop is clear' : 'Last loaded at 09:12'; wanted === 'empty' ? state($('note'), { title: 'No machines in for repair', text: 'When a machine is checked in at the counter, it shows up here.', action: 'Open orders', onAction: () => { location.href = 'orders.html'; } }) : state($('note'), { title: 'The repairs could not be loaded', text: 'Your connection may have dropped. Nothing was changed.', action: 'Try again', onAction: () => location.assign(location.pathname) }); }
+else { sub(); board($('board'), { columns, cards, none: 'No machines at this step', body: k => el('small', {}, k.who, el('br'), k.col === 'parts' && k.wait ? k.wait : `${k.days} ${k.days === 1 ? 'day' : 'days'} in the workshop`),
+  onMove: (k, undo) => { sub(); toast(`${k.who} moved to ${columns.find(c => c.id === k.col).name.toLowerCase()}`, { action: 'Undo', onAction: () => { undo(); sub(); } }); },
+  onOpen: k => { last = k.id; side.open(k.title, facts([['Repair', k.id], ['Customer', k.who], ['Step', columns.find(c => c.id === k.col).name], ['In for', `${k.days} ${k.days === 1 ? 'day' : 'days'}`], ...(k.wait ? [['Waiting', k.wait]] : [])])); } }); }
+$('find').onclick = commands(cards.map(k => ({ label: `${k.who}: ${k.title}`, hint: k.id, run: () => document.querySelector(`[data-id="${k.id}"] .open`)?.click() })));
+</script>
+</body>
+</html>

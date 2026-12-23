@@ -1,0 +1,65 @@
+<!doctype html>
+<!-- Every part of assets/app/ that the example screens do not show: a wall to look things up in and a test bed. Not a design to copy: a real screen answers one question. Sample data. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Parts</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../assets/micro.css"><link rel="stylesheet" href="../assets/app/app.css"><link rel="stylesheet" href="../assets/app/inputs.css"><link rel="stylesheet" href="../assets/app/chat.css">
+<style>
+@import url('fonts/instrument-sans.css');
+:root { --font: "Instrument Sans", system-ui, sans-serif; }
+main { max-width: 1320px; margin: 0 auto; padding: 48px 32px 96px; } header { display: flex; flex-wrap: wrap; gap: 8px 40px; align-items: end; justify-content: space-between; margin-bottom: 36px; } header h1 { font-size: 34px; letter-spacing: -.02em; } header p { max-width: 52ch; color: var(--muted); font-size: 15px; }
+.wide { margin-bottom: 20px; padding: 20px 0 14px; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--border); overflow: hidden; } .wide > :is(h2, p) { padding: 0 20px; } .wide h2 { margin-bottom: 4px; } .wide h2 + p { margin-bottom: 10px; color: var(--muted); } #roomsout { min-height: 20px; margin-top: 10px; } .wide .name { padding-inline-start: 20px; }
+.wall { columns: 3 340px; column-gap: 20px; } .wall > section { break-inside: avoid; margin: 0 0 20px; padding: 20px; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--border); } .wall h2 { margin-bottom: 4px; } .wall h2 + p { margin-bottom: 18px; color: var(--muted); }
+.pair > div { min-width: 0; overflow-wrap: anywhere; } .pair { display: flex; align-items: end; justify-content: space-between; gap: 16px; } .pair strong { display: block; font-size: 26px; font-weight: 600; letter-spacing: -.02em; font-variant-numeric: tabular-nums; } .stats { display: grid; gap: 18px; } .doc { padding: 4px 16px; min-height: 150px; } .doc + .a-bar + .doc { padding-inline-start: 18px; } .frame { border-radius: 10px; box-shadow: inset 0 0 0 1px var(--border); }
+@media (max-width: 800px) { main { padding: 28px 16px 64px; } header h1 { font-size: 28px; } }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Parts</h1><p>Charts, inputs and controls. Each works with a mouse, a finger and a keyboard, and each chart keeps its numbers as a table.</p></header>
+  <section class="wide"><h2>Rooms this week</h2><p>One bar is one booking, also past midnight. Drag it, or press Alt and an arrow</p><div id="rooms"></div><p class="a-muted" id="roomsout" role="status"></p></section>
+  <div class="wall">
+    <section><h2>Where people give up</h2><p>Sign-up, last 30 days</p><div id="funnel"></div></section>
+    <section><h2>One-time code</h2><p>Paste it whole, or type</p><div class="a-field"><label for="code">Six-digit code</label><input id="code" name="code"></div><p class="a-muted" id="codeout" role="status" style="margin-top:10px"></p></section>
+    <section><h2>Two rowers compared</h2><p>Scores out of 100</p><div id="radar"></div></section>
+    <section><h2>Today’s goals</h2><p>Three rings, three numbers</p><div id="rings"></div></section>
+    <section><h2>Training days</h2><p>One square is one day</p><div id="year"></div></section>
+    <section><h2>Invite people</h2><p>Type, choose, or press Backspace to take one back</p><div class="a-field"><label for="who">People</label><input class="a-input" id="who" name="who" placeholder="Name"></div><div style="height:16px"></div><div class="a-field"><label for="labels">Labels</label><input class="a-input" id="labels" name="labels" placeholder="Add your own"></div></section>
+    <section><h2>Files</h2><p>One Tab stop, then arrows</p><ul id="tree"><li data-open><span data-name>Boathouse</span><ul><li data-open><span data-name>Training</span><ul><li aria-selected="true"><span data-name>Winter plan.pdf</span><small>2 MB</small></li><li><span data-name>Erg scores.csv</span><small>14 KB</small></li></ul></li><li><span data-name>Rotas</span><ul><li><span data-name>January.pdf</span><small>88 KB</small></li></ul></li></ul></li><li><span data-name>Race entries.docx</span><small>31 KB</small></li></ul></section>
+    <section><h2>Distance and heart rate</h2><p>One dot is one session</p><div id="scatter"></div></section>
+    <section><h2>When the gym is full</h2><p>People per hour, average week</p><div id="heat"></div></section>
+    <section><h2>Numbers with a direction</h2><p>The line says how it got there</p><div class="stats" id="stats"></div></section>
+    <section><h2>Two panes</h2><p>Drag the line; double-click puts it back</p><div class="frame" id="panes"><div class="doc"><p><strong>Before</strong></p><p>The boat leaves at six, whatever the weather.</p></div><div class="doc"><p><strong>After</strong></p><p>The boat leaves at six unless the river is above two metres.</p></div></div></section>
+    <section><h2>Seats and pages</h2><p>Hold a button to keep going</p><div class="pair" style="align-items:center;margin-bottom:16px"><label for="seats">Seats</label><input id="seats" type="number" min="1" max="40" value="8"></div><nav id="pager"></nav></section>
+    <section><h2>Right-click me</h2><p>The same actions sit behind a button</p><div class="pair frame" id="ctx" style="align-items:center;padding:10px 10px 10px 16px"><span>Erg scores.csv</span><button class="a-btn icon u-press" id="ctxb" aria-label="Actions for Erg scores.csv">⋯</button></div><p class="a-muted" id="ctxout" role="status" style="margin-top:10px"></p></section>
+    <section><h2>Water through the lock</h2><p>Thousand cubic metres</p><div id="area"></div></section>
+    <section><h2>Members by club</h2><p>This year and last</p><div id="group"></div></section>
+    <section><h2>Boats in use</h2><p>Right now</p><div id="half"></div></section>
+  </div>
+</main>
+<script type="module">
+import { menu, el } from '../assets/app/app.js';
+import * as C from '../assets/app/charts.js';
+import * as I from '../assets/app/inputs.js';
+import { timeline } from '../assets/app/calendar.js';
+const $ = id => document.getElementById(id); let n = 9; const rnd = () => (n = n * 16807 % 2147483647) / 2147483647;
+const at = (d, h) => new Date(2026, 11, 14 + d, h), book = (row, a, b, title, tone) => ({ row, start: a, end: b, title, tone }), tell = t => { $('roomsout').textContent = t; };
+timeline($('rooms'), { label: 'Rooms this week', now: at(2, 14), rows: [{ id: 'erg', name: 'Erg room' }, { id: 'hall', name: 'Hall' }, { id: 'loft', name: 'Loft' }], events: [book('erg', at(0, 6), at(0, 12), 'Juniors'), book('erg', at(2, 8), at(2, 18), 'Test day'), book('erg', at(4, 17), at(4, 23), 'Seniors'), book('hall', at(1, 15), at(2, 2), 'Winter dinner', 'var(--c2)'), book('hall', at(3, 9), at(3, 19), 'Boat repairs', 'var(--c5)'), book('hall', at(5, 8), at(5, 20), 'Open day', 'var(--c2)'), book('loft', at(2, 18), at(3, 7), 'Visiting crew', 'var(--c3)'), book('loft', at(4, 20), at(5, 9), 'Visiting crew', 'var(--c3)')], onOpen: e => tell(`${e.title} opened`), onAdd: (r, a, b) => tell(`${r.name} is free then: ${a.getHours()}:00 to ${b.getHours()}:00`), onMove: e => tell(`${e.title} moved`), onClash: (e, o) => tell(`Not moved: ${o.title} is there`) });
+C.funnel($('funnel'), { label: 'People at each sign-up step', steps: [{ name: 'Opened the page', value: 4820 }, { name: 'Entered an email', value: 3190 }, { name: 'Chose a club', value: 1240 }, { name: 'Paid', value: 1065 }] });
+C.radar($('radar'), { label: 'Two rowers over six measures', axes: ['Start', 'Power', 'Rhythm', 'Endurance', 'Turns', 'Finish'], series: [{ name: 'Ines', values: [82, 64, 91, 88, 70, 58] }, { name: 'Oskar', values: [60, 93, 66, 71, 52, 90] }] });
+C.rings($('rings'), { label: 'Progress on three goals', rows: [{ name: 'Metres', value: 7400, goal: 10000 }, { name: 'Minutes', value: 38, goal: 45 }, { name: 'Stretches', value: 2, goal: 6 }] });
+C.year($('year'), { label: 'Training days in the past year', end: new Date(2026, 11, 20), values: Array.from({ length: 364 }, (_, i) => rnd() < .42 + .2 * Math.sin(i / 58) ? 0 : Math.ceil(rnd() * 5)), noun: ['session', 'sessions'] });
+C.scatter($('scatter'), { label: 'Distance against heart rate', x: { name: 'Kilometres' }, y: { name: 'Heart rate' }, points: Array.from({ length: 26 }, (_, i) => { const x = +(2 + rnd() * 16).toFixed(1), g = i % 2; return { name: `Session ${i + 1}`, x, y: Math.round(104 + x * 3.1 + rnd() * 16 + g * 8), group: g ? 'On water' : 'On land' }; }).concat({ name: 'Race day', x: 6, y: 186, group: 'On water', named: true }) });
+C.heat($('heat'), { label: 'People in the gym by day and hour', rows: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'], cols: ['6', '7', '8', '9', '12', '16', '17', '18', '19', '20'], values: Array.from({ length: 7 }, (_, d) => [4, 18, 22, 9, 12, 14, 26, 31, 24, 8].map((v, h) => Math.round(d > 4 ? [1, 3, 12, 24, 20, 10, 6, 3, 1, 0][h] : v * (.7 + rnd() * .5)))) });
+$('stats').append(...[['Members', '1,284', [980, 1010, 1040, 1100, 1090, 1150, 1210, 1284], 'Members, rising from 980 to 1,284 in eight months'], ['Boats waiting for repair', '3', [9, 8, 8, 6, 7, 5, 4, 3], 'Boats waiting, falling from 9 to 3 in eight months'], ['Average crew age', '34', [33, 34, 34, 33, 34, 34, 35, 34], 'Average age, steady at about 34']].map(([t, v, d, label]) => el('div', { className: 'pair' }, el('div', {}, el('span', { className: 'a-muted', textContent: t }), el('strong', { textContent: v })), C.spark(d, { label, width: 120, height: 36 }))));
+const X = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug'];
+C.columns($('area'), { label: 'Water through the lock by month', kind: 'area', x: X, series: [{ name: 'Boats', values: [12, 14, 19, 26, 31, 36, 38, 35] }, { name: 'Leaks', values: [6, 6, 7, 6, 5, 4, 4, 3] }], height: 220 });
+C.columns($('group'), { label: 'Members by club, this year and last', kind: 'grouped', x: ['Eton Road', 'Lower Quay', 'Mill', 'North'], series: [{ name: 'Last year', values: [210, 180, 240, 120] }, { name: 'This year', values: [260, 170, 310, 190] }], target: { name: 'Goal', value: 250 }, height: 230 });
+C.share($('half'), { label: 'Boats in use', half: true, parts: [{ name: 'On the water', value: 14 }, { name: 'On the rack', value: 9 }, { name: 'In repair', value: 3 }], centre: { value: '14', note: 'of 26 out' } });
+I.oneTimeCode($('code'), { onDone: c => { $('codeout').textContent = `${c} is complete`; } });
+I.tags($('who'), { options: ['Ines Prado', 'Oskar Lind', 'Mei Tanaka', 'Jonah Reed', 'Amara Osei', 'Tomasz Wrona', 'Leila Haddad'], value: ['Ines Prado'], max: 4 }); I.tags($('labels'), { free: true, value: ['juniors'] });
+I.tree($('tree'), { label: 'Boathouse files' }); I.panes($('panes'), { label: 'Resize the two texts' }); I.stepper($('seats')); I.pager($('pager'), { page: 5, pages: 12 });
+const say = t => { $('ctxout').textContent = t; }, items = [{ label: 'Open', run: () => say('Opened') }, { label: 'Rename', run: () => say('Rename') }, '-', { label: 'Delete', danger: true, run: () => say('Deleted') }]; menu($('ctx'), items, { context: true }); menu($('ctxb'), items);
+</script>
+</body>
+</html>

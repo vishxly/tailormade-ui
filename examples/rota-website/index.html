@@ -1,0 +1,189 @@
+<!doctype html>
+<!-- Website for care home managers. Main task: see the rota being fixed, trust it, start the trial.
+     Idea: every name is a woven name tape, the kind sewn into residents' clothes. An empty shift is an unpicked
+     outline, and red thread means a rule is broken. Ground: tunic cloth. Forms, tables and long text stay plain.
+     People, notes and shifts are sample data; the four rules are really computed in script.js. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Handover: the staff rota for small care homes</title>
+<meta name="description" content="Plan shifts for a care home of 15 to 60 residents. Copy last month’s rota, move names, and get a warning before a rule is broken. £2.50 per member of staff per month, 30 days free.">
+<meta name="theme-color" content="#a4d8cd">
+<meta property="og:title" content="Handover: the staff rota for small care homes">
+<meta property="og:description" content="Copy last month’s rota, move names, and get a warning before a rule is broken. 30 days free, no card.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts/hanken-grotesk.css">
+<link rel="stylesheet" href="../fonts/solway.css">
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true" focusable="false">
+  <symbol id="i-key" viewBox="0 0 16 16"><circle cx="4.700" cy="8" r="2.900"/><path d="M7.600 8H15M12 8v3M14.500 8v2.500"/></symbol>
+  <symbol id="i-tick" viewBox="0 0 16 16"><path d="M2.500 8.500 6.500 12.500 13.500 4"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 16 16"><path d="M3 3l10 10M13 3 3 13"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M3 8h17M15.500 3.500 20 8l-4.500 4.500M21 16H4M8.500 11.500 4 16l4.500 4.500"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top cloth">
+  <div class="w">
+    <a class="logo" href="#main">Handover</a>
+    <nav aria-label="Main"><a href="#ill">When someone is ill</a><a href="#notes">Handover notes</a><a href="#price">Price</a></nav>
+    <a class="btn quiet" href="#trial">Start free trial</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero cloth">
+  <div class="w">
+    <div class="pitch">
+      <h1>Plan the care home rota without losing your Sunday</h1>
+      <div>
+        <p>For care homes with 15 to 60 residents, on the web and on your phone. Start from a copy of last month’s rota, move the names, and get a warning before a rule is broken.</p>
+        <a class="btn" href="#trial">Start your free 30 days</a>
+        <p class="small">No card. £2.50 per member of staff per month after that.</p>
+      </div>
+    </div>
+
+    <section class="rota" id="rota" aria-labelledby="rota-title">
+      <div class="rota-head">
+        <h2 id="rota-title">11 to 17 January <span>copied from December</span></h2>
+        <div class="say"><p id="say" role="status"></p><button type="button" class="text-btn" id="undo" hidden>Undo</button></div>
+      </div>
+      <div class="grid" id="grid"><noscript><p>The working rota needs JavaScript. Everything else on this page reads without it.</p></noscript></div>
+      <div class="tray" id="tray"></div>
+      <ul class="rules" id="rules" aria-label="The four rules Handover checks"></ul>
+      <p class="small legend">This is a sample home with made-up names, and it works: try it.</p>
+    </section>
+  </div>
+</section>
+
+<section class="ill" id="ill">
+  <div class="w">
+    <h2>Someone is ill. One tap asks everyone who can cover.</h2>
+    <div class="ill-cols">
+      <div class="patch cloth">
+        <h3>Saturday late <span>14:00 to 21:30</span></h3>
+        <div class="slot" id="ill-slot"></div>
+        <button type="button" class="btn" id="ask">Ask the 3 who can cover</button>
+        <p class="told" id="told" role="status"></p>
+      </div>
+      <div>
+        <h3>Free, and allowed to work it</h3>
+        <ul class="asked" id="asked"></ul>
+        <p>The first yes gets the shift, and you are told who it is.</p>
+      </div>
+      <div>
+        <h3>Not asked, and why</h3>
+        <dl class="why" id="why"></dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="staff" id="staff">
+  <div class="w">
+    <div class="staff-text">
+      <h2>Staff sort out swaps between them. You say yes or no.</h2>
+      <p>Everyone sees their own shifts on their phone. They swap with each other and ask for leave there, and nothing changes on the rota until you approve it.</p>
+      <h3 class="wait">Waiting for you</h3>
+      <div class="req" id="swap"></div>
+      <div class="req" id="leave"></div>
+    </div>
+    <div class="phone" role="group" aria-label="Aisha’s phone">
+      <h3><span class="tape big">Aisha K.</span> <span class="vh">, her shifts</span></h3>
+      <ul id="mine"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="notes" id="notes">
+  <div class="w">
+    <div class="notes-head">
+      <h2>The night shift leaves word for the morning</h2>
+      <p>Short notes, waiting on the phone of whoever comes on next.</p>
+    </div>
+    <h3>Tuesday, 07:00. Night to early. <span>Sample notes, made-up residents.</span></h3>
+    <dl>
+      <div><dt><span class="tape big" data-full="Margaret Hale">M.H.</span></dt><dd>Slept badly. Awake from two, settled about four. Let her sleep in.</dd></div>
+      <div><dt><span class="tape big" data-full="Raymond Birch">R.B.</span></dt><dd>His son is visiting at eleven. They would like the garden room.</dd></div>
+      <div><dt>To do</dt><dd>The hoist battery is on charge. Put it back before breakfast.</dd></div>
+    </dl>
+    <label class="switch"><input type="checkbox" role="switch" id="names"><span>Show residents’ full names <small>Off unless your home turns it on. Until then, everyone sees initials.</small></span></label>
+  </div>
+</section>
+
+<section class="pay" id="pay">
+  <div class="w">
+    <div class="pay-text">
+    <h2>The only spreadsheet left is the one for payroll</h2>
+    <p>The hours are already added up from the rota. At the end of the month you export them as a file. These are from the sample week above, with any changes you made.</p>
+    <button type="button" class="btn quiet" id="csv">Download the sample file</button>
+    <p class="small" id="csv-say" role="status">All 13 staff, opens in any spreadsheet.</p>
+    </div>
+    <div class="sheet">
+      <table>
+        <caption class="vh">Hours for the sample week, first five of thirteen staff</caption>
+        <thead><tr><th scope="col">Name</th><th scope="col">Early</th><th scope="col">Late</th><th scope="col">Night</th><th scope="col">Hours</th></tr></thead>
+        <tbody id="hours"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="price" id="price">
+  <div class="w">
+    <div class="sum">
+      <h2>One price, and everything is in it</h2>
+      <p>You pay for the staff on your rota, and that is all. The payroll file and set-up help by phone cost nothing extra.</p>
+      <label for="count">How many staff do you have?</label>
+      <div class="step">
+        <button type="button" data-by="-1" aria-label="One fewer">−</button>
+        <input id="count" type="text" inputmode="numeric" autocomplete="off" maxlength="3" value="28">
+        <button type="button" data-by="1" aria-label="One more">+</button>
+      </div>
+      <p class="total" aria-live="polite"><strong id="total">£70.00</strong> a month</p>
+    </div>
+    <div class="garment knit">
+      <div class="label">
+        <p class="fig">£2.50</p>
+        <p>per member of staff,<br>per month</p>
+        <ul>
+          <li><svg viewBox="0 0 40 32"><path d="M3 7l4 21h26l4-21"/><path d="M3 9c4-3 7-3 11 0s8 3 12 0 7-3 11 0"/><text x="20" y="24">30</text></svg>30 days free</li>
+          <li><svg viewBox="0 0 40 32"><rect x="6" y="6" width="28" height="20" rx="2"/><path d="M6 12.500h28M4 29 36 3"/></svg>No card needed</li>
+          <li><svg viewBox="0 0 40 32"><circle cx="9" cy="8" r="4.500"/><circle cx="9" cy="24" r="4.500"/><path d="M13 10.500 35 25M13 21.500 35 7"/></svg>Cancel any time</li>
+          <li><svg viewBox="0 0 40 32"><circle cx="20" cy="16" r="13"/><text x="20" y="21">UK</text></svg>Data kept in the UK</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="trial cloth" id="trial">
+  <div class="w">
+    <div class="weave" aria-hidden="true"><span class="tape huge" id="weave"><span>Your home’s name goes here</span></span></div>
+    <div class="trial-cols">
+      <div>
+        <h2 id="trial-title">Try it in your own home for 30 days</h2>
+        <p>Stuck, or short of time? A person in Leeds helps you set it up by phone, weekdays 08:00 to 18:00.</p>
+      </div>
+      <form id="form" novalidate aria-labelledby="trial-title">
+        <div class="field"><label for="home">Name of the home</label><input id="home" name="home" autocomplete="organization" maxlength="60" aria-describedby="home-e"><p class="err" id="home-e"></p></div>
+        <div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="email-e"><p class="err" id="email-e"></p></div>
+        <button class="btn">Start your free 30 days</button>
+        <p class="small">No card. Cancel any time.</p>
+      </form>
+      <div class="done" id="done" tabindex="-1" hidden>
+        <h3></h3><p></p>
+        <button type="button" class="text-btn">Change these details</button>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="w"><span class="logo">Handover</span><span>The staff rota for small care homes</span><a href="#price">Price</a><a href="#trial">Start free trial</a></div></footer>
+</body>
+</html>

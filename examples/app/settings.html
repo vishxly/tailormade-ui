@@ -1,0 +1,42 @@
+<!doctype html>
+<!-- Question this screen answers: how do customers reach us and what do they get told? One Save, always in view. Sample data. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Settings · Harrow Coffee</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/micro.css"><link rel="stylesheet" href="../../assets/app/app.css"><link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<a class="a-skip" href="#form">Skip to settings</a>
+<div class="a-shell">
+  <nav class="a-side" aria-label="Main"></nav>
+  <main class="a-main scroll">
+    <header class="a-head"><div><h1>Workshop settings</h1><p>Shown on repair tickets and messages to customers</p></div><button class="a-btn u-press" id="find">Find <span class="a-kbd">Ctrl K</span></button></header>
+    <div class="a-body" id="box"><form class="a-form" id="form" tabindex="-1" style="outline:0">
+      <div class="a-field"><label for="name">Workshop name</label><input class="a-input" id="name" name="name" required autocomplete="organization" value="Harrow Coffee workshop"></div>
+      <div class="a-field"><label for="email">Reply address</label><input class="a-input" id="email" name="email" type="email" required autocomplete="email" spellcheck="false" aria-describedby="email-help" value="repairs@harrow.example"><small id="email-help">Customers answer to this address.</small></div>
+      <div class="a-field"><label for="lead">Who gets new repairs first</label><input class="a-input" id="lead" name="lead" required data-missing="Choose who gets new repairs first." value="Tomasz Reed"></div>
+      <fieldset class="a-field"><legend>Tell the customer</legend>
+        <label class="a-choice"><input class="u-check" type="checkbox" name="found" checked>When the fault is found</label>
+        <label class="a-choice"><input class="u-check" type="checkbox" name="parts" checked>When parts are delayed</label>
+        <label class="a-choice"><input class="u-check" type="checkbox" name="ready" checked>When the machine is ready</label></fieldset>
+      <div class="a-field"><label for="days">Days before a reminder to collect</label><input class="a-input" id="days" name="days" type="number" inputmode="numeric" min="1" max="30" required value="5" style="max-width:110px"></div>
+      <div class="a-field"><label for="note">Note on every ticket <span class="a-muted">(optional)</span></label><textarea class="a-input" id="note" name="note" maxlength="300">Please empty the water tank before you bring the machine in.</textarea></div>
+      <div class="a-foot"><button class="a-btn primary u-press u-busy" type="submit">Save changes</button><button class="a-btn plain" type="button" id="undo">Discard</button><span role="status" id="status"></span></div>
+    </form></div>
+  </main>
+</div>
+<script type="module">
+import { form, combobox, state, el } from '../../assets/app/app.js';
+import { $, wanted, commands } from './shared.js';
+if (wanted === 'loading') { $('box').setAttribute('aria-busy', 'true'); $('box').replaceChildren(el('span', { className: 'a-sr', textContent: 'Loading settings' }), ...Array.from({ length: 5 }, () => el('div', { className: 'u-skeleton', style: 'height:38px;max-width:520px;margin:30px 0' }))); }
+else if (wanted === 'error') state($('box'), { title: 'The settings could not be loaded', text: 'Your connection may have dropped. Nothing was changed.', action: 'Try again', onAction: () => location.assign(location.pathname) });
+else {
+  if (wanted === 'empty') for (const x of $('form').elements) if (/text|email|number/.test(x.type)) x.defaultValue = x.value = '';
+  combobox($('lead'), [['Tomasz Reed', 'Workshop lead'], ['Amara Hill', 'Engineer'], ['Jo Pike', 'Engineer'], ['Siân Morris', 'Front desk'], ['Daniel Osei', 'Apprentice']].map(([label, hint]) => ({ label, hint })));
+  const f = form($('form'), { status: $('status'), save: d => new Promise((ok, no) => setTimeout(() => /fail/i.test(d.name) ? no(new Error('The server did not answer. Your changes are still here, so try again in a moment.')) : ok(), 900)), check: { email: v => /@(gmail|yahoo)\./i.test(v) ? 'Use an address at your own company, so replies stay with the team.' : '' } });
+  $('undo').onclick = () => f.reset();
+}
+$('find').onclick = commands();
+</script>
+</body>
+</html>

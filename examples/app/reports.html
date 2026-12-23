@@ -1,0 +1,41 @@
+<!doctype html>
+<!-- Question this screen answers: are repairs getting faster, and what slows them down? One main chart, then the causes. Sample data. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Reports · Harrow Coffee</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/micro.css"><link rel="stylesheet" href="../../assets/app/app.css"><link rel="stylesheet" href="theme.css">
+<style>
+.lead { max-width: 30ch; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; margin: 8px 0 28px; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; margin-top: 48px; } .two h2 { margin-bottom: 18px; } @media (max-width: 800px) { .two { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+</style>
+</head>
+<body>
+<a class="a-skip" href="#body">Skip to report</a>
+<div class="a-shell">
+  <nav class="a-side" aria-label="Main"></nav>
+  <main class="a-main scroll">
+    <header class="a-head"><div><h1>Repair times</h1><p>Working days from check-in to ready</p></div><div class="a-seg" role="radiogroup" aria-label="Period" id="period"></div><button class="a-btn u-press" id="find">Find <span class="a-kbd">Ctrl K</span></button></header>
+    <div class="a-body" id="body" tabindex="-1" style="outline:0"></div>
+  </main>
+</div>
+<script type="module">
+import { lineChart, bars, state, el } from '../../assets/app/app.js';
+import { $, wanted, commands } from './shared.js';
+const WEEKS = Array.from({ length: 26 }, (_, i) => new Date(2026, 5, 22 + i * 7).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }));
+const THIS = [8.1, 7.8, 8.4, 8.0, 7.6, 7.9, 7.2, 7.4, 7.0, 6.8, 7.1, 6.6, 6.4, 6.7, 6.1, 6.3, 5.9, 5.6, 5.8, 5.4, 5.5, 5.1, 5.3, 4.9, 5.0, 4.7], GOAL = 5, one = n => n.toFixed(1);
+let weeks = 26; const avg = a => a.reduce((s, n) => s + n, 0) / a.length;
+function draw() {
+  const now = THIS.slice(-weeks), half = Math.floor(weeks / 2), was = avg(now.slice(0, half)), is = avg(now.slice(-half)), pct = Math.round((1 - is / was) * 100), chart = el('div');
+  $('body').replaceChildren(el('p', { className: 'lead', textContent: `Repairs now take ${one(now.at(-1))} days, ${pct}% faster than at the start of the period` }), chart,
+    el('div', { className: 'two' }, el('section', {}, el('h2', { textContent: 'Where the days go' }), bars([{ name: 'Waiting for parts', value: 2.3, tone: 'var(--warn)' }, { name: 'Finding the fault', value: 1.1 }, { name: 'On the bench', value: .9 }, { name: 'Waiting to be collected', value: .4 }], n => `${one(n)} days`)), el('section', {}, el('h2', { textContent: 'Slowest machines to repair' }), bars([{ name: 'Two-group espresso', value: 6.8 }, { name: 'Single-group espresso', value: 4.9 }, { name: 'Bean to cup', value: 4.2 }, { name: 'Grinder', value: 2.1 }], n => `${one(n)} days`))));
+  lineChart(chart, { label: 'Repair time by week', x: WEEKS.slice(-weeks), series: [{ name: 'Repair time', values: now }, { name: 'Goal', values: now.map(() => GOAL), tone: 'var(--muted)', dashed: true }], format: one });
+}
+$('period').append(...[[26, '6 months'], [13, '3 months'], [6, '6 weeks']].map(([n, t]) => el('label', {}, el('input', { type: 'radio', name: 'p', checked: n === weeks, onchange: () => { weeks = n; draw(); } }), t)));
+if (wanted === 'loading') { $('body').setAttribute('aria-busy', 'true'); $('body').append(el('span', { className: 'a-sr', textContent: 'Loading the report' }), ...['height:34px;width:min(420px,80%);margin:8px 0 28px', 'height:240px', 'height:150px;margin-top:48px'].map(style => el('div', { className: 'u-skeleton', style }))); }
+else if (wanted === 'empty') state($('body'), { title: 'No finished repairs yet', text: 'The report starts once the first machine is marked ready to collect.', action: 'Open repairs', onAction: () => { location.href = 'repairs.html'; } });
+else if (wanted === 'error') state($('body'), { title: 'The report could not be loaded', text: 'Your connection may have dropped. The figures are safe.', action: 'Try again', onAction: () => location.assign(location.pathname) });
+else draw();
+$('find').onclick = commands();
+</script>
+</body>
+</html>

@@ -1,0 +1,226 @@
+<!doctype html>
+<!-- Direction: app screen for a cold-store dispatcher. Task: find the loads that need action now.
+     Seen first: the loads at risk, then the rest of today's doors. Quiet petrol accent, warm colour only for risk.
+     Belongs here: temperature is shown against each load's own allowed range. All data is sample data. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loads today · Northdock</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23115e67'/><path d='M8 23V11l8-4 8 4v12' fill='none' stroke='white' stroke-width='2.5'/></svg>">
+<link rel="stylesheet" href="fonts/ibm-plex-sans.css">
+<link rel="stylesheet" href="../assets/micro.css">
+<style>
+:root { color-scheme: light dark;
+  --bg: light-dark(#f3f5f5, #14191a); --surface: light-dark(#fff, #1b2223); --raised: light-dark(#fff, #242c2e);
+  --border: light-dark(#dde3e3, #313b3d); --control: light-dark(#748284, #7d8c8e);
+  --text: light-dark(#182224, #e6ebeb); --muted: light-dark(#566567, #9eacae);
+  --accent: light-dark(#115e67, #7ccbd3); --on-accent: light-dark(#fff, #0c2a2e); --tint: light-dark(#e3eff0, #21383b);
+  --danger: light-dark(#a8321a, #ff9d85); --danger-bg: light-dark(#fdeee9, #3b221c); --ok: light-dark(#2d6a3f, #8fd0a0); }
+* { box-sizing: border-box; }
+body { margin: 0; overflow-wrap: anywhere; background: var(--bg); color: var(--text); font: 14px/1.45 "IBM Plex Sans", system-ui, sans-serif; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; user-select: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.skip { position: absolute; left: 12px; top: -60px; padding: 12px 14px; background: var(--raised); z-index: 9; }
+.skip:focus { top: 12px; }
+.shell { display: grid; grid-template-columns: 208px minmax(0, 1fr); min-height: 100vh; }
+.side { padding: 20px 12px; color: var(--muted); }
+.brand { display: block; padding: 0 12px 20px; color: var(--text); font-weight: 600; font-size: 16px; }
+.side a { display: flex; align-items: center; min-height: 36px; padding: 0 12px; border-radius: 8px; color: inherit; text-decoration: none; }
+.side a[aria-current] { background: light-dark(#e3e8e8, #222b2d); color: var(--text); font-weight: 500; }
+@media (hover: hover) { .side a:hover { color: var(--text); } }
+main { padding: 24px 32px 64px; background: var(--surface); border-inline-start: 1px solid var(--border); min-width: 0; }
+header { display: flex; gap: 16px; align-items: center; margin-bottom: 24px; }
+h1 { margin: 0; font-size: 20px; line-height: 1.2; font-weight: 600; }
+header p { margin: 2px 0 0; color: var(--muted); }
+header > div { flex: 1; min-width: 0; }
+.btn { min-height: 36px; padding: 0 14px; border: 1px solid var(--control); border-radius: 8px; background: transparent; font-weight: 500; max-width: 100%; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+.btn.plain { border-color: transparent; }
+.btn.u-busy { padding-inline: 28px; }
+@media (hover: hover) { .btn:hover { background: var(--tint); } .btn.primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); } }
+h2 { margin: 0; font-size: 14px; font-weight: 600; }
+.risk { background: var(--danger-bg); border-radius: 12px; padding: 16px 20px 8px; margin-bottom: 28px; }
+.risk h2 { color: var(--danger); }
+.risk ul { list-style: none; margin: 8px 0 0; padding: 0; }
+.risk li { display: grid; grid-template-columns: 64px minmax(0, 1.2fr) minmax(0, 1.6fr) auto; gap: 16px; align-items: center; min-height: 56px; border-top: 1px solid color-mix(in srgb, var(--danger) 20%, transparent); }
+.risk li:first-child { border: 0; }
+.temp { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.risk .temp { color: var(--danger); }
+.risk strong { display: block; font-weight: 500; }
+.risk small, .sub { color: var(--muted); font-size: 13px; }
+.bar { display: flex; align-items: center; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--border); }
+.u-tabs { display: flex; align-self: stretch; margin-bottom: -1px; }
+.u-tabs button { border: 0; background: none; padding: 0 12px; min-height: 48px; color: var(--muted); font-weight: 500; }
+.u-tabs button:first-child { margin-inline-start: -12px; }
+.u-tabs button[aria-selected=true] { color: var(--text); }
+.n { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; margin-inline-start: 4px; }
+.search { margin-inline-start: auto; width: 220px; height: 36px; padding: 0 12px; border: 1px solid var(--control); border-radius: 8px; background: transparent; }
+.search::placeholder { color: var(--muted); opacity: 1; }
+.wrap { overflow-x: auto; position: relative; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: start; font-weight: 500; font-size: 13px; color: var(--muted); height: 40px; padding: 0 12px; white-space: nowrap; }
+td { height: 48px; padding: 0 12px; border-top: 1px solid var(--border); }
+thead + tbody tr:first-child td { border-top: 0; }
+.num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.pick { width: 44px; padding: 0; }
+.pick label { display: grid; place-items: center; width: 44px; height: 47px; margin-inline-start: -13px; cursor: pointer; }
+@media (hover: hover) { tbody tr:hover { background: light-dark(#f6f8f8, #202829); } }
+tr.on { background: var(--tint); }
+.open { border: 0; background: none; padding: 0; min-height: 44px; max-width: 320px; text-align: start; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@media (hover: hover) { .open:hover { text-decoration: underline; text-underline-offset: 3px; } }
+.st { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.st::before { content: ""; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--control); box-sizing: border-box; }
+.st.Loading::before { border-color: var(--accent); background: linear-gradient(90deg, var(--accent) 50%, transparent 50%); }
+.st.Departed::before { border-color: var(--ok); background: var(--ok); }
+.empty { padding: 56px 16px; text-align: center; color: var(--muted); }
+.empty p { margin: 0 0 12px; }
+.u-drawer { width: min(420px, 100vw); border: 0; padding: 0; background: var(--raised); color: var(--text); box-shadow: -8px 0 32px rgb(0 0 0 / .12); }
+.in { padding: 20px 24px; display: grid; gap: 24px; }
+.top { display: flex; align-items: start; gap: 12px; }
+.top h2 { font-size: 18px; line-height: 1.3; flex: 1; overflow-wrap: anywhere; }
+.x { width: 44px; height: 44px; margin: -10px -12px 0 0; border: 0; background: none; border-radius: 8px; font-size: 22px; line-height: 1; }
+dl { display: grid; grid-template-columns: 110px 1fr; gap: 12px; margin: 0; }
+dt { color: var(--muted); } dd { margin: 0; font-variant-numeric: tabular-nums; }
+.range { display: grid; gap: 8px; }
+.track { position: relative; height: 8px; border-radius: 4px; background: var(--border); }
+.track i { position: absolute; inset-block: 0; background: var(--ok); border-radius: 4px; }
+.track b { position: absolute; top: -5px; width: 4px; height: 18px; margin-inline-start: -2px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 2px var(--raised); }
+.row { display: flex; align-items: center; justify-content: space-between; min-height: 44px; gap: 12px; cursor: pointer; }
+.fold { width: 100%; display: flex; justify-content: space-between; align-items: center; min-height: 44px; border: 0; padding: 0; background: none; font-weight: 500; }
+.fold + div p { margin: 0; padding-bottom: 12px; color: var(--muted); }
+@media (max-width: 800px) {
+  .shell { display: block; }
+  .side { display: flex; align-items: center; gap: 4px; padding: 4px 8px; overflow-x: auto; }
+  .brand { display: none; } .side a { min-height: 44px; white-space: nowrap; }
+  main { padding: 16px 16px 80px; border: 0; } header { flex-wrap: wrap; }
+  .btn { min-height: 44px; }
+  .risk { margin-inline: -16px; border-radius: 0; padding-inline: 16px; }
+  .risk li { grid-template-columns: 56px minmax(0, 1fr) fit-content(40%); padding: 8px 0; gap: 12px; } .risk li > * { min-width: 0; }
+  .risk li small.why { grid-column: 2 / -1; grid-row: 2; margin-top: -12px; }
+  .bar { flex-wrap: wrap; padding-top: 0; } .search { order: -1; width: 100%; height: 44px; font-size: 16px; }
+  .u-tabs { margin-inline: 0; }
+  .opt { display: none; } td { height: 60px; padding-inline: 8px; } th { padding-inline: 8px; }
+  .pick label { height: 59px; margin-inline-start: -13px; }
+  .open { max-width: 38vw; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to loads</a>
+<div class="shell">
+  <nav class="side" aria-label="Main">
+    <span class="brand">Northdock</span>
+    <a href="#loads" aria-current="page">Loads</a><a href="#doors">Doors</a><a href="#carriers">Carriers</a><a href="#reports">Reports</a>
+  </nav>
+  <main id="main">
+    <header>
+      <div><h1>Loads today</h1><p>Thursday 17 December, updated <span id="ago">just now</span></p></div>
+      <button class="btn u-press u-busy" id="refresh">Refresh</button>
+      <button class="btn primary u-press" id="add">Add load</button>
+    </header>
+    <section class="risk" aria-labelledby="rh">
+      <h2 id="rh"></h2><ul id="risk"></ul>
+    </section>
+    <section aria-label="All loads">
+      <div class="bar" id="bar">
+        <div class="u-tabs" role="tablist" aria-label="Load status"></div>
+        <input class="search" type="search" id="q" aria-label="Search loads" placeholder="Search customer or door…" autocomplete="off">
+      </div>
+      <div class="bar" id="bulk" hidden>
+        <strong id="picked" aria-live="polite"></strong>
+        <button class="btn u-press" id="depart">Mark departed</button>
+        <button class="btn plain u-press" id="clear">Clear selection</button>
+      </div>
+      <div class="wrap" id="panel" role="tabpanel" tabindex="-1" aria-label="Loads">
+        <table>
+          <thead><tr><th class="pick"><label><input type="checkbox" class="u-check" id="all" aria-label="Select all loads shown"></label></th>
+            <th>Customer</th><th class="opt">Door</th><th class="num">Temp °C</th><th class="num opt">Allowed °C</th><th class="num opt">Pallets</th><th class="opt">Status</th><th class="num">Departs</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="empty" id="empty" hidden><p id="why"></p><button class="btn u-press" id="reset">Show all loads</button></div>
+      </div>
+    </section>
+  </main>
+</div>
+<dialog class="u-drawer" id="drawer" aria-labelledby="dt"><div class="in">
+  <div class="top"><h2 id="dt"></h2><button class="x" id="close" aria-label="Close details">×</button></div>
+  <div class="range"><div><span class="temp" id="dtemp"></span> <span class="sub" id="dallow"></span></div><div class="track" aria-hidden="true"><i id="ok"></i><b id="now"></b></div></div>
+  <dl id="facts"></dl>
+  <div>
+    <label class="row"><span>Alert me if the temperature changes</span><input type="checkbox" role="switch" class="u-switch" id="alert"></label>
+    <button class="fold" aria-expanded="false"><span>Handling notes</span><svg class="u-chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg></button>
+    <div class="u-fold"><div><p>Check the door seal before loading. Record the product temperature at the first, middle and last pallet.</p></div></div>
+  </div>
+  <div><button class="btn u-press" id="copy"><span data-label aria-live="polite">Copy load number</span></button></div>
+</div></dialog>
+<script type="module">
+import { tabs, toast, busy, copy } from '../assets/micro.js';
+const $ = id => document.getElementById(id);
+const loads = [
+  ['L-4471','Harbour Fish Company',4,1.8,-1,1,18,'Loading','09:40'], ['L-4475','Meridian Pharmacy Wholesale and Regional Hospital Supply',7,9.1,2,8,6,'Waiting','10:15'],
+  ['L-4462','Alder Dairy',2,3.2,1,5,22,'Loading','09:30'], ['L-4468','Green Lane Produce',5,5.0,3,7,14,'Waiting','10:00'],
+  ['L-4480','Polar Desserts',1,-21.4,-25,-18,26,'Waiting','11:20'], ['L-4459','Westfield Meats',3,0.6,-1,2,20,'Departed','08:50'],
+  ['L-4483','Juniper Flowers',6,4.4,2,6,9,'Waiting','11:45'], ['L-4455','Alder Dairy',2,2.9,1,5,24,'Departed','08:10']
+].map(([id,name,door,t,lo,hi,pal,st,dep]) => ({ id, name, door, t, lo, hi, pal, st, dep }));
+loads.sort((a, b) => a.dep.localeCompare(b.dep));
+const f = n => n.toFixed(1).replace('-', '−'), bad = l => l.st !== 'Departed' && (l.t < l.lo || l.t > l.hi), picked = new Set();
+let view = 'All';
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const list = document.querySelector('.u-tabs');
+for (const v of ['All', 'Waiting', 'Loading', 'Departed']) { const b = el('button', { type: 'button', role: 'tab', textContent: v }, el('span', { className: 'n' })); b.dataset.v = v; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'panel'); list.append(b); }
+function draw() {
+  const q = $('q').value.trim().toLowerCase();
+  const show = loads.filter(l => (view === 'All' || l.st === view) && (!q || `${l.name} door ${l.door} ${l.id}`.toLowerCase().includes(q)));
+  for (const b of list.children) b.lastChild.textContent = b.dataset.v === 'All' ? loads.length : loads.filter(l => l.st === b.dataset.v).length;
+  $('rows').replaceChildren(...show.map(l => {
+    const c = el('input', { type: 'checkbox', className: 'u-check', checked: picked.has(l.id) }); c.setAttribute('aria-label', `Select ${l.name}, ${l.id}`);
+    c.onchange = () => { c.checked ? picked.add(l.id) : picked.delete(l.id); c.closest('tr').classList.toggle('on', c.checked); bulk(show); };
+    const o = el('button', { className: 'open', textContent: l.name, title: l.name }); o.onclick = () => open(l);
+    const temp = el('td', { className: 'num' }, f(l.t)); if (bad(l)) { temp.style.cssText = 'color:var(--danger);font-weight:600'; temp.prepend('⚠ '); }
+    return el('tr', { className: picked.has(l.id) ? 'on' : '', id: l.id }, el('td', { className: 'pick' }, el('label', {}, c)), el('td', {}, o), el('td', { className: 'opt', textContent: l.door }), temp,
+      el('td', { className: 'num opt', textContent: `${f(l.lo)} to ${f(l.hi)}` }), el('td', { className: 'num opt', textContent: l.pal }), el('td', { className: 'opt' }, el('span', { className: 'st ' + l.st, textContent: l.st })), el('td', { className: 'num', textContent: l.dep }));
+  }));
+  document.querySelector('table').hidden = !show.length; $('empty').hidden = !!show.length;
+  $('why').textContent = q ? `No loads match “${$('q').value.trim()}”${view === 'All' ? '' : ' in ' + view}.` : `No loads are ${view.toLowerCase()} right now.`;
+  const risk = loads.filter(bad);
+  $('rh').textContent = risk.length ? `${risk.length} ${risk.length === 1 ? 'load is' : 'loads are'} outside the allowed temperature` : 'Every load is within its allowed temperature';
+  document.querySelector('.risk').style.cssText = risk.length ? '' : '--danger: var(--ok); --danger-bg: var(--tint)';
+  $('risk').replaceChildren(...risk.map(l => { const b = el('button', { className: 'btn u-press', textContent: 'Open load' }); b.setAttribute('aria-label', `Open load ${l.name}`); b.onclick = () => open(l);
+    return el('li', {}, el('span', { className: 'temp', textContent: f(l.t) + '°' }), el('div', {}, el('strong', { textContent: l.name }), el('small', { textContent: `Door ${l.door}, departs ${l.dep}` })), el('small', { className: 'why', textContent: `${f(l.t > l.hi ? l.t - l.hi : l.lo - l.t)}° ${l.t > l.hi ? 'above' : 'below'} its ${l.t > l.hi ? 'maximum of ' + f(l.hi) : 'minimum of ' + f(l.lo)}°` }), b); }));
+  bulk(show);
+}
+function bulk(show) {
+  const n = picked.size, hit = show.filter(l => picked.has(l.id)).length;
+  $('bulk').hidden = !n; $('bar').hidden = !!n; $('picked').textContent = `${n} selected`;
+  $('all').checked = hit > 0 && hit === show.length; $('all').indeterminate = hit > 0 && hit < show.length;
+  $('all').onchange = e => { show.forEach(l => e.target.checked ? picked.add(l.id) : picked.delete(l.id)); draw(); };
+}
+let shown;
+function open(l) {
+  shown = l; $('dt').textContent = l.name; $('dtemp').textContent = f(l.t) + '°C'; $('dtemp').style.color = bad(l) ? 'var(--danger)' : ''; $('dallow').textContent = `allowed ${f(l.lo)} to ${f(l.hi)}°C`;
+  const span = l.hi - l.lo, a = Math.min(l.lo, l.t) - span * .4, w = Math.max(l.hi, l.t) + span * .4 - a;
+  $('ok').style.left = (l.lo - a) / w * 100 + '%'; $('ok').style.width = span / w * 100 + '%'; $('now').style.left = (l.t - a) / w * 100 + '%';
+  $('facts').replaceChildren(...[['Load number', l.id], ['Door', l.door], ['Pallets', l.pal], ['Status', l.st], ['Departs', l.dep]].flatMap(([k, v]) => [el('dt', { textContent: k }), el('dd', { textContent: v })]));
+  $('drawer').showModal();
+}
+$('close').onclick = () => $('drawer').close();
+$('drawer').onclick = e => { if (e.target === $('drawer')) $('drawer').close(); };
+document.querySelector('.fold').onclick = e => { const b = e.currentTarget; b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true'); };
+$('copy').onclick = e => copy(e.currentTarget, shown.id);
+$('q').oninput = draw;
+$('reset').onclick = () => { $('q').value = ''; list.children[0].click(); draw(); $('q').focus(); };
+$('clear').onclick = () => { picked.clear(); draw(); $('all').focus(); };
+$('depart').onclick = () => { const was = loads.filter(l => picked.has(l.id)).map(l => [l, l.st]); was.forEach(([l]) => { l.st = 'Departed'; }); picked.clear(); draw(); $('all').focus();
+  const mark = () => was.forEach(([l]) => $(l.id)?.classList.add('u-changed')); mark();
+  toast(`${was.length} ${was.length === 1 ? 'load' : 'loads'} marked departed`, { action: 'Undo', onAction: () => { was.forEach(([l, s]) => { l.st = s; }); draw(); mark(); } }); };
+$('refresh').onclick = e => busy(e.currentTarget, () => new Promise(r => setTimeout(r, 1200)).then(() => { $('ago').textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); }));
+$('add').onclick = () => toast('Adding loads is not part of this demo');
+tabs(list);
+new MutationObserver(() => { const v = list.querySelector('[aria-selected=true]')?.dataset.v; if (v && v !== view) { view = v; draw(); } }).observe(list, { subtree: true, attributes: true, attributeFilter: ['aria-selected'] });
+draw();
+</script>
+</body>
+</html>

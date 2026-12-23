@@ -1,0 +1,425 @@
+/* Micro-interaction recipes. Copy what you use; map the variables to the project's tokens. */
+:root {
+  --fast: 120ms;
+  --base: 180ms;
+  --slow: 280ms;
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+  --drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Press and hover */
+.u-press {
+  touch-action: manipulation;
+  transition:
+    transform var(--fast) var(--out),
+    background-color var(--fast) ease,
+    border-color var(--fast) ease;
+}
+.u-press:active {
+  transform: scale(0.97);
+}
+
+/* Link: underline draws, arrow nudges */
+.u-link {
+  text-decoration: none;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: background-size var(--base) var(--out);
+}
+.u-link .u-arrow {
+  display: inline-block;
+  transition: transform var(--base) var(--out);
+}
+@media (hover: hover) {
+  .u-link:hover {
+    background-size: 100% 1px;
+  }
+  .u-link:hover .u-arrow {
+    transform: translateX(3px);
+  }
+}
+.u-link:focus-visible {
+  background-size: 100% 1px;
+}
+
+/* Checkbox: native input, drawn tick. Wrap in a label for a full-size target */
+.u-check {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  flex: none;
+  display: grid;
+  place-content: center;
+  border: 1.5px solid var(--control, #767676);
+  border-radius: 5px;
+  background: var(--surface, #fff);
+  transition:
+    background-color var(--fast) ease,
+    border-color var(--fast) ease;
+}
+.u-check::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  background: var(--on-accent, #fff);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0, 43% 62%);
+  transform: scale(0.4);
+  opacity: 0;
+  transition:
+    transform var(--fast) var(--out),
+    opacity var(--fast) ease;
+}
+.u-check:is(:checked, :indeterminate) {
+  background: var(--accent, #1f5f46);
+  border-color: var(--accent, #1f5f46);
+}
+.u-check:is(:checked, :indeterminate)::before {
+  transform: none;
+  opacity: 1;
+}
+.u-check:indeterminate::before {
+  clip-path: inset(40% 5%);
+}
+
+/* Switch: <input type="checkbox" role="switch"> */
+.u-switch {
+  appearance: none;
+  width: 40px;
+  height: 24px;
+  margin: 0;
+  flex: none;
+  padding: 3px;
+  border-radius: 12px;
+  background: var(--control, #767676);
+  transition: background-color var(--base) ease;
+}
+.u-switch::before {
+  content: '';
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: #fff;
+  transition:
+    transform var(--base) var(--out),
+    width var(--fast) var(--out);
+}
+.u-switch:checked {
+  background: var(--accent, #1f5f46);
+}
+.u-switch:checked::before {
+  transform: translateX(16px);
+}
+.u-switch:active::before {
+  width: 21px;
+}
+.u-switch:checked:active::before {
+  transform: translateX(13px);
+}
+@media (forced-colors: active) {
+  .u-check,
+  .u-switch {
+    appearance: auto;
+  }
+  .u-check::before,
+  .u-switch::before {
+    content: none;
+  }
+}
+
+/* Button loading: label and width stay. Toggle aria-busy. Needs 28px side padding for the spinner */
+.u-busy {
+  position: relative;
+}
+.u-busy::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: 9px;
+  top: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  box-sizing: border-box;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  opacity: 0;
+}
+.u-busy[aria-busy='true']::after {
+  opacity: 1;
+  transition: opacity 0s 150ms;
+  animation: u-spin 0.6s linear infinite;
+}
+@keyframes u-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+/* Accordion: button[aria-expanded], or a heading holding it, directly followed by .u-fold > div */
+.u-fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--slow) var(--out),
+    visibility 0s var(--slow);
+}
+.u-fold > * {
+  overflow: hidden;
+  min-height: 0;
+}
+[aria-expanded='true'] + .u-fold,
+:has(> [aria-expanded='true']) + .u-fold {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.u-chevron {
+  transition: rotate var(--base) var(--out);
+}
+[aria-expanded='true'] .u-chevron {
+  rotate: 180deg;
+}
+
+/* Tabs: one marker, moved by micro.js */
+.u-tabs {
+  position: relative;
+}
+.u-tabs::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100px;
+  transform-origin: 0 0;
+  transform: translateX(var(--tab-x, 0)) scaleX(var(--tab-w, 0));
+  background: var(--accent, #1f5f46);
+  transition: transform var(--base) var(--out);
+}
+
+/* Popover menu: <div popover class="u-pop">. --origin is the corner nearest the trigger */
+.u-pop {
+  transform-origin: var(--origin, top right);
+  opacity: 0;
+  transform: scale(0.96);
+  transition:
+    opacity 120ms var(--out),
+    transform 120ms var(--out),
+    overlay 120ms allow-discrete,
+    display 120ms allow-discrete;
+}
+.u-pop:popover-open {
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--base);
+}
+@starting-style {
+  .u-pop:popover-open {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* Dialog and drawer: native <dialog> opened with showModal() */
+.u-dialog,
+.u-drawer {
+  overscroll-behavior: contain;
+  transition:
+    opacity 200ms var(--out),
+    transform 200ms var(--out),
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+.u-dialog {
+  opacity: 0;
+  transform: scale(0.97);
+}
+.u-drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: none;
+  transform: translateX(100%);
+  transition-timing-function: var(--drawer);
+}
+.u-dialog[open],
+.u-drawer[open] {
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--slow);
+}
+:is(.u-dialog, .u-drawer)::backdrop {
+  background: rgb(0 0 0 / 0);
+  transition:
+    background-color 200ms ease,
+    overlay 200ms allow-discrete,
+    display 200ms allow-discrete;
+}
+:is(.u-dialog, .u-drawer)[open]::backdrop {
+  background: rgb(0 0 0 / 0.4);
+}
+@starting-style {
+  .u-dialog[open] {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  .u-drawer[open] {
+    transform: translateX(100%);
+  }
+  :is(.u-dialog, .u-drawer)[open]::backdrop {
+    background: rgb(0 0 0 / 0);
+  }
+}
+
+/* Toasts, created by micro.js */
+.u-toasts {
+  position: fixed;
+  right: 16px;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 100;
+  display: grid;
+  gap: 8px;
+  width: min(360px, calc(100vw - 32px));
+}
+.u-toast {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 8px 8px 16px;
+  min-height: 48px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  background: var(--text, #1b1f1d);
+  color: var(--bg, #fff);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.12),
+    0 8px 24px rgb(0 0 0 / 0.16);
+  transition:
+    opacity var(--slow) var(--out),
+    transform var(--slow) var(--out);
+}
+@starting-style {
+  .u-toast {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+.u-toast.is-leaving {
+  opacity: 0;
+  transform: translateY(8px);
+  transition-duration: 160ms;
+}
+.u-toast span {
+  flex: 1;
+}
+.u-toast button {
+  min-width: 44px;
+  min-height: 44px;
+  margin-block: -6px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.u-toast button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
+/* Wrong password: one small shake */
+.u-shake {
+  animation: u-shake 240ms var(--out);
+}
+@keyframes u-shake {
+  25% {
+    transform: translateX(-4px);
+  }
+  60% {
+    transform: translateX(3px);
+  }
+}
+
+/* Changed value or row: tint, then fade */
+.u-changed {
+  animation: u-changed 1.5s ease;
+}
+@keyframes u-changed {
+  from {
+    background-color: color-mix(in srgb, var(--accent, #1f5f46) 18%, transparent);
+  }
+}
+
+/* Skeleton */
+.u-skeleton {
+  border-radius: 6px;
+  background: var(--border, #e3e5e3);
+  animation: u-pulse 1.4s ease-in-out infinite alternate;
+}
+@keyframes u-pulse {
+  to {
+    opacity: 0.5;
+  }
+}
+
+/* Short entrance for up to six siblings: style="--i:0" */
+.u-enter {
+  animation: u-enter 360ms var(--out) backwards;
+  animation-delay: calc(min(var(--i, 0), 5) * 35ms);
+}
+@keyframes u-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* Reduced motion: no travel, short fades, information kept */
+@media (prefers-reduced-motion: reduce) {
+  .u-press:active,
+  .u-link:hover .u-arrow,
+  .u-pop,
+  .u-dialog,
+  .u-toast.is-leaving {
+    transform: none;
+  }
+  .u-drawer:not([open]) {
+    transform: none;
+    opacity: 0;
+  }
+  .u-link,
+  .u-switch::before,
+  .u-tabs::after,
+  .u-fold,
+  .u-chevron,
+  .u-check::before {
+    transition-duration: 1ms;
+  }
+  .u-fold {
+    transition-delay: 0s;
+  }
+  .u-shake,
+  .u-enter,
+  .u-skeleton {
+    animation: none;
+  }
+  .u-busy[aria-busy='true']::after {
+    animation-duration: 1.6s;
+  }
+  @starting-style {
+    .u-toast,
+    .u-pop:popover-open,
+    .u-dialog[open] {
+      transform: none;
+    }
+    .u-drawer[open] {
+      transform: none;
+      opacity: 0;
+    }
+  }
+}

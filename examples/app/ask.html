@@ -1,0 +1,52 @@
+<!doctype html>
+<!-- Question this screen answers: whatever you were about to look up. It shows its work, links every claim, and asks before it sends anything. The answers are scripted. Sample data. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Ask · Harrow Coffee</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/micro.css"><link rel="stylesheet" href="../../assets/app/app.css"><link rel="stylesheet" href="../../assets/app/chat.css"><link rel="stylesheet" href="theme.css">
+<style>.preview { padding: 12px 14px; border-radius: 8px; background: var(--faint); color: var(--text); white-space: pre-wrap; } .shown h2 { margin: 0 0 12px; font-size: 14px; font-weight: 600; } #body { display: flex; flex: 1; min-height: 0; }</style>
+</head>
+<body>
+<a class="a-skip" href="#body">Skip to conversation</a>
+<div class="a-shell">
+  <nav class="a-side" aria-label="Main"></nav>
+  <main class="a-main">
+    <header class="a-head"><div><h1>Ask</h1><p>Answers from your orders, repairs and visits</p></div><button class="a-btn u-press" id="fresh">New chat</button><button class="a-btn u-press" id="find">Find <span class="a-kbd">Ctrl K</span></button></header>
+    <div id="body" tabindex="-1" style="outline:0"></div>
+  </main>
+</div>
+<script type="module">
+import { state, el } from '../../assets/app/app.js';
+import { chat } from '../../assets/app/chat.js';
+import { columns } from '../../assets/app/charts.js';
+import { $, wanted, commands } from './shared.js';
+const wait = (ms, signal) => new Promise((yes, no) => { const t = setTimeout(yes, ms); signal.addEventListener('abort', () => { clearTimeout(t); no(new DOMException('Stopped', 'AbortError')); }, { once: true }); });
+const speak = async (reply, text, signal) => { for (const w of text.match(/\S+\s*/g)) { reply.write(w); await wait(22, signal); } };
+async function onSend({ text, files, signal, reply }) { // a real one calls your server and passes `signal` to fetch
+  const q = text.toLowerCase(); await wait(700, signal);
+  if (/late|email|tell/.test(q)) {
+    const a = reply.step('Reading open orders'); await wait(600, signal); a.done('23 open'); const b = reply.step('Checking stock and visits for each'); await wait(900, signal); b.done('3 will miss their date');
+    reply.sources([{ title: 'Open orders', note: '23', url: 'orders.html' }, { title: 'Visits this week', note: '14', url: 'visits.html' }]);
+    await speak(reply, `Three orders will miss their date this week [1]. **Low Hall Hotel** is the one to call first: it is the largest, and their opening is on Friday.\n\n| Customer | Promised | Now likely | Value |\n|---|---|---|---|\n| Low Hall Hotel | Thu 17 | Mon 21 | £4,180 |\n| Saltbox | Fri 18 | Mon 21 | £1,240 |\n| Mill Lane Deli | Fri 18 | Tue 22 | £385 |\n\nAll three wait for the same delivery of grinders. Marek has a free morning on Monday to fit them [2].`, signal);
+    const tone = await reply.ask({ question: 'Shall I write to them?', options: [{ label: 'Yes, all three', hint: 'With the new date in each message' }, { label: 'Only Low Hall Hotel', hint: 'You can call the others' }, { label: 'No, leave it' }] }); if (/^No/.test(tone)) return speak(reply, 'Fine. The list stays under **Orders**, sorted by date.', signal);
+    const n = /all/.test(tone) ? 3 : 1, ok = await reply.allow({ title: `Send ${n === 1 ? 'this email' : `${n} emails like this`}?`, detail: el('div', { className: 'preview', textContent: 'Hello Ruth,\n\nYour grinders arrive with us on Monday, so your order will be with you on Monday 21 December, not Thursday. Marek will fit them the same morning.\n\nHarrow Coffee' }), yes: n === 1 ? 'Send email' : `Send ${n} emails`, no: 'Do not send' });
+    if (!ok) return speak(reply, 'Nothing was sent.', signal); const s = reply.step(`Sending ${n === 1 ? 'the email' : `${n} emails`}`); await wait(800, signal); s.done('Sent'); return speak(reply, n === 1 ? 'Sent. A reply will show on the order.' : 'All three are sent. Replies will show on each order.', signal);
+  }
+  if (/repair|fast|slow/.test(q)) {
+    const a = reply.step('Reading finished repairs'); await wait(800, signal); a.done('412 since June'); reply.sources([{ title: 'Repair times', note: '26 weeks', url: 'reports.html' }]); await speak(reply, 'Yes. A repair takes **4.7 days** now. In June it took 8.1 [1]. Almost all of the gain is in one place: less waiting for parts.', signal);
+    const box = el('div', { className: 'shown' }, el('h2', { textContent: 'Days per repair, by what they were spent on' })), c = el('div'); box.append(c); reply.show(box); columns(c, { label: 'Days per repair by month', x: ['Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'], series: [{ name: 'Waiting for parts', values: [4.9, 4.3, 3.8, 3.1, 2.6, 2.3] }, { name: 'Finding the fault', values: [1.6, 1.5, 1.4, 1.3, 1.1, 1.1] }, { name: 'On the bench', values: [1.6, 1.4, 1.2, 1.2, 1.3, 1.3] }], format: n => n.toFixed(1), height: 220 });
+    return speak(reply, '- Parts you use most are now kept on the shelf\n- Priya and Marek find faults about half a day sooner\n- Time on the bench has not changed since August', signal);
+  }
+  if (/export|code|script|sql/.test(q)) return speak(reply, 'This finds orders that are past their date. Run it against the reporting copy:\n\n```sql\n-- late orders, largest first\nselect customer, promised, total\nfrom orders\nwhere shipped is null and promised < current_date\norder by total desc\nlimit 20;\n```\n\nFor a file, use **Export** on the Orders page. It gives the same rows.', signal);
+  if (/fail|error|break/.test(q)) { await speak(reply, 'I started to look, but ', signal); throw new Error('The connection to your orders was lost. Your message is safe.'); }
+  return speak(reply, `${files.length ? `I can see ${files.length === 1 ? files[0].name : `${files.length} files`}, but this` : 'This'} example only knows a few answers. Try asking about **late orders**, **repair times**, or a **script** for the late list.`, signal);
+}
+const start = () => { const box = el('div', { style: 'display:flex;flex:1;min-width:0' }); $('body').replaceChildren(box); return chat(box, { onSend, key: 'harrow-ask', placeholder: 'Ask about orders, repairs or visits', models: [{ label: 'Quick', hint: 'Most questions' }, { label: 'Thorough', hint: 'Slower, checks more' }], intro: 'What do you want to know?', suggestions: [{ label: 'Which orders will be late this week?', hint: '23 open orders' }, { label: 'Are repairs getting faster?', hint: 'Since June' }, { label: 'Write a script that lists late orders', hint: 'SQL' }], accept: f => f.size > 1e7 ? `${f.name} is over 10 MB. Choose a smaller file.` : '', note: 'It can be wrong. Check the source before you act on it.' }); };
+if (wanted === 'loading') { $('body').setAttribute('aria-busy', 'true'); $('body').append(el('span', { className: 'a-sr', textContent: 'Loading the conversation' }), el('div', { style: 'display:grid;gap:14px;align-content:start;width:min(100%,768px);margin:0 auto;padding:28px 24px' }, ...['width:46%;height:44px;justify-self:end', 'width:92%;height:16px', 'width:84%;height:16px', 'width:60%;height:16px'].map(style => el('span', { className: 'u-skeleton', style })))); }
+else if (wanted === 'empty') { $('body').style.justifyContent = 'center'; const b = el('div'); $('body').append(b); state(b, { title: 'Nothing to ask about yet', text: 'Answers come from your orders, repairs and visits. Add the first order, then ask.', action: 'Open orders', onAction: () => { location.href = 'orders.html'; } }); }
+else if (wanted === 'error') { $('body').style.justifyContent = 'center'; const b = el('div'); $('body').append(b); state(b, { title: 'Ask is not available', text: 'The assistant did not answer. Orders, repairs and visits still work.', action: 'Try again', onAction: () => location.assign(location.pathname) }); }
+else { let c = start(); $('fresh').onclick = () => { c.stop(); c = start(); c.focus(); }; }
+$('find').onclick = commands();
+</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- Question this screen answers: which orders must go out today? So it sorts by ship date and opens on what is late. Sample data. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Orders · Harrow Coffee</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/micro.css"><link rel="stylesheet" href="../../assets/app/app.css"><link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<a class="a-skip" href="#list">Skip to orders</a>
+<div class="a-shell">
+  <nav class="a-side" aria-label="Main" id="side"></nav>
+  <main class="a-main">
+    <div class="a-split">
+      <div style="display:flex;flex-direction:column;flex:1;min-width:0" id="left">
+        <header class="a-head"><div><h1>Orders</h1><p id="late"></p></div><button class="a-btn u-press" id="find">Find <span class="a-kbd">Ctrl K</span></button><button class="a-btn icon u-press" id="more" aria-label="View options">⋯</button></header>
+        <div class="a-tools"><div class="a-seg" id="tabs" role="radiogroup" aria-label="Order status"></div><input class="a-input a-search" type="search" id="q" aria-label="Search orders" placeholder="Search customer or order…"></div>
+        <div id="list" tabindex="-1" style="display:flex;flex:1;min-height:0;outline:0"><div id="table" style="flex:1;min-width:0"></div></div>
+      </div>
+      <aside id="panel"></aside>
+    </div>
+  </main>
+</div>
+<script type="module">
+import { dataTable, panel, menu, facts, el } from '../../assets/app/app.js';
+import { toast } from '../../assets/micro.js';
+import { $, wanted, money, date, DAY, TODAY, commands } from './shared.js';
+const NAMES = ['Alder Street Café', 'Blue Door Bakery', 'Canal House Hotel', 'Dovecote Farm Shop', 'East Quay Roasters', 'Finch & Sons', 'Granary Wharf', 'Hillside Garden Centre', 'Ivy Lane Books', 'Juniper Kitchen', 'Kestrel Coworking', 'Lantern Theatre Bar', 'Mill Road Social', 'Northgate Museum', 'Old Dairy Tearoom', 'Parkside Leisure Centre and Swimming Pool Café'];
+const ITEMS = ['Group head gasket', 'Portafilter basket 18 g', 'Steam wand tip', 'Water filter cartridge', 'Grinder burr set', 'Descaler 1 l', 'Drip tray', 'Pressure gauge'], STATUS = ['To pack', 'Packed', 'Shipped', 'On hold'], TONE = { 'To pack': '', Packed: 'busy', Shipped: 'ok', 'On hold': 'warn' };
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const orders = Array.from({ length: 5000 }, (_, i) => { const placed = TODAY - Math.floor(rnd() * 90) * DAY, ship = +placed + (2 + Math.floor(rnd() * 5)) * DAY, old = ship < TODAY - DAY, n = 1 + Math.floor(rnd() * 4), lines = Array.from({ length: n }, (_, k) => ({ name: ITEMS[(i * 3 + k * 5) % 8], qty: 1 + Math.floor(rnd() * 6), each: 4 + Math.floor(rnd() * 6000) / 100 })); return { id: `HC-${20000 + i}`, name: NAMES[Math.floor(rnd() * 16)], placed: +placed, ship, lines, items: lines.reduce((s, l) => s + l.qty, 0), total: lines.reduce((s, l) => s + l.qty * l.each, 0), status: old ? (ship < TODAY - 9 * DAY || rnd() > .05 ? 'Shipped' : 'To pack') : STATUS[Math.floor(rnd() * 4)] }; });
+const late = o => o.ship < +TODAY && o.status !== 'Shipped', tag = o => el('span', { className: 'a-status ' + (late(o) ? 'danger' : TONE[o.status]), textContent: late(o) ? `${o.status}, late` : o.status });
+const params = new URLSearchParams(location.search), TABS = ['Open', 'To pack', 'Packed', 'On hold', 'Shipped', 'All'], match = { Open: o => o.status !== 'Shipped', All: () => true };
+let tab = TABS.includes(params.get('status')) ? params.get('status') : 'Open';
+const keep = () => { const p = new URLSearchParams(location.search); tab === 'Open' ? p.delete('status') : p.set('status', tab); $('q').value ? p.set('q', $('q').value) : p.delete('q'); history.replaceState(null, '', p.size ? '?' + p : location.pathname); };
+
+const table = dataTable($('table'), {
+  label: 'Orders', noun: ['order', 'orders'], sort: { key: 'ship', dir: 1 },
+  columns: [{ key: 'name', label: 'Customer', width: '28%' }, { key: 'id', label: 'Order', hide: 'tablet' }, { key: 'status', label: 'Status', render: (_, o) => tag(o), width: '19%', hide: 'phone' }, { key: 'ship', label: 'Ship by', type: 'number', format: date, width: '88px' }, { key: 'items', label: 'Items', type: 'number', hide: 'tablet', width: '84px' }, { key: 'total', label: 'Total', type: 'number', format: money, width: '108px' }],
+  sub: tag, bulk: [{ label: 'Mark packed', run: r => change(r, 'Packed') }, { label: 'Put on hold', run: r => change(r, 'On hold') }], onOpen: show,
+  empty: { text: 'Orders from your shop arrive here as soon as a customer pays.', action: 'Copy shop link', onAction: () => toast('Shop link copied') }, error: { onAction: load }, onClear: () => { $('q').value = ''; tab = 'All'; tabs(); keep(); },
+});
+function change(list, to) { const was = list.map(o => [o, o.status]); list.forEach(o => { o.status = to; }); table.clearSelection(); refresh(); table.flash(list.map(o => o.id)); toast(`${list.length.toLocaleString()} ${list.length === 1 ? 'order' : 'orders'} ${to === 'Packed' ? 'marked packed' : 'put on hold'}`, { action: 'Undo', onAction: () => { was.forEach(([o, s]) => { o.status = s; }); refresh(); } }); if (side.isOpen) show(open); }
+let open; const side = panel($('panel'), { behind: [$('left'), $('side')], onClose: () => { table.current(null); table.focus(); }, onStep: n => { const o = table.step(n); if (o) show(o); } });
+function show(o) {
+  open = o; const b = o.status === 'To pack' || o.status === 'On hold' ? el('button', { className: 'a-btn primary u-press', textContent: 'Mark packed', onclick: () => change([o], 'Packed') }) : null;
+  side.open(o.name, facts([['Order', o.id], ['Status', tag(o)], ['Placed', date(o.placed)], ['Ship by', date(o.ship)]]), el('section', {}, el('h2', { textContent: `${o.items} ${o.items === 1 ? 'item' : 'items'}` }), el('dl', { className: 'a-facts', style: 'grid-template-columns:minmax(0,1fr) auto;margin-top:10px' }, ...o.lines.flatMap(l => [el('dt', { textContent: `${l.qty} × ${l.name}` }), el('dd', { textContent: money(l.qty * l.each) })]), el('dt', {}, el('strong', { textContent: 'Total' })), el('dd', {}, el('strong', { textContent: money(o.total) })))), b && el('div', {}, b));
+}
+function tabs() { $('tabs').replaceChildren(...TABS.map(t => el('label', {}, el('input', { type: 'radio', name: 'status', value: t, checked: t === tab, onchange: () => { tab = t; apply(); keep(); } }), t, el('span', { className: 'a-num a-muted', textContent: t === 'All' || t === 'Shipped' ? '' : orders.filter(match[t] || (o => o.status === t)).length })))); }
+const apply = () => table.filter(tab === 'All' ? null : match[tab] || (o => o.status === tab));
+function refresh() { const f = document.activeElement?.name === 'status'; tabs(); if (f) $('tabs').querySelector(':checked').focus(); table.refresh(); const n = orders.filter(late).length; $('late').textContent = n ? `${n} late, ${orders.filter(o => o.status === 'To pack' && !late(o)).length} more to pack` : 'Nothing is late'; }
+function load() { table.status('loading'); $('late').textContent = 'Loading…'; setTimeout(() => { table.set(orders); apply(); refresh(); if ($('q').value) table.query($('q').value); }, 350); }
+$('q').value = params.get('q') || ''; $('q').oninput = () => { table.query($('q').value); keep(); };
+menu($('more'), () => [{ label: 'Compact rows', hint: document.body.dataset.density ? 'On' : 'Off', run: () => { document.body.toggleAttribute('data-density'); if (document.body.hasAttribute('data-density')) document.body.dataset.density = 'compact'; table.refresh(); } }, { label: 'Reload orders', run: load }]);
+$('find').onclick = commands([...TABS.map(t => ({ label: `Show ${t.toLowerCase()} orders`, hint: 'Filter', run: () => { tab = t; tabs(); apply(); keep(); } })), { label: 'Search orders', hint: 'Field', run: () => $('q').focus() }]);
+tabs();
+if (wanted === 'loading') { table.status('loading'); $('late').textContent = 'Loading…'; } else if (wanted === 'empty') { orders.length = 0; tabs(); table.set([]); $('late').textContent = 'Nothing to send yet'; } else if (wanted === 'error') { table.status('error'); $('late').textContent = 'Last loaded at 09:12'; } else { table.set(orders); apply(); refresh(); if ($('q').value) table.query($('q').value); }
+</script>
+</body>
+</html>

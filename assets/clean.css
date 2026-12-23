@@ -1,0 +1,357 @@
+/* Surfaces for clean, precise product pages. Read references/clean.md first: these are the finish, not the design.
+   Set the tokens for the product. With default tokens every page made from this looks the same. */
+:root {
+  color-scheme: light dark;
+  --page: light-dark(#fcfcfb, #0f1012);
+  --card: light-dark(#fff, #191a1d);
+  --well: light-dark(#f5f5f3, #141518);
+  --ink: light-dark(#1a1b1e, #f2f2f0);
+  --text: light-dark(#565860, #aaacb3);
+  --note: light-dark(#696b73, #979aa2);
+  --line: light-dark(rgb(20 22 30 / 0.1), rgb(255 255 255 / 0.11));
+  --ring: light-dark(rgb(20 22 30 / 0.08), rgb(255 255 255 / 0.1));
+  --lift: light-dark(rgb(20 22 30 / 0.16), rgb(0 0 0 / 0.7));
+  --accent: #2f5bd7;
+  --on-accent: #fff;
+  --accent-soft: color-mix(in oklab, var(--accent) 10%, var(--page));
+  --accent-ink: light-dark(
+    color-mix(in oklab, var(--accent) 86%, black),
+    color-mix(in oklab, var(--accent) 55%, white)
+  );
+  --col: 1120px;
+  --gut: clamp(20px, 3.4vw, 44px);
+  --r: 14px;
+  --gap: 6px;
+  --mono:
+    'Geist Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace; /* load a web font for it: the system one looks rough on Windows */
+  --fast: 120ms;
+  --out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* The column: two fine lines the whole page hangs on. Sections are divided by rules that run past them and fade out */
+.c-col {
+  max-width: var(--col);
+  margin-inline: auto;
+  padding-inline: var(--gut);
+  position: relative;
+}
+.c-lined {
+  border-inline: 1px solid var(--line);
+}
+.c-sec {
+  position: relative;
+  padding-block: clamp(64px, 7.5vw, 104px);
+}
+.c-rule {
+  position: relative;
+  height: 1px;
+  border: 0;
+  margin: 0 calc(50% - 50vw);
+  background: linear-gradient(90deg, transparent, var(--line) 14% 86%, transparent);
+} /* the page needs overflow-x: clip */
+.c-dash {
+  height: 1px;
+  border: 0;
+  margin: 0;
+  background: repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 8px);
+} /* inside a section */
+.c-rows > * + * {
+  background: repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 8px) top / 100% 1px no-repeat;
+}
+
+/* Three grounds: page, well (sunk), card (raised). Rings instead of borders, so corners stay crisp and sizes stay whole */
+.c-well {
+  position: relative;
+  border-radius: var(--r);
+  background-color: var(--well);
+  box-shadow: inset 0 0 0 1px var(--ring);
+  overflow: hidden;
+}
+.c-dots {
+  background-image: radial-gradient(
+    circle at center,
+    light-dark(rgb(20 22 30 / 0.13), rgb(255 255 255 / 0.13)) 0.8px,
+    transparent 1.3px
+  );
+  background-size: 16px 16px;
+  background-position: center;
+}
+.c-card {
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow:
+    0 0 0 1px var(--ring),
+    0 1px 2px rgb(0 0 0 / 0.05),
+    0 14px 26px -16px var(--lift);
+}
+.c-frame {
+  padding: var(--gap);
+  border-radius: calc(var(--r) + var(--gap));
+  box-shadow: 0 0 0 1px var(--ring);
+} /* the corner inside runs parallel to the one outside */
+.c-frame > * {
+  border-radius: var(--r);
+}
+
+/* Buttons with a little body: lighter at the top, a darker edge, a thin catch of light, a shadow of their own colour */
+.c-btn {
+  --b: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 10px;
+  color: var(--on-accent);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  min-width: 0;
+  cursor: pointer;
+  user-select: none;
+  background: linear-gradient(
+    color-mix(in oklab, var(--b) 90%, white),
+    var(--b) 55%,
+    color-mix(in oklab, var(--b) 94%, black)
+  );
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--b) 80%, black),
+    inset 0 1px 0 rgb(255 255 255 / 0.28),
+    0 1px 2px color-mix(in oklab, var(--b) 40%, transparent),
+    0 6px 12px -6px color-mix(in oklab, var(--b) 55%, transparent);
+  transition:
+    filter var(--fast) ease,
+    transform var(--fast) var(--out),
+    box-shadow var(--fast) ease;
+}
+.c-btn.quiet {
+  --b: var(--card);
+  color: var(--ink);
+  background: linear-gradient(var(--card), color-mix(in oklab, var(--card) 96%, var(--ink)));
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 1px 2px rgb(0 0 0 / 0.05),
+    0 5px 10px -7px var(--lift);
+}
+@media (hover: hover) {
+  .c-btn:hover {
+    filter: brightness(1.06);
+  }
+  .c-btn.quiet:hover {
+    filter: brightness(0.98);
+  }
+}
+.c-btn:active {
+  transform: translateY(1px);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--b) 80%, black),
+    inset 0 2px 4px rgb(0 0 0 / 0.16);
+}
+.c-btn.quiet:active {
+  box-shadow:
+    0 0 0 1px var(--line),
+    inset 0 1px 3px rgb(0 0 0 / 0.1);
+}
+@media (pointer: coarse), (max-width: 599px) {
+  .c-btn {
+    min-height: 46px;
+  }
+}
+
+/* Small voices */
+.c-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+.c-note {
+  color: var(--note);
+  font: 400 12.5px/1.5 var(--mono);
+}
+.c-key {
+  display: inline-grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 6px;
+  border-radius: 6px;
+  background: var(--card);
+  box-shadow:
+    0 0 0 1px var(--line),
+    0 1.5px 0 var(--line);
+  color: var(--ink);
+  font: 500 12px/1 var(--mono);
+}
+.c-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--dot, #1f9d61);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--dot, #1f9d61) 18%, transparent);
+}
+
+/* Type */
+:is(.c-h1, .c-h2, .c-h3, .c-lead, .c-body) {
+  overflow-wrap: anywhere;
+}
+.c-h1 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(2.5rem, 5.2vw, 4.25rem);
+  font-weight: 500;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.c-h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: clamp(1.9rem, 3.4vw, 2.75rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+.c-h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: -0.012em;
+}
+.c-lead {
+  margin: 0;
+  color: var(--text);
+  font-size: clamp(1.0625rem, 1.3vw, 1.1875rem);
+  line-height: 1.6;
+  max-width: 56ch;
+  text-wrap: pretty;
+}
+.c-body {
+  margin: 0;
+  color: var(--text);
+  font-size: 1rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+@media (prefers-reduced-motion: reduce) {
+  .c-btn {
+    transition: none;
+  }
+  .c-btn:active {
+    transform: none;
+  }
+}
+@media (forced-colors: active) {
+  .c-btn,
+  .c-card,
+  .c-well {
+    border: 1px solid;
+  }
+}
+
+/* A full field of colour, standing still: deep above, lit from below, no hard band anywhere. One large shape of light, one hue, fine grain so it never shows steps.
+   <section class="c-field">: colour falling into the page. <section class="c-field lamp">: one light behind the content. <section class="c-field dusk">: a second, warmer hue at the horizon.
+   Set --deep, --body and --glow to the product's own colour; default blue is nobody's. Text goes on the deep part, never on the light one. No lines or pattern behind words. */
+.c-field {
+  --deep: #04060f;
+  --body: #1f4fd8;
+  --glow: #a9c1ff;
+  --end: var(--page);
+  --at: 62%;
+  --lit: light-dark(var(--glow), color-mix(in oklab, var(--body) 86%, var(--glow)));
+  position: relative;
+  isolation: isolate;
+  color: #fff;
+  background:
+    radial-gradient(70% 46% at 12% 0%, color-mix(in oklab, var(--deep) 88%, transparent), transparent),
+    radial-gradient(60% 40% at 92% 4%, color-mix(in oklab, var(--deep) 70%, transparent), transparent),
+    radial-gradient(
+      90% 34% at 50% calc(var(--at) + 34%),
+      color-mix(in oklab, var(--end) 82%, transparent),
+      transparent
+    ),
+    linear-gradient(
+      in oklab,
+      var(--deep),
+      color-mix(in oklab, var(--deep) 58%, var(--body)) calc(var(--at) * 0.34),
+      var(--body) calc(var(--at) * 0.84),
+      color-mix(in oklab, var(--body) 62%, var(--lit)) calc(var(--at) + 8%),
+      var(--lit) calc(var(--at) + 18%),
+      var(--end) calc(var(--at) + 34%)
+    );
+}
+.c-field::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.16;
+  mix-blend-mode: soft-light;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 -.2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.c-field.lamp {
+  background: radial-gradient(
+    84% 88% at 50% 108% in oklch,
+    var(--glow),
+    color-mix(in oklch, var(--body) 34%, var(--glow)) 12%,
+    color-mix(in oklch, var(--body) 72%, var(--glow)) 26%,
+    var(--body) 42%,
+    color-mix(in oklab, var(--deep) 42%, var(--body)) 60%,
+    color-mix(in oklab, var(--deep) 80%, var(--body)) 80%,
+    var(--deep)
+  );
+}
+.c-field.dusk {
+  --warm: #ff9a6b;
+  --low: light-dark(var(--warm), color-mix(in oklch, var(--warm) 52%, var(--body)));
+}
+.c-field.dusk {
+  background:
+    radial-gradient(
+      86% 30% at 50% calc(var(--at) + 30%),
+      color-mix(in oklab, var(--low) 55%, transparent),
+      transparent
+    ),
+    linear-gradient(
+      in oklch,
+      var(--deep),
+      color-mix(in oklab, var(--deep) 50%, var(--body)) calc(var(--at) * 0.4),
+      var(--body) calc(var(--at) * 0.84),
+      color-mix(in oklch, var(--body) 50%, var(--low)) calc(var(--at) + 8%),
+      var(--low) calc(var(--at) + 24%),
+      color-mix(in oklab, var(--low) 30%, var(--end)) calc(var(--at) + 34%),
+      var(--end) calc(var(--at) + 42%)
+    );
+}
+@media (forced-colors: active) {
+  .c-field {
+    color: CanvasText;
+    background: Canvas;
+  }
+  .c-field::after {
+    display: none;
+  }
+}
+@supports not (background: linear-gradient(in oklab, red, blue)) {
+  .c-field,
+  .c-field.lamp,
+  .c-field.dusk {
+    background: linear-gradient(var(--deep), var(--body) 60%, var(--glow) 82%, var(--end));
+  }
+} /* an older browser gets a plainer field, never white words on white */

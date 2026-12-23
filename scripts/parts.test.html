@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Odd data for every part</title>
+    <!-- opened by parts.test.mjs -->
+    <link rel="stylesheet" href="../assets/micro.css" />
+    <link rel="stylesheet" href="../assets/clean.css" />
+    <link rel="stylesheet" href="../assets/pieces.css" />
+    <link rel="stylesheet" href="../assets/app/app.css" />
+    <link rel="stylesheet" href="../assets/app/chat.css" />
+    <link rel="stylesheet" href="../assets/app/inputs.css" />
+  </head>
+  <body>
+    <main id="m"></main>
+    <script type="module">
+      import * as C from '../assets/app/charts.js';
+      import * as K from '../assets/app/calendar.js';
+      import * as I from '../assets/app/inputs.js';
+      import * as A from '../assets/app/app.js';
+      import * as H from '../assets/app/chat.js';
+      import * as P from '../assets/pieces.js';
+      import * as S from '../assets/scenes.js';
+      import * as M from '../assets/micro.js';
+      import * as R from '../assets/relief.js';
+      const out = [],
+        wait = ms => new Promise(r => setTimeout(r, ms)),
+        X = '<img src=x onerror="window.xss=(window.xss||0)+1">',
+        L = 'Donaudampfschifffahrtsgesellschaft and Sons International Holdings';
+      let now = '';
+      window.late = [];
+      addEventListener('error', e => late.push(`${now}: ${e.message}`));
+      addEventListener('unhandledrejection', e => late.push(`${now}: rejected ${e.reason?.message || e.reason}`));
+      const box = (html = '', w = 420) => {
+        const d = document.createElement('div');
+        d.style.cssText = `width:${w}px;min-height:40px;position:relative`;
+        d.innerHTML = html;
+        m.append(d);
+        return d;
+      };
+      let count = 0;
+      const t = async (name, f, opt = {}) => {
+        count++;
+        now = name;
+        const d = box(opt.html, opt.w);
+        const was = late.length;
+        try {
+          const r = await f(d);
+          await wait(opt.wait || 60);
+          const text =
+              d.outerHTML.replace(/data-[\w-]+="[^"]*"/g, '') +
+              (opt.also ? document.querySelector(opt.also)?.outerHTML || '' : ''),
+            bad = /NaN|undefined|Infinity|\[object|Invalid Date/.exec(text);
+          if (bad) out.push(`${name}: "${bad[0]}" in …${text.slice(Math.max(0, bad.index - 60), bad.index + 30)}`);
+          if (opt.check) {
+            const c = await opt.check(d, r);
+            if (c) out.push(`${name}: ${c}`);
+          }
+        } catch (e) {
+          out.push(`${name}: throws ${e.message} ${(e.stack || '').split('\n')[1]?.trim().slice(0, 90) || ''}`);
+        }
+        if (late.length > was) out.push(late.slice(was).join(' | '));
+        d.remove();
+      };
+      window.go = async () => {
+        const V = {
+          none: [],
+          one: [5],
+          zero: [0, 0, 0],
+          neg: [5, -3, 2],
+          big: [1e12, 3e12, 2e12],
+          tiny: [0.0003, 0.0001, 0.0002],
+          gap: [5, null, 3],
+        };
+        for (const [k, v] of Object.entries(V)) {
+          const x = v.map((_, i) => 'P' + i),
+            n = k + ' values';
+          for (const kind of ['stacked', 'grouped', 'area'])
+            await t(`columns ${kind}, ${n}`, d =>
+              C.columns(d, {
+                label: 'a',
+                x,
+                kind,
+                series: [
+                  { name: 'A', values: v },
+                  { name: 'B', values: v },
+                ],
+                line: { name: 'L', values: v },
+              }),
+            );
+          await t(`share, ${n}`, d =>
+            C.share(d, { label: 'a', parts: v.map((value, i) => ({ name: 'P' + i, value })) }),
+          );
+          await t(`rings, ${n}`, d =>
+            C.rings(d, { label: 'a', rows: v.map((value, i) => ({ name: 'P' + i, value, goal: i ? 10 : 0 })) }),
+          );
+          await t(`radar, ${n}`, d => C.radar(d, { label: 'a', axes: x, series: [{ name: 'A', values: v }] }));
+          await t(`funnel, ${n}`, d =>
+            C.funnel(d, { label: 'a', steps: v.map((value, i) => ({ name: 'P' + i, value })) }),
+          );
+          await t(`sankey, ${n}`, d =>
+            C.sankey(d, { label: 'a', links: v.map((q, i) => ['A' + (i % 2), 'B' + i, q]) }),
+          );
+          await t(`heat, ${n}`, d => C.heat(d, { label: 'a', rows: ['r'], cols: x, values: [v] }));
+          await t(`year, ${n}`, d => C.year(d, { label: 'a', values: v }));
+          await t(`scatter, ${n}`, d =>
+            C.scatter(d, {
+              label: 'a',
+              points: v.map((q, i) => ({ name: 'P', x: i, y: q })),
+              x: { name: 'x' },
+              y: { name: 'y' },
+            }),
+          );
+          await t(`spark, ${n}`, d => d.append(C.spark(v, { label: 'a' })));
+          await t(`lineChart, ${n}`, d => A.lineChart(d, { label: 'a', x, series: [{ name: 'A', values: v }] }));
+          for (const range of [
+            [5, 5],
+            [0, 0],
+            [9, 2],
+            [4.2, 4.25],
+            [-3, 3],
+          ])
+            await t(`lineChart with its own scale ${range}, ${n}`, d =>
+              A.lineChart(d, {
+                label: 'a',
+                x,
+                series: [{ name: 'A', values: v }],
+                range,
+                limits: [
+                  { name: 'Low', value: 4.2, bad: 'below' },
+                  { name: 'High', value: 99, bad: 'above' },
+                ],
+                marks: [
+                  { at: 0, text: 'x' },
+                  { at: 40, text: 'y' },
+                ],
+              }),
+            );
+          await t(`bars, ${n}`, d => d.append(A.bars(v.map((value, i) => ({ name: 'P' + i, value })))));
+        }
+        await t('sankey with a loop', d =>
+          C.sankey(d, {
+            label: 'a',
+            links: [
+              ['A', 'B', 3],
+              ['B', 'C', 3],
+              ['C', 'A', 1],
+            ],
+          }),
+        );
+        await t('charts with hostile names', d => {
+          C.columns(d, {
+            label: X,
+            x: [X, 'b'],
+            series: [
+              { name: X, values: [1, 2] },
+              { name: 'q', values: [1, 2] },
+            ],
+          });
+          const e = box();
+          C.sankey(e, { label: X, links: [[X, 'b', 2]] });
+          e.remove();
+        });
+        await t(
+          'columns, 60 letters in every label, narrow',
+          d =>
+            C.columns(d, {
+              label: 'a',
+              x: [L, L],
+              series: [
+                { name: L, values: [1, 2] },
+                { name: 'b', values: [3, 4] },
+              ],
+            }),
+          { w: 200 },
+        );
+        await t(
+          'chart in a box of no width, then shown',
+          async d => {
+            d.style.display = 'none';
+            C.columns(d, { label: 'a', x: ['a', 'b'], series: [{ name: 'A', values: [1, 2] }] });
+            await wait(50);
+            d.style.display = '';
+            await wait(120);
+          },
+          { check: d => (d.querySelectorAll('svg path').length ? '' : 'stays empty') },
+        );
+        const D = (d, h = 9) => new Date(2027, 2, d, h),
+          E = (a, b, more) => ({ id: 1, row: 'r', title: 'T', start: a, end: b, ...more });
+        for (const [n, ev] of Object.entries({
+          none: [],
+          backwards: [E(D(3, 12), D(3, 9))],
+          'zero length': [E(D(3), D(3))],
+          'twelve days long': [E(D(1), D(13))],
+          hostile: [E(D(3), D(3, 12), { title: X, group: X })],
+          'clock change': [E(D(28, 0), D(28, 5))],
+          'forty in a day': Array.from({ length: 40 }, (_, i) => E(D(3, 8 + (i % 9)), D(3, 9 + (i % 9)))),
+        })) {
+          for (const view of ['month', 'week'])
+            await t(
+              `calendar ${view}, ${n}`,
+              d => {
+                d.style.height = '560px';
+                d.style.display = 'flex';
+                K.calendar(d, { events: ev, view, date: D(3), now: D(3, 12), onMove() {}, onAdd() {} });
+              },
+              { w: 900 },
+            );
+          await t(
+            `timeline, ${n}`,
+            d => K.timeline(d, { rows: [{ id: 'r', name: X }], events: ev, from: D(1), now: D(3, 12) }),
+            { w: 900 },
+          );
+        }
+        await t('timeline without rows', d => K.timeline(d, { rows: [], events: [], now: D(3) }));
+        await t('timeline over 60 days', d =>
+          K.timeline(d, { rows: [{ id: 'r', name: 'R' }], events: [], days: 60, now: D(3) }),
+        );
+        await t(
+          'calendar, 300 steps on',
+          async d => {
+            d.style.height = '500px';
+            d.style.display = 'flex';
+            K.calendar(d, { events: [], date: D(3) });
+            for (let i = 0; i < 300; i++) d.querySelector('.on').click();
+          },
+          { w: 900 },
+        );
+        await t(
+          'dateRange, nothing given',
+          async d => {
+            K.dateRange(d.firstChild);
+            d.firstChild.click();
+            await wait(80);
+          },
+          { html: '<button>x</button>' },
+        );
+        await t(
+          'dateRange, min after max',
+          async d => {
+            K.dateRange(d.firstChild, { min: D(9), max: D(2) });
+            d.firstChild.click();
+            await wait(80);
+            document.querySelector('.a-dates td button')?.click();
+          },
+          { html: '<button>x</button>' },
+        );
+        await t(
+          'tags, no options',
+          d => {
+            const x = I.tags(d.querySelector('input'), {});
+            d.querySelector('input').click();
+            return x;
+          },
+          { html: '<label for="q1">T</label><input id="q1">' },
+        );
+        await t(
+          'tags, hostile and doubled',
+          d => I.tags(d.querySelector('input'), { options: [X, X, 'a'], value: [X, 'a', 'a'] }),
+          { html: '<label for="q2">T</label><input id="q2" name="n">' },
+        );
+        await t(
+          'oneTimeCode, letters',
+          d => {
+            const i = d.firstChild;
+            I.oneTimeCode(i, {});
+            i.value = 'ab1c2';
+            i.dispatchEvent(new Event('input'));
+          },
+          {
+            html: '<input aria-label="c">',
+            check: d => (d.firstChild.value === '12' ? '' : 'keeps ' + d.firstChild.value),
+          },
+        );
+        await t(
+          'stepper, no value, min over max',
+          d => {
+            I.stepper(d.firstChild);
+            d.querySelectorAll('button').forEach(b => b.click());
+          },
+          { html: '<input type="number" min="9" max="2" aria-label="n">' },
+        );
+        await t('tree, empty', d => I.tree(d.firstChild), { html: '<ul></ul>' });
+        await t(
+          'tree, folder without children',
+          d => {
+            I.tree(d.firstChild);
+            d.querySelector('li').click();
+          },
+          { html: '<ul><li>A<ul></ul></li></ul>' },
+        );
+        for (const [p, n] of [
+          [1, 0],
+          [0, 5],
+          [9, 5],
+          [1, 1],
+          [500, 1000],
+        ])
+          await t(`pager ${p} of ${n}`, d => I.pager(d, { page: p, pages: n }), {
+            check: d => {
+              const c = d.querySelectorAll('[aria-current]').length;
+              return n && c !== 1 ? c + ' pages are marked as current' : '';
+            },
+          });
+        await t('panes, one child', d => I.panes(d), { html: '<p>a</p>' });
+        const cols = [
+          { key: 'name', label: 'Name' },
+          { key: 'n', label: 'N', type: 'number' },
+        ];
+        for (const [n, rows] of Object.entries({
+          none: [],
+          one: [{ id: 1, name: 'A', n: 1 }],
+          gaps: [{ id: 1 }, { id: 2, name: null, n: null }],
+          hostile: [{ id: X, name: X, n: X }],
+          many: Array.from({ length: 50000 }, (_, i) => ({ id: i, name: 'N' + i, n: i })),
+        }))
+          await t(
+            `dataTable, ${n}`,
+            d => {
+              d.style.height = '300px';
+              d.style.display = 'flex';
+              A.dataTable(d, { label: 'T', columns: cols, sort: { key: 'n' } }).set(rows);
+            },
+            { wait: 150 },
+          );
+        await t('board, no columns', d => A.board(d, { columns: [], cards: [] }));
+        await t('board, card in no column', d =>
+          A.board(d, { columns: [{ id: 'a', name: X }], cards: [{ id: 1, col: 'zz', title: X }], onMove() {} }),
+        );
+        await t('gantt, tasks that wait for each other', d =>
+          A.gantt(d, {
+            start: D(1),
+            days: 10,
+            tasks: [
+              { id: 'a', name: X, s: 0, n: 2, after: ['b'] },
+              { id: 'b', name: 'B', s: 0, n: 2, after: ['a'] },
+            ],
+          }),
+        );
+        await t('gantt, no tasks', d => A.gantt(d, { start: D(1), days: 10, tasks: [] }));
+        await t('gantt, waits for a task that is not there', d =>
+          A.gantt(d, { start: D(1), days: 10, tasks: [{ id: 'a', name: 'A', s: 0, n: 2, after: ['zz'] }] }),
+        );
+        await t(
+          'combobox, no options',
+          d => {
+            A.combobox(d.querySelector('input'), []);
+            d.querySelector('input').click();
+          },
+          { html: '<label for="q3">T</label><input id="q3">' },
+        );
+        await t(
+          'menu, no items',
+          d => {
+            A.menu(d.firstChild, []);
+            d.firstChild.click();
+          },
+          { html: '<button>x</button>' },
+        );
+        const talk = async (name, onSend, o = {}, text = 'hello') =>
+          t(
+            'chat, ' + name,
+            async d => {
+              d.style.height = '400px';
+              d.style.display = 'flex';
+              const c = H.chat(d, { onSend, ...o });
+              await wait(30);
+              const p = c.send(text);
+              await wait(o.for || 160);
+              return p && 0;
+            },
+            {
+              check: d =>
+                /busy/.test('') ? '' : d.querySelector('.a-send').title !== 'Send' && !o.long ? 'never ends' : '',
+            },
+          );
+        await talk('throws at once', () => {
+          throw new Error('no');
+        });
+        await talk('answers nothing', async () => {});
+        await talk('not a promise', ({ reply }) => {
+          reply.write('x');
+        });
+        await talk(
+          'hostile answer',
+          async ({ reply }) => {
+            reply.write(
+              X +
+                '\n\n# ' +
+                X +
+                '\n\n- ' +
+                X +
+                '\n\n| ' +
+                X +
+                ' | b |\n|---|---|\n| ' +
+                X +
+                ' | 1 |\n\n```' +
+                X +
+                '\n' +
+                X +
+                '\n```\n\n[a](javascript:alert(1)) [b](https://x.y/"onmouseover="xss=9)',
+            );
+            reply.sources([{ title: X, url: 'javascript:window.xss=5' }]);
+          },
+          {},
+          X,
+        );
+        await talk('open code fence and broken table', async ({ reply }) => reply.write('```js\nlet a\n\n| a |\n|--'));
+        await talk('200,000 letters', async ({ reply }) => reply.write('word '.repeat(40000)), { for: 900 });
+        await talk('writes after the end', async ({ reply }) => {
+          setTimeout(() => {
+            try {
+              reply.write('late');
+              reply.step('late');
+            } catch {}
+          }, 60);
+        });
+        await talk(
+          'no choices',
+          async ({ reply }) => {
+            reply.ask({ question: 'q', options: [] });
+          },
+          { long: true },
+        );
+        await t('chat, earlier talk with a fault in it', async d => {
+          d.style.height = '300px';
+          d.style.display = 'flex';
+          H.chat(d, {
+            onSend() {},
+            past: [
+              { text: 'q' },
+              {
+                answer() {
+                  throw new Error('x');
+                },
+              },
+              { answer() {} },
+            ],
+          });
+          await wait(120);
+        });
+        await t('ask, no status line', d => P.ask(d.firstChild, { onSend() {} }).send('hello there'), {
+          html: '<form class="p-ask"><textarea></textarea><button>Go</button></form>',
+        });
+        await t('draft, element of no size', d => P.draft(d.firstChild, { ms: 200 }).done, {
+          html: '<div style="width:0;height:0"></div>',
+          wait: 300,
+        });
+        await t('draft, element not shown', d => P.draft(d.firstChild, { ms: 200 }).done, {
+          html: '<div hidden>a</div>',
+          wait: 300,
+        });
+        await t('turn, one word', d => P.turn(d.firstChild, ['a'], { every: 40, rounds: 1 }), {
+          html: '<span>a</span>',
+        });
+        await t('turn, none', d => P.turn(d.firstChild, [], { every: 40, rounds: 1 }), { html: '<span>a</span>' });
+        await t('decode, empty', d => P.decode(d.firstChild, { ms: 50 }), { html: '<span></span>' });
+        await t(
+          'flap, other length',
+          d => {
+            P.flap(d.firstChild, 'abcdef');
+            P.flap(d.firstChild, 'a');
+            P.flap(d.firstChild, '');
+          },
+          { html: '<span>12:00</span>' },
+        );
+        await t('marquee, empty', d => P.marquee(d.firstChild, null), {
+          html: '<div class="p-marquee"><ul></ul></div>',
+        });
+        await t('carousel, empty', d => P.carousel(d.firstChild), { html: '<section><ul></ul></section>' });
+        await t(
+          'outcome, work that fails',
+          d =>
+            P.outcome(
+              d.firstChild,
+              async () => {
+                throw new Error('x');
+              },
+              { ms: 50 },
+            ),
+          { html: '<button>Save</button>', wait: 150 },
+        );
+        await t('waiting, past the end', d => P.waiting(d.firstChild, 99), { html: '<ol><li>a</li></ol>' });
+        await t('compare', d => P.compare(d.firstChild), {
+          html: '<div class="p-compare"><input type="range" aria-label="a"></div>',
+        });
+        for (const [n, f] of Object.entries({
+          flow: S.flow,
+          folds: S.folds,
+          prism: S.prism,
+          field: S.field,
+          specks: S.specks,
+          globe: S.globe,
+        })) {
+          await t(
+            `${n}, canvas of no size, then closed`,
+            d => {
+              const s = f(d.firstChild);
+              s?.destroy?.();
+              s?.destroy?.();
+            },
+            { html: '<canvas style="width:0;height:0"></canvas>' },
+          );
+          await t(
+            `${n}, odd colours`,
+            async d => {
+              const s = f(d.firstChild, {
+                ground: 'oklch(.5 .1 200)',
+                colours: ['red', 'hsl(20 50% 50%)', 'rebeccapurple'],
+                colour: 'tomato',
+              });
+              await wait(80);
+              s?.destroy?.();
+            },
+            { html: '<canvas style="width:200px;height:100px"></canvas>' },
+          );
+        }
+        await t('beams, no paths', d => S.beams(d.firstChild, { paths: [] })?.destroy?.(), {
+          html: '<canvas style="width:200px;height:100px"></canvas>',
+        });
+        await t(
+          'relief twice, extremes',
+          () => {
+            R.relief('zz', { wobble: 0, depth: 0 });
+            R.relief('zz', { wobble: 40, depth: 20 });
+          },
+          { check: () => (document.querySelectorAll('#zz').length === 1 ? '' : 'two filters of one name') },
+        );
+        await wait(300);
+        return {
+          out,
+          count,
+          xss: window.xss || 0,
+          left: [...document.body.children]
+            .filter(e => !/MAIN|SCRIPT/.test(e.tagName))
+            .map(e => e.tagName + '.' + e.className)
+            .join(' '),
+        };
+      };
+    </script>
+  </body>
+</html>

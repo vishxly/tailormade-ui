@@ -1,0 +1,20 @@
+/* The example's own look: roasted-coffee neutrals and a copper-green accent. A product changes about this much. */
+@import url('../fonts/hanken-grotesk.css');
+:root {
+  --font: 'Hanken Grotesk', system-ui, sans-serif;
+  --bg: light-dark(#f3f1ee, #151311);
+  --surface: light-dark(#fffefc, #1c1a17);
+  --raised: light-dark(#fff, #262320);
+  --border: light-dark(#e6e1da, #34302b);
+  --control: light-dark(#857c71, #857c72);
+  --text: light-dark(#211d18, #ece7e0);
+  --muted: light-dark(#655d53, #aea598);
+  --accent: light-dark(#1f6b57, #7fcfb6);
+  --on-accent: light-dark(#fff, #0b2a20);
+  --tint: light-dark(#e6f1ed, #1f332c);
+  --c1: light-dark(#0b7a58, #2fae86);
+  --c2: light-dark(#4066c2, #5c82da);
+  --c3: light-dark(#988710, #b39f18);
+  --c4: light-dark(#835cbe, #9d79d7);
+  --c5: light-dark(#c35a22, #de7949); /* chart series: checked with a colour-blind validator, in this order */
+}

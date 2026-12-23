@@ -1,0 +1,219 @@
+<!doctype html>
+<!-- Direction: launch page for a laser-cutting service. The visitor remembers the part they chose being cut in front of
+     them, because this product cuts parts. The dark ground is explained by the glow of hot metal, the only strong
+     colour. Type: wide and stamped, like plate markings. Business, prices and limits are sample content. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kerf: metal parts cut from your drawing</title>
+<meta name="description" content="Choose a part and a metal, see the price, and watch it being cut. A demo page with sample content.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23171d22'/><path d='M4 20h24' stroke='%23ff7a2e' stroke-width='3'/><path d='M16 3v14' stroke='white' stroke-width='3'/></svg>">
+<link rel="stylesheet" href="fonts/archivo.css">
+<link rel="stylesheet" href="../assets/micro.css">
+<link rel="stylesheet" href="../assets/showpiece.css">
+<style>
+:root { color-scheme: dark; --ground: #171d22; --plate: #cfd6da; --ink: #141a1e; --text: #edf1f3; --muted: #a3b0b8; --hot: #ff7a2e; --line: rgb(205 222 232 / .18); --bg: var(--ground); }
+* { box-sizing: border-box; }
+body { margin: 0; overflow-wrap: anywhere; background: var(--ground); color: var(--text); font: 17px/1.5 Archivo, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+h1, h2 { margin: 0; font-weight: 600; font-stretch: 125%; letter-spacing: -.035em; line-height: .98; text-wrap: balance; }
+h1 { font-size: clamp(2.6rem, 5.9vw, 5.6rem); }
+h2 { font-size: clamp(2.1rem, 4.4vw, 4rem); }
+p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--focus, #fff); outline-offset: 3px; }
+.w { width: min(1320px, 100% - 64px); margin-inline: auto; }
+.skip { position: absolute; left: 12px; top: -80px; padding: 12px 16px; background: #fff; color: #111; z-index: 9; } .skip:focus { top: 12px; }
+.hero { position: relative; min-height: min(100svh, 960px); overflow: clip; display: grid; grid-template-rows: auto 1fr; background: radial-gradient(60% 70% at 72% 56%, #29343c, transparent), var(--ground); }
+.hero canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero > .w { position: relative; pointer-events: none; } .hero > .w :is(a, button, label) { pointer-events: auto; }
+nav { display: flex; align-items: center; gap: 32px; min-height: 76px; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; font-weight: 500; }
+nav .logo { margin-inline-end: auto; font-stretch: 125%; font-weight: 700; font-size: 20px; letter-spacing: -.03em; }
+@media (hover: hover) { nav a:hover { color: #fff; text-decoration: underline; text-underline-offset: 6px; text-decoration-color: var(--hot); } }
+.lead { display: flex; flex-direction: column; justify-content: space-between; gap: 40px; padding-block: clamp(24px, 7vh, 80px) 36px; }
+.lead p { margin-top: 24px; max-width: 34ch; font-size: 19px; color: #c6d0d6; }
+.dock { display: flex; align-items: end; gap: 40px; flex-wrap: wrap; }
+fieldset { margin: 0; padding: 0; border: 0; min-width: 0; } legend { padding: 0; margin-bottom: 10px; color: var(--muted); font-size: 15px; }
+.seg { display: flex; gap: 8px; flex-wrap: wrap; }
+.seg label { position: relative; display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid #71808a; border-radius: 3px; background: rgb(23 29 34 / .82); font-weight: 500; cursor: pointer; }
+.seg input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.seg label:has(:checked) { background: var(--text); color: var(--ink); border-color: var(--text); }
+.seg label:has(:focus-visible) { outline: 2px solid var(--focus, #fff); outline-offset: 3px; }
+.cost { font-variant-numeric: tabular-nums; } .cost small { display: block; color: var(--muted); font-size: 15px; } .cost b { font-size: 32px; line-height: 1.1; font-stretch: 112%; font-weight: 600; }
+.cost, .seg { transition: none; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border: 0; border-radius: 3px; background: var(--hot); color: #1b0d04; font-weight: 600; text-decoration: none; }
+@media (hover: hover) { .btn:hover { background: #ff8f4d; } }
+#pause { margin-inline-start: auto; min-height: 44px; padding: 0 14px; border: 1px solid transparent; border-radius: 3px; background: rgb(23 29 34 / .82); color: var(--muted); font-size: 15px; }
+.metal { background: var(--plate); color: var(--ink); color-scheme: light; --focus: #141a1e; padding: 120px 0; }
+.metal .w { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 72px; align-items: center; }
+.metal p { margin-top: 20px; max-width: 42ch; color: #38444c; }
+.metal legend { color: #46535b; } .metal fieldset { margin-top: 36px; }
+.metal .seg label { background: transparent; border-color: #59666e; } .metal .seg label:has(:checked) { background: var(--ink); color: #fff; border-color: var(--ink); }
+.swatch { position: relative; aspect-ratio: 4 / 3; border-radius: 3px; overflow: hidden; background: linear-gradient(115deg, #7e8b93, #cfd8dd 45%, #86939b); box-shadow: 0 1px 1px rgb(20 26 30 / .35), 0 24px 48px -12px rgb(20 26 30 / .4); }
+.swatch canvas { display: block; width: 100%; height: 100%; }
+.mark { position: absolute; left: 28px; bottom: 24px; font-stretch: 125%; font-weight: 600; font-size: clamp(20px, 2.4vw, 32px); letter-spacing: -.02em; color: #151b1f; text-shadow: 0 1px 0 rgb(255 255 255 / .35); }
+.spec { padding: 128px 0 112px; }
+.spec table { width: 100%; border-collapse: collapse; margin-top: 56px; font-variant-numeric: tabular-nums; }
+.spec th { text-align: start; font-weight: 500; padding: 20px 16px 20px 0; } .spec td { padding: 20px 0 20px 24px; text-align: end; color: var(--muted); }
+.spec thead th { color: var(--muted); font-size: 15px; padding-block: 0 12px; } .spec thead th + th { text-align: end; padding-inline: 24px 0; }
+.spec tbody tr { border-top: 1px solid var(--line); } .spec tr.on :is(th, td) { color: #fff; } .spec tr.on th::after { content: "Selected"; margin-inline-start: 12px; padding: 3px 8px; border-radius: 2px; background: var(--hot); color: #1b0d04; font-size: 13px; font-weight: 600; }
+.order { padding: 0 0 48px; }
+.order .card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: end; padding: 48px; border-radius: 4px; background: #202930; --edge-light: #ffb183; }
+.order p { margin-top: 16px; color: #bcc8cf; max-width: 46ch; }
+.s-hold { min-width: 260px; min-height: 64px; border: 1px solid var(--hot); border-radius: 3px; background: transparent; color: #fff; font-weight: 600; --hold-fill: var(--hot); --hold-ink: #1b0d04; }
+.hint { display: block; min-height: 24px; margin-top: 10px; font-size: 15px; color: var(--muted); text-align: center; }
+footer { padding: 32px 0 40px; color: var(--muted); font-size: 15px; }
+@media (max-width: 860px) {
+  .w { width: calc(100% - 32px); } nav { min-height: 64px; gap: 20px; } nav .opt { display: none; }
+  .hero { min-height: max(100svh, 720px); } .lead { padding-block: 12px 24px; gap: 300px; } .lead p { margin-top: 14px; font-size: 17px; }
+  .dock { gap: 20px; align-items: center; } .dock fieldset { flex-basis: 100%; } .dock legend { margin-bottom: 8px; } .seg label { padding: 0 15px; }
+  .dock .btn { margin-inline-start: auto; } #pause { order: -1; flex-basis: auto; }
+  .metal, .spec { padding: 80px 0; } .metal .w { grid-template-columns: minmax(0, 1fr); gap: 40px; } .swatch { order: -1; }
+  .spec table { margin-top: 32px; } .spec td, .spec thead th + th { padding-inline-start: 12px; }
+  .order .card { grid-template-columns: minmax(0, 1fr); padding: 28px 20px; gap: 28px; } .s-hold { width: 100%; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="hero s-grain">
+  <canvas id="cut" aria-hidden="true"></canvas>
+  <nav class="w" aria-label="Main"><a class="logo" href="#main">Kerf</a><a class="opt" href="#metal">Metals</a><a class="opt" href="#limits">Limits</a><a href="#order">Order</a></nav>
+  <main id="main" class="w lead">
+    <div><h1><span class="s-line"><span>Send a drawing.</span></span><span class="s-line" style="--i:1"><span>Get the part.</span></span></h1>
+      <p>Laser-cut metal from a single piece. Choose a shape to see it cut and priced.</p></div>
+    <div class="dock">
+      <fieldset><legend>Part</legend><div class="seg" id="parts"></div></fieldset>
+      <div class="cost" aria-live="polite"><small id="desc"></small><b id="price"></b></div>
+      <a class="btn u-press" href="#order">Order this part</a>
+      <button id="pause">Pause animation</button>
+    </div>
+  </main>
+</div>
+<section class="metal" id="metal"><div class="w">
+  <div><h2>Feel the metal before you pick it</h2><p id="about"></p><fieldset><legend>Metal</legend><div class="seg" id="metals"></div></fieldset></div>
+  <div class="swatch" id="swatch"><canvas id="sheet" aria-hidden="true"></canvas><span class="mark" id="mark"></span></div>
+</div></section>
+<section class="spec w" id="limits"><h2>What the laser can hold</h2>
+  <table><thead><tr><th>Metal</th><th>Thickest cut</th><th>Accuracy</th></tr></thead><tbody id="rows"></tbody></table></section>
+<section class="order w" id="order"><div id="lit"><div class="card s-edge">
+  <div><h2 id="sum"></h2><p>Cutting starts at once and cannot be stopped, so this button needs a steady press.</p></div>
+  <div><button class="s-hold" id="go"><span>Hold to start cutting</span></button><span class="hint" id="hint" role="status"></span></div>
+</div></div></section>
+<footer class="w">Demo page. Kerf, its prices and its limits are sample content.</footer>
+<script type="module">
+import { stage, shader, hold, litEdges } from '../assets/stage.js';
+const $ = id => document.getElementById(id), TAU = Math.PI * 2;
+const ring = (r, n = 72, x = 0, y = 0) => Array.from({ length: n + 1 }, (_, i) => [x + r * Math.cos(i / n * TAU), y + r * Math.sin(i / n * TAU)]);
+const box = (a, b, r) => { const p = []; for (const [cx, cy, s] of [[a - r, b - r, 0], [r - a, b - r, 1], [r - a, r - b, 2], [a - r, r - b, 3]]) for (let i = 0; i <= 8; i++) { const t = (s + i / 8) * TAU / 4; p.push([cx + r * Math.cos(t), cy + r * Math.sin(t)]); } p.push(p[0]); return p; };
+const gear = n => { const p = []; for (let i = 0; i < n; i++) for (const [f, r] of [[0, .66], [.22, .66], [.32, .84], [.68, .84], [.78, .66]]) { const a = (i + f) / n * TAU; p.push([r * Math.cos(a), r * Math.sin(a)]); } p.push(p[0]); return p; };
+// The last contour is the outside, cut last so the part stays held in the sheet, as in a real shop.
+const PARTS = { Bracket: [[-.66, -.4], [.66, -.4], [-.66, .4], [.66, .4]].map(([x, y]) => ring(.1, 28, x, y)).concat([box(.36, .2, .2), box(.92, .62, .16)]),
+  Gear: [...[0, 1, 2, 3, 4].map(i => ring(.11, 28, .42 * Math.cos(i / 5 * TAU), .42 * Math.sin(i / 5 * TAU))), ring(.17, 40), gear(16)],
+  Flange: [...[0, 1, 2, 3, 4, 5].map(i => ring(.075, 24, .6 * Math.cos(i / 6 * TAU), .6 * Math.sin(i / 6 * TAU))), ring(.36), ring(.82, 96)] };
+const METALS = { 'Mild steel': { k: 1, rgb: [.47, .51, .54], t: '20 mm', a: '±0.10 mm', about: 'The everyday choice for brackets and frames. Strong and low in cost. Paint it, or it will rust.' },
+  Stainless: { k: 1.9, rgb: [.68, .72, .74], t: '12 mm', a: '±0.10 mm', about: 'For kitchens, boats and anything that gets wet. Keeps its bright face without paint.' },
+  Aluminium: { k: 1.5, rgb: [.78, .81, .83], t: '10 mm', a: '±0.15 mm', about: 'A third of the weight of steel. Good for panels and parts that move.' },
+  Brass: { k: 3.1, rgb: [.80, .61, .30], t: '6 mm', a: '±0.15 mm', about: 'Warm colour, easy to polish. For handles, signs and fittings people touch.' } };
+let part = 'Bracket', metal = 'Mild steel', job, started = 0, now = 0;
+function plan() { // flatten contours into points with running length
+  const pts = []; let len = 0;
+  PARTS[part].forEach((c, k) => { c.forEach((p, i) => { if (i) len += Math.hypot(p[0] - c[i - 1][0], p[1] - c[i - 1][1]); pts.push({ x: p[0], y: p[1], s: len, k, move: !i }); }); });
+  job = { pts, len }; started = now;
+}
+const price = () => '£' + (3.2 + job.len * .62 * METALS[metal].k).toFixed(2);
+function show() {
+  $('price').textContent = price(); $('desc').textContent = `${metal}, 3 mm, one piece`; $('about').textContent = METALS[metal].about; $('mark').textContent = metal;
+  $('sum').textContent = `One ${part.toLowerCase()} in ${metal.toLowerCase()}, ${price()}`;
+  for (const r of $('rows').children) r.className = r.dataset.m === metal ? 'on' : '';
+  go.classList.remove('is-done'); $('hint').textContent = '';
+}
+const at = s => { const p = job.pts; let i = 1; while (i < p.length - 1 && p[i].s < s) i++; const a = p[i - 1], b = p[i]; if (b.move) return [b.x, b.y]; const f = b.s > a.s ? Math.min(1, Math.max(0, (s - a.s) / (b.s - a.s))) : 0; return [a.x + (b.x - a.x) * f, a.y + (b.y - a.y) * f]; };
+const rand = n => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+const hotColour = h => h > .75 ? `rgb(255 ${Math.round(190 + (h - .75) * 260)} ${Math.round(110 + (h - .75) * 560)} / 1)` : `rgb(255 ${Math.round(60 + h * 173)} ${Math.round(10 + h * 133)} / ${Math.min(1, h * 1.6)})`;
+function draw(t, w, h, dpr) {
+  now = t; const c = draw.c, narrow = w / dpr < 861, S = narrow ? Math.min(w * .25, h * .2) : Math.min(w * .2, h * .36), cx = narrow ? w * .5 : w * .74, cy = narrow ? h * .49 : h * .52;
+  const P = (x, y, z = 0) => [cx + (x - y) * .866 * S, cy + (x + y) * .46 * S - z * S], speed = 1.5, rest = 3.4, cycle = job.len / speed + rest;
+  const u = (t - started) % cycle, s = Math.min(job.len, u * speed), cutting = u * speed < job.len, lift = cutting ? 0 : Math.sin(Math.min(1, (u - job.len / speed) / .9) * Math.PI / 2) * .2;
+  const [r, g, b] = METALS[metal].rgb.map(v => v * 255), tone = (k, a = 1) => `rgb(${Math.round(r * k)} ${Math.round(g * k)} ${Math.round(b * k)} / ${a})`;
+  c.clearRect(0, 0, w, h);
+  const path = (list, z = 0) => { c.beginPath(); for (const q of list) { q.forEach((p, i) => c[i ? 'lineTo' : 'moveTo'](...P(p[0], p[1], z))); } };
+  const X = 1.3, Y = 1.02, D = .07, quad = [[-X, -Y], [X, -Y], [X, Y], [-X, Y], [-X, -Y]];
+  // contact shadow, sheet edges, sheet face
+  c.save(); c.filter = `blur(${S * .09}px)`; c.fillStyle = 'rgb(0 0 0 / .55)'; path([quad], -.3); c.fill(); c.restore();
+  const side = (a, d, k) => { c.beginPath(); c.moveTo(...P(...a)); c.lineTo(...P(...d)); c.lineTo(...P(...d, -D)); c.lineTo(...P(...a, -D)); c.fillStyle = tone(k); c.fill(); };
+  side([-X, Y], [X, Y], .3); side([X, Y], [X, -Y], .2);
+  const face = c.createLinearGradient(...P(-X, Y), ...P(X, -Y)); face.addColorStop(0, tone(.5)); face.addColorStop(.45, tone(.74)); face.addColorStop(1, tone(.42));
+  path([quad]); c.fillStyle = face; c.fill();
+  c.save(); path([quad]); c.clip(); c.lineWidth = dpr * .6;
+  for (let i = 0; i < 90; i++) { const y = -Y + (i + rand(i)) / 90 * 2 * Y; c.strokeStyle = rand(i + 7) > .5 ? 'rgb(255 255 255 / .05)' : 'rgb(0 0 0 / .07)'; c.beginPath(); c.moveTo(...P(-X, y)); c.lineTo(...P(X, y)); c.stroke(); }
+  c.restore();
+  const head = at(s), hp = P(...head);
+  if (cutting) { // hot point lights the sheet
+    c.save(); path([quad]); c.clip(); c.translate(...hp); c.scale(1, .54); c.globalCompositeOperation = 'lighter';
+    const l = c.createRadialGradient(0, 0, 0, 0, 0, S * .95); l.addColorStop(0, 'rgb(255 170 90 / .85)'); l.addColorStop(.12, 'rgb(255 110 40 / .38)'); l.addColorStop(.45, 'rgb(255 80 20 / .10)'); l.addColorStop(1, 'rgb(255 80 20 / 0)');
+    c.fillStyle = l; c.fillRect(-S, -S, S * 2, S * 2); c.restore();
+  }
+  c.lineCap = c.lineJoin = 'round';
+  if (cutting) {
+    const pts = job.pts, seg = (i, e) => { const a = pts[i - 1], d = pts[i]; const q = d.s > s ? head : [d.x, d.y]; c.beginPath(); c.moveTo(...P(a.x, a.y, e)); c.lineTo(...P(q[0], q[1], e)); c.stroke(); };
+    for (const [e, col, lw] of [[-.008, 'rgb(255 255 255 / .28)', 1.2], [0, 'rgb(10 13 15 / .95)', 2.4]]) { c.strokeStyle = col; c.lineWidth = lw * dpr; for (let i = 1; i < pts.length && pts[i - 1].s < s; i++) if (!pts[i].move) seg(i, e); }
+    c.save(); c.globalCompositeOperation = 'lighter'; c.lineCap = 'butt';
+    for (let i = 1; i < pts.length && pts[i - 1].s < s; i++) { if (pts[i].move) continue; const heat = Math.exp(-(s - Math.min(s, pts[i].s)) * 1.5); if (heat < .04) continue; c.strokeStyle = hotColour(heat); c.lineWidth = (2 + heat * 2.4) * dpr; seg(i, 0); }
+    c.restore();
+  } else { // the finished part rises out of its hole
+    const all = PARTS[part], outer = [all.at(-1)]; path(outer); c.fillStyle = '#0a0d0f'; c.fill();
+    const glow = Math.max(0, 1 - (u - job.len / speed) / 2.2);
+    for (let i = 0, n = Math.ceil(D * S / dpr); i <= n; i++) { path(all, lift - D + D * i / n); c.fillStyle = i === n ? face : tone(.24); c.fill('evenodd'); }
+    path(all, lift); c.lineWidth = 1.2 * dpr; c.strokeStyle = 'rgb(255 255 255 / .4)'; c.stroke();
+    if (glow) { c.save(); c.globalCompositeOperation = 'lighter'; c.strokeStyle = `rgb(255 110 40 / ${glow * .8})`; c.lineWidth = 2.5 * dpr; c.stroke(); c.restore(); }
+  }
+  if (cutting) {
+    c.save(); c.globalCompositeOperation = 'lighter';
+    for (let i = 0; i < 70; i++) { // sparks are a pure function of time, so a still frame has them too
+      const life = .35 + rand(i) * .5, age = (u + rand(i + 50) * life) % life, born = u - age; if (born < 0) continue;
+      const n = i + Math.floor((u + rand(i + 50) * life) / life) * 97, [ox, oy] = P(...at(born * speed)), a = rand(n) * TAU, v = (.35 + rand(n + 3) * 1.1) * S;
+      const pos = q => [ox + Math.cos(a) * v * q, oy + Math.sin(a) * v * q * .45 - v * .75 * q + S * 2.1 * q * q], k = 1 - age / life;
+      c.strokeStyle = `rgb(255 ${Math.round(120 + k * 120)} ${Math.round(40 + k * 130)} / ${k})`; c.lineWidth = (0.6 + k * 1.3) * dpr; c.beginPath(); c.moveTo(...pos(Math.max(0, age - .035))); c.lineTo(...pos(age)); c.stroke();
+    }
+    const beam = c.createLinearGradient(0, hp[1] - S * .34, 0, hp[1]); beam.addColorStop(0, 'rgb(255 200 150 / .1)'); beam.addColorStop(1, 'rgb(255 245 230 / 1)'); c.strokeStyle = beam; c.lineWidth = 2.2 * dpr; c.beginPath(); c.moveTo(hp[0], hp[1] - S * .34); c.lineTo(...hp); c.stroke();
+    const f = c.createRadialGradient(...hp, 0, ...hp, S * .2); f.addColorStop(0, '#fff'); f.addColorStop(.12, 'rgb(255 226 190 / .95)'); f.addColorStop(.35, 'rgb(255 130 50 / .35)'); f.addColorStop(1, 'rgb(255 90 20 / 0)'); c.fillStyle = f; c.fillRect(hp[0] - S * .2, hp[1] - S * .2, S * .4, S * .4);
+    c.restore();
+    const ny = hp[1] - S * .3, q = S * .085, m = c.createLinearGradient(hp[0] - q, 0, hp[0] + q, 0); m.addColorStop(0, '#3d4850'); m.addColorStop(.35, '#b9c5cc'); m.addColorStop(1, '#262e34'); c.fillStyle = m; // nozzle
+    c.beginPath(); c.moveTo(hp[0] - q * .22, ny); c.lineTo(hp[0] + q * .22, ny); c.lineTo(hp[0] + q, ny - S * .17); c.lineTo(hp[0] + q, ny - S * .42); c.lineTo(hp[0] - q, ny - S * .42); c.lineTo(hp[0] - q, ny - S * .17); c.fill();
+    c.fillStyle = 'rgb(255 140 60 / .55)'; c.fillRect(hp[0] - q * .22, ny - 1.5 * dpr, q * .44, 2 * dpr);
+  }
+}
+const choose = (id, names, get, set) => names.forEach(n => { const l = document.createElement('label'), i = Object.assign(document.createElement('input'), { type: 'radio', name: id, value: n, checked: n === get() }); i.onchange = () => set(n); l.append(i, n); $(id).append(l); });
+const go = $('go'); draw.c = $('cut').getContext('2d'); plan();
+for (const [n, m] of Object.entries(METALS)) { const r = $('rows').insertRow(); r.dataset.m = n; const th = document.createElement('th'); th.scope = 'row'; th.textContent = n; r.append(th); r.insertCell().textContent = m.t; r.insertCell().textContent = m.a; }
+const scene = stage($('cut'), draw, { rest: 5 });
+const light = { x: .62, y: .6 };
+const plate = shader($('sheet'), `
+uniform vec3 uTint; uniform vec2 uLight;
+float hash(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }
+float noise(float y){ float i = floor(y), f = fract(y); return mix(hash(vec2(i, 1.)), hash(vec2(i + 1., 1.)), f * f * (3. - 2. * f)); }
+void main(){
+  vec2 q = gl_FragCoord.xy / uSize; float a = uSize.x / uSize.y;
+  float grain = noise(q.y * 420.) * .55 + noise(q.y * 130. + floor(q.x * 3.) * .0) * .3 + hash(vec2(floor(q.x * 70.), floor(q.y * 420.))) * .15;
+  vec2 d = (q - uLight) * vec2(a, 1.);
+  float streak = exp(-pow(abs(d.x + d.y * .25 + (grain - .5) * .16) * 2.1, 1.5));  // brushed metal spreads light across the brush
+  float core = exp(-dot(d, d) * 7.);
+  vec3 col = uTint * (.46 + grain * .16 + streak * .62) + vec3(1., .98, .95) * core * (.12 + grain * .2);
+  col *= 1. - .22 * smoothstep(.35, 1.1, length((q - .5) * vec2(a, 1.)));
+  gl_FragColor = vec4(col + (hash(gl_FragCoord.xy) - .5) * .012, 1.);
+}`, () => ({ uTint: METALS[metal].rgb, uLight: [light.x, light.y] }));
+plate?.pause(); // redrawn only when the light or the metal changes
+$('swatch').addEventListener('pointermove', e => { const r = $('swatch').getBoundingClientRect(); light.x = (e.clientX - r.left) / r.width; light.y = 1 - (e.clientY - r.top) / r.height; plate?.redraw(); });
+const refresh = () => { show(); scene.redraw(); plate?.redraw(); };
+choose('parts', Object.keys(PARTS), () => part, n => { part = n; plan(); refresh(); });
+choose('metals', Object.keys(METALS), () => metal, n => { metal = n; refresh(); });
+$('pause').onclick = e => { const p = !scene.paused; p ? scene.pause() : scene.play(); e.currentTarget.textContent = p ? 'Play animation' : 'Pause animation'; };
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) $('pause').hidden = true;
+hold(go, () => { $('hint').textContent = 'Cutting now. Ready to collect in 20 minutes.'; navigator.vibrate?.(20); }, { ms: 1000, question: 'Start cutting now? This cannot be stopped.' });
+litEdges($('lit')); show();
+window.demo = { draw: t => { const c = $('cut'); draw(t, c.width, c.height, c.width / c.clientWidth); }, scene, plate, get state() { return { part, metal, len: job.len, now }; } };
+</script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+# tailormade-ui
+
+**Interfaces made to measure.**
+
+A design skill for Claude Code and other coding agents. It designs and builds **app screens** (dashboards, tables, boards,
+schedules, forms, reports, AI chat) that work with a keyboard, on a phone, with no data and with far too much, and **websites**
+that look made for their subject.
+
+> **Beta, version 0.10.** Tested in Chrome and Edge. Not yet tested in Safari, in Firefox, on real phones or with a screen
+> reader. Found a fault? Please open an issue with the page and a picture.
+
+![Money owed: payments as bricks laid up to a line at Friday's wages](docs/money-owed.png)
+
+![Pottery studio: the month's money as trails of slip on dark clay](docs/pottery-studio.png)
+
+| Orders | Installation schedule | Repair board |
+|---|---|---|
+| ![Orders](docs/app-orders.png) | ![Schedule](docs/app-installs.png) | ![Board](docs/app-repairs.png) |
+
+## What makes it different
+
+- **Working app parts, not only advice.** A table that stays quick with 5,000 rows, side panel, command menu,
+  combobox, forms, Kanban, charts and a Gantt that moves later tasks in working days. Plain JavaScript or React, no
+  dependencies.
+- **A strict check that fails bad screens.** It opens your page at phone, tablet and desktop size and around every breakpoint, in light and dark, stretches the
+  text, walks it with Tab, opens every window and menu, and demands loading, empty and error states. It has its own test.
+- **Colours that are safe by construction.** One brand colour becomes a full light and dark set with the contrast worked out.
+- **One idea per design.** It teaches how to find something in the subject that carries the fact people came for.
+- **Complete examples:** eight screens of one small product, a money-owed screen, a pottery studio app with money, assistant and calendar, five more pages, and two galleries of parts. All pass the check.
+- **Small and quiet.** Short guides read only when needed. No hooks, no background tasks.
+
+For marketing sites alone, a skill with a large library of photographs and effects may suit you better. Small tests against other skills, with
+their limits, are in [`evals/results.md`](evals/results.md).
+
+## It does websites too
+
+![Rota software: every name is a sewn name tape](docs/rota-website.png)
+
+![Webhook service: retries as a slide rule with a glass cursor](docs/webhook-website.png)
+
+| Showpiece | Website | Single-page app |
+|---|---|---|
+| ![Laser-cutting showpiece](docs/laser-cutting-showpiece.png) | ![Bike repair website](docs/bike-repair-website.png) | ![Warehouse app](docs/warehouse-app.png) |
+
+All of these were built with this skill, using code only: no images or video. The businesses are fictional.
+Source is in [`examples/`](examples).
+
+## Install
+
+You need [Node.js](https://nodejs.org). For every project on your computer:
+
+```bash
+npx skills add vy000/tailormade-ui -g -a claude-code
+```
+
+For the current project only, leave out `-g`. For another agent, leave out `-a claude-code` and choose from the
+list. Then start a new session.
+
+**Without npx:** download this repository and copy the folder to `~/.claude/skills/tailormade-ui`.
+
+**Update or remove:**
+
+```bash
+npx skills update tailormade-ui -g
+npx skills remove tailormade-ui -g
+```
+
+## Use it
+
+Type `/tailormade-ui` followed by what you want, or just ask for design work.
+
+### A website
+
+```text
+/tailormade-ui Build a landing page for [product].
+It is for [who]. The main action is [sign up / book / buy].
+Style: calm and premium like Resend, with one memorable moment.
+Show me two different directions before you build.
+Use these real screenshots: [files]
+```
+
+### A component
+
+```text
+/tailormade-ui Build a toast like Sonner: clean, stacks, has Undo, works by keyboard.
+Use our existing colours and React setup. Show every state, light and dark.
+```
+
+### A dashboard or app screen
+
+```text
+/tailormade-ui Build an orders screen for a shop manager.
+The main question it answers: which orders need action today?
+Include filters, bulk actions, loading, empty and error states.
+```
+
+### Improve what you have
+
+```text
+/tailormade-ui Polish the settings page. Keep the layout and navigation.
+/tailormade-ui Review the checkout page. List the worst problems first. Do not edit.
+/tailormade-ui This page looks generic. Redesign it, but keep all content and features.
+/tailormade-ui Add micro-interactions to this form. Keep them quiet.
+```
+
+### Get better results
+
+| Tell it | Why |
+|---|---|
+| Who it is for and the one main action | Decides what comes first on the screen |
+| One or two sites you like, and what you like about them | "The type and space of Vercel" is clearer than "modern" |
+| Real text, screenshots, logo and photos | Real content is most of what makes a page convincing |
+| What must not change | Protects your layout and features |
+
+Look at the result, then give specific feedback: "the headline is too heavy" works better than "make it
+better". Expect two or three rounds for something special.
+
+**Limits.** Point it at a page and say "like this", and it matches the layout with your own content, never the text, pictures, logo or code. Use that
+only where you may. Custom 3D models, illustration, photography
+and film need an artist or your own files. Results vary with the model and the brief.
+
+## What is inside
+
+| File | Covers |
+|---|---|
+| `SKILL.md` | How to work: understand, choose, build, check |
+| `references/idea.md` | Finding one idea in the subject and carrying it through |
+| `references/clean.md` | The precise finish of modern software pages: surfaces, product pictures, small scenes |
+| `references/pieces.md` | Over 30 effects and parts for landing pages: which to use, when, and when not |
+| `references/website.md` | Landing, company, shop and portfolio pages, by industry |
+| `references/app.md` | Dashboards, tables, charts, settings, states |
+| `references/app-kit.md` | The working app parts and the check |
+| `references/charts.md` | Which chart answers which question |
+| `references/refine.md` | Improving a page that people already use, without moving anything |
+| `references/match.md` | Matching a link or screenshot with your own content, and what must stay out |
+| `references/chat.md` | Chat with an assistant that people can trust and stop |
+| `references/components.md` | Buttons and inputs up to Kanban, calendar, Gantt and AI chat |
+| `references/motion.md` | Micro-interactions and animation, with timings |
+| `references/showpiece.md` | Signature effects, light, materials, tactile controls |
+| `references/libraries.md` | Choosing and restyling shadcn/ui, Radix, Sonner and others |
+| `references/foundations.md` | Colour, type, spacing, depth, dark mode |
+| `references/details.md` | Small finishing details |
+| `references/mobile.md` | Phone layouts and native apps |
+| `assets/` | Interaction, effects, surfaces, materials and moving scenes, with no dependencies. See them on `examples/pieces.html` |
+| `assets/app/` | Table, panel, menu, command menu, combobox, form, board, Gantt, 12 kinds of chart, AI chat, calendar, timeline of rooms or machines, date range, tags, tree, panes and more. `react.js` has the same for React. See them on `examples/parts.html` |
+| `scripts/app-check.mjs` | The strict check for app screens. Needs Node 18 or newer (tested on 24) and Chrome, Edge or Chromium |
+| `scripts/check.js` | Quick check to paste into any page: contrast, targets, labels, overflow, overlaps, headings, generic look |
+| `scripts/palette.mjs` | Makes a light and dark colour set from one brand colour |
+| `scripts/fonts.mjs` | Moves a site from Google Fonts to its own font files, licences included |
+| `scripts/app-check.test.mjs` | Proves the check still catches what it promises |
+
+The agent reads only the files a task needs. The skill has no hooks, sends nothing anywhere and downloads
+nothing by itself. The app check starts a temporary headless browser on your machine and closes it. The example pages
+carry their own fonts, each with its licence beside it. Only `scripts/fonts.mjs` goes online, when you run it.
+
+## Run the check
+
+```bash
+node scripts/app-check.mjs examples/app/orders.html --root . --shots shots
+node scripts/app-check.mjs http://localhost:3000/your-page
+node scripts/app-check.mjs index.html --site   # for a website
+node scripts/match.mjs measure https://example.com --out ref     # sizes, spacing, colours and movement of a page to match
+node scripts/match.mjs compare ref index.html                    # how close yours is, and what differs
+```
+
+Use it on a local or test address. A pass means nothing is broken; whether the screen is good still needs your eye.
+
+Two more tests, for changes to the kit itself: `node scripts/parts.test.mjs` gives every part empty, broken and hostile data, and `node scripts/app-check.test.mjs` proves the
+check still catches what it promises.
+
+**Browsers:** built and tested in Chrome and Edge. The styles use features of Safari 17.5 and Firefox 128 and newer, but nobody has tested them there yet. High contrast mode and
+right-to-left pages are supported.
+
+## See the examples
+
+The pages need a small local server:
+
+```bash
+npx serve .
+```
+
+Then open `/examples/pottery-studio/`, `/examples/money-owed/`, `/examples/rota-website/`, `/examples/webhook-website/`, `/examples/app/orders` (and its Money, Visits and Ask pages), `/examples/parts`, `/examples/laser-cutting-showpiece`, `/examples/warehouse-app` or `/examples/bike-repair-website`.
+
+## Publish your own version
+
+1. Fork this repository, or copy the folder into a new public GitHub repository. `SKILL.md` must stay at the top
+   level.
+2. If you rename it, change `name` in `SKILL.md`, the folder name and the commands above.
+3. Keep `LICENSE` and `THIRD_PARTY_NOTICES.md`.
+4. Others can then run `npx skills add <your-github-name>/<repository>`.
+
+Do not add components from React Bits: their licence does not allow redistribution.
+
+## Credits and licence
+
+MIT, see [LICENSE](LICENSE). Adapted guidance is credited in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), and
+all sources are listed in [`references/sources.md`](references/sources.md). Not affiliated with any company or
+product named here.

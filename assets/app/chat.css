@@ -1,0 +1,767 @@
+/* Chat with an assistant. Tokens come from app.css. Behaviour is in chat.js */
+.a-chat {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  --column: 720px;
+}
+.a-log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  mask: linear-gradient(transparent, #000 14px calc(100% - 16px), transparent);
+}
+.a-log:focus-visible {
+  outline-offset: -2px;
+}
+.a-log > .in {
+  display: grid;
+  gap: 28px;
+  width: min(100%, var(--column) + 48px);
+  margin: 0 auto;
+  padding: 28px 24px 40px;
+}
+.a-msg {
+  display: grid;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.a-msg.me {
+  justify-items: end;
+  gap: 4px;
+}
+.a-msg.me > p {
+  max-width: min(86%, 560px);
+  padding: 10px 16px;
+  border-radius: 16px 16px 4px 16px;
+  background: var(--soft);
+  white-space: pre-wrap;
+}
+.a-msg .acts {
+  display: flex;
+  gap: 2px;
+  margin: -8px 0 0 -9px;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 120ms;
+}
+.a-msg.me {
+  position: relative;
+}
+.a-msg.me .acts {
+  margin: 0;
+}
+@media (hover: hover) {
+  .a-msg.me .acts {
+    position: absolute;
+    top: calc(100% - 2px);
+    right: 0;
+  }
+}
+.a-msg:is(:hover, :focus-within, :last-child) .acts {
+  opacity: 1;
+}
+@media (hover: none) {
+  .a-msg .acts {
+    opacity: 1;
+  }
+}
+.a-msg .did {
+  color: var(--ok);
+}
+.a-sent {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  color: var(--muted);
+}
+.a-sent li {
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* The answer */
+.a-rich {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.a-rich h2 {
+  margin-top: 6px;
+  font-size: 16px;
+  font-weight: 600;
+}
+.a-rich :is(ul, ol) {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding-inline-start: 22px;
+}
+.a-rich li::marker {
+  color: var(--muted);
+}
+.a-rich p {
+  text-wrap: pretty;
+}
+.a-rich a:not(.a-cite) {
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+.a-rich :not(pre) > code {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--soft);
+  font:
+    0.92em ui-monospace,
+    'Cascadia Mono',
+    Consolas,
+    monospace;
+}
+.a-chat .a-mini {
+  max-height: none;
+}
+.a-chat .a-mini table {
+  width: 100%;
+  font-size: 14px;
+}
+.a-chat .a-mini :is(th, td) {
+  padding: 8px 16px 8px 0;
+  text-align: start;
+}
+.a-chat .a-mini .num {
+  text-align: end;
+}
+.a-chat .a-mini th {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 13px;
+}
+.a-chat .a-mini :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+.a-code-block {
+  margin: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--faint);
+  overflow: hidden;
+}
+.a-code-block figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 4px 2px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+.a-code-block pre {
+  margin: 0;
+  padding: 12px 14px;
+  overflow-x: auto;
+  font:
+    13px/1.6 ui-monospace,
+    'Cascadia Mono',
+    Consolas,
+    monospace;
+  tab-size: 2;
+}
+.a-code-block pre:focus-visible {
+  outline-offset: -2px;
+}
+.a-code-block .rem {
+  color: var(--muted);
+}
+.a-code-block .str {
+  color: var(--ok);
+}
+.a-code-block .key {
+  color: var(--accent);
+}
+.a-code-block .num {
+  color: var(--warn);
+}
+.a-cite {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  min-width: 18px;
+  height: 18px;
+  margin-inline: 2px;
+  padding: 0 4px;
+  border-radius: 5px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  vertical-align: 1px;
+}
+.a-cite::after {
+  content: '';
+  position: absolute;
+  inset: -5px -4px;
+}
+@media (max-width: 800px), (pointer: coarse) {
+  .a-cite::after {
+    inset: -14px -13px;
+  }
+}
+.a-sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.a-sources a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--ctl);
+  max-width: 280px;
+  padding: 4px 12px 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  text-decoration: none;
+}
+.a-sources span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.a-sources b {
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 12px;
+}
+.a-sources small {
+  color: var(--muted);
+  font-size: inherit;
+  white-space: nowrap;
+}
+@media (hover: hover) {
+  .a-sources a:hover {
+    border-color: var(--control);
+  }
+}
+
+/* While it works */
+.a-wait,
+.a-steps.now summary > span {
+  color: var(--muted);
+}
+.a-wait {
+  display: flex;
+  gap: 8px;
+}
+.a-wait small,
+.a-steps small {
+  font-size: 13px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+:is(.a-wait, .a-steps.now summary) > span:first-child {
+  background: linear-gradient(90deg, var(--muted) 40%, var(--text) 50%, var(--muted) 60%) 100% 0 / 300% 100%;
+  background-clip: text;
+  color: transparent;
+  animation: a-pass 1.8s linear infinite;
+}
+@keyframes a-pass {
+  to {
+    background-position: 0 0;
+  }
+}
+.a-steps {
+  font-size: 14px;
+}
+.a-steps summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 28px;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+  border-radius: 6px;
+}
+.a-steps summary::-webkit-details-marker {
+  display: none;
+}
+.a-steps summary::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: solid var(--muted);
+  border-width: 0 1.5px 1.5px 0;
+  rotate: -45deg;
+  transition: rotate 160ms;
+}
+.a-steps[open] summary::after {
+  rotate: 45deg;
+}
+.a-steps ol {
+  margin: 6px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.a-steps li {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 3px 0 9px 24px;
+}
+.a-steps li::before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.a-steps li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 7.5px;
+  top: 21px;
+  bottom: -5px;
+  border-left: 1px solid var(--border);
+}
+.a-steps li.now::before {
+  background: var(--surface);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.a-steps li.bad::before {
+  background: var(--danger);
+  border-radius: 2px;
+  rotate: 45deg;
+}
+.a-steps li small {
+  flex: none;
+  max-width: 50%;
+  text-align: end;
+}
+.a-ask,
+.a-allow {
+  display: grid;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid var(--control);
+  border-radius: 12px;
+  background: var(--raised);
+}
+.a-ask fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.a-ask legend,
+.a-allow strong {
+  padding: 0;
+  font-weight: 600;
+}
+.a-ask legend {
+  margin-bottom: 6px;
+}
+.a-ask .a-choice small {
+  font-size: 13px;
+  line-height: 1.4;
+}
+.a-ask .a-btn {
+  justify-self: start;
+}
+.a-allow > div:last-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.a-allow p {
+  color: var(--muted);
+}
+:is(.a-ask, .a-allow).over {
+  opacity: 0.55;
+  border-color: var(--border);
+}
+.a-chose,
+.a-stopped {
+  color: var(--muted);
+  font-size: 14px;
+}
+.a-chose strong {
+  color: var(--text);
+  font-weight: 500;
+}
+.a-failed {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 12px 12px 16px;
+  border-radius: 10px;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 14px;
+}
+.a-failed p {
+  flex: 1 1 220px;
+}
+.a-failed .a-btn {
+  border-color: currentColor;
+}
+
+/* Composer */
+.a-dock {
+  position: relative;
+  width: min(100%, var(--column) + 48px);
+  margin: 0 auto;
+  padding: 0 24px max(16px, env(safe-area-inset-bottom));
+}
+.a-dock > .a-err {
+  margin: 0 4px 8px;
+}
+.a-note {
+  margin-top: 8px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+.a-latest {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  translate: -50% 0;
+  border-color: var(--border);
+  border-radius: 99px;
+  background: var(--raised);
+  box-shadow: var(--shadow);
+}
+.a-composer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border: 1px solid var(--control);
+  border-radius: 18px;
+  background: var(--raised);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.05),
+    0 6px 20px rgb(0 0 0 / 0.05);
+}
+.a-composer:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+.a-composer textarea {
+  width: 100%;
+  min-height: 48px;
+  max-height: 40dvh;
+  padding: 14px 16px 4px;
+  border: 0;
+  background: none;
+  font-size: 15px;
+  line-height: 1.5;
+  resize: none;
+  outline: 0;
+}
+.a-composer textarea::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.a-composer .row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px 8px;
+}
+.a-composer .a-gap {
+  flex: 1;
+}
+.a-composer .row .icon,
+.a-model {
+  color: var(--muted);
+}
+.a-model {
+  flex: 0 1 auto;
+  min-width: 0;
+  font-weight: 400;
+}
+.a-model span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.a-model::after {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-top: -4px;
+  border: solid;
+  border-width: 0 1.5px 1.5px 0;
+  rotate: 45deg;
+}
+.a-send {
+  display: grid;
+  place-items: center;
+  width: var(--ctl);
+  height: var(--ctl);
+  padding: 0;
+  flex: none;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.a-send[data-empty] {
+  background: var(--soft);
+  color: var(--muted);
+}
+.a-send.stop {
+  background: var(--text);
+  color: var(--surface);
+}
+.a-send.stop path {
+  fill: currentColor;
+}
+.a-editing {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 6px 4px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 13px;
+}
+.a-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 12px 0;
+  list-style: none;
+}
+.a-files li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 240px;
+  padding: 6px 4px 6px 6px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.a-files :is(img, .kind) {
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 6px;
+  object-fit: cover;
+}
+.a-files .kind {
+  display: grid;
+  place-items: center;
+  background: var(--tint);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+}
+.a-files .name {
+  display: grid;
+  min-width: 0;
+}
+.a-files .name > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+.a-files small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.a-files button {
+  width: 28px;
+  min-height: 28px;
+  padding: 0;
+  flex: none;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--muted);
+  font-size: 16px;
+}
+.a-files .busy::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--accent) calc(var(--v, 0) * 100%), var(--soft) 0);
+}
+.a-files .bad {
+  border-color: var(--danger);
+}
+.a-files .bad small {
+  color: var(--danger);
+}
+.a-chat.drop::after {
+  content: 'Drop to attach';
+  position: absolute;
+  inset: 8px;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--accent);
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--tint) 88%, transparent);
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+/* Before the first question */
+.a-chat.empty {
+  justify-content: center;
+}
+.a-chat.empty .a-log {
+  flex: 0 1 auto;
+}
+.a-chat.empty .a-log > .in {
+  padding-bottom: 20px;
+}
+.a-hello {
+  display: grid;
+  gap: 20px;
+}
+.a-hello h2 {
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.a-hello ul {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border);
+}
+.a-hello li {
+  border-bottom: 1px solid var(--border);
+}
+.a-hello button {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 0;
+  border: 0;
+  background: none;
+  font-size: 15px;
+  text-align: start;
+}
+.a-hello small {
+  color: var(--muted);
+  font-size: 13px;
+  text-align: end;
+}
+@media (hover: hover) {
+  .a-hello button:hover span {
+    color: var(--accent);
+  }
+}
+@media (max-width: 800px), (pointer: coarse) {
+  .a-files button {
+    width: 44px;
+    min-height: 44px;
+  }
+  .a-steps summary {
+    min-height: 44px;
+  }
+  .a-composer textarea {
+    font-size: 16px;
+  }
+}
+@media (max-width: 800px) {
+  .a-log > .in {
+    padding: 20px 16px 28px;
+  }
+  .a-dock {
+    padding-inline: 12px;
+  }
+  .a-hello button {
+    flex-wrap: wrap;
+    gap: 2px 16px;
+    align-content: center;
+  }
+  .a-hello small {
+    text-align: start;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.a-wait, .a-steps.now summary) > span:first-child {
+    animation: none;
+    background: none;
+    color: var(--muted);
+  }
+  .a-steps summary::after {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  :is(.a-wait, .a-steps.now summary) > span:first-child {
+    color: CanvasText;
+    background: none;
+  }
+}
+@media (forced-colors: active) {
+  .a-msg.me > p,
+  .a-cite,
+  .a-send,
+  .a-composer {
+    border: 1px solid CanvasText;
+  }
+  .a-composer:focus-within {
+    outline: 2px solid Highlight;
+  }
+  .a-steps li::before {
+    forced-color-adjust: none;
+  }
+}

@@ -1,0 +1,1008 @@
+/* Pieces for landing pages: cards, words, scroll, buttons, navigation, media. Behaviour is in pieces.js, canvas scenes in scenes.js.
+   Each block stands alone: copy the ones you use. When to use which, and when not: references/pieces.md.
+   Tokens (all optional): --accent --ink --card --line --out */
+@property --p-turn {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* ---------- Moving rows ---------- */
+/* Marquee: <div class="p-marquee"><ul>…</ul></div>, then marquee(box, pauseButton). Without script it is a row you can scroll */
+.p-marquee {
+  --p-gap: 24px;
+  display: flex;
+  gap: var(--p-gap);
+  overflow-x: auto;
+  scrollbar-width: none;
+  mask: linear-gradient(90deg, transparent, #000 7% 93%, transparent);
+}
+.p-marquee > * {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: var(--p-gap);
+  min-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.p-marquee.is-on {
+  overflow: hidden;
+}
+.p-marquee.is-on > * {
+  animation: p-slide var(--p-time, 40s) linear infinite;
+}
+.p-marquee.back > * {
+  animation-direction: reverse;
+}
+.p-marquee:is(:hover, :focus-within, .is-paused) > * {
+  animation-play-state: paused;
+}
+@keyframes p-slide {
+  to {
+    transform: translateX(calc(-100% - var(--p-gap)));
+  }
+}
+
+/* Carousel: a native scroller. <section class="p-carousel" aria-label="Rooms"><ul>…</ul></section>, then carousel(section) */
+.p-carousel > ul {
+  display: flex;
+  gap: var(--p-gap, 20px);
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.p-carousel > ul > li {
+  flex: none;
+  min-width: 0;
+  width: var(--p-item, min(320px, 82%));
+  scroll-snap-align: start;
+}
+.p-carousel .p-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.p-round {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--card, #fff);
+  color: var(--ink, #1a1b1e);
+  box-shadow: 0 0 0 1px var(--line, rgb(0 0 0 / 0.14));
+  font: inherit;
+  cursor: pointer;
+}
+.p-round:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* ---------- Cards ---------- */
+/* Tilt with a glare: tilt(card). Lift a part off the surface with style="--p-lift:30px". For one card that matters, not a grid */
+.p-tilt {
+  position: relative;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(calc(var(--p-ry, 0) * 1deg)) rotateY(calc(var(--p-rx, 0) * 1deg));
+  transition: transform 400ms var(--out, ease-out);
+  will-change: transform;
+}
+.p-tilt.is-on {
+  transition-duration: 80ms;
+}
+.p-tilt > * {
+  transform: translateZ(var(--p-lift, 0));
+}
+.p-tilt::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--px, 50%) var(--py, 50%), rgb(255 255 255 / 0.34), transparent 60%);
+  mix-blend-mode: soft-light;
+  transition: opacity 300ms ease;
+}
+.p-tilt.is-on::after {
+  opacity: 1;
+}
+/* Spotlight: a soft light under the pointer. track(group, '.p-spot') */
+.p-spot {
+  position: relative;
+  isolation: isolate;
+}
+.p-spot::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  opacity: 0;
+  background: radial-gradient(
+    260px circle at var(--px, 50%) var(--py, 50%),
+    color-mix(in oklab, var(--accent, #2f5bd7) 16%, transparent),
+    transparent 70%
+  );
+  transition: opacity 240ms ease;
+}
+.p-spot:is(:hover, :focus-within)::before {
+  opacity: 1;
+}
+/* Glide: one highlight that moves to the card you point at. glide(list) */
+.p-glide {
+  position: relative;
+  isolation: isolate;
+}
+.p-glide > .p-under {
+  position: absolute;
+  z-index: -1;
+  inset: 0 auto auto 0;
+  margin: 0;
+  border-radius: 14px;
+  background: color-mix(in oklab, var(--accent, #2f5bd7) 9%, transparent);
+  opacity: 0;
+  transition:
+    transform 240ms var(--out, ease-out),
+    width 240ms var(--out, ease-out),
+    height 240ms var(--out, ease-out),
+    opacity 160ms ease;
+}
+/* Focus: the others step back. Not for text people compare */
+@media (hover: hover) {
+  .p-focus:has(> :hover) > :not(:hover) {
+    filter: saturate(0.4) blur(1.5px);
+    opacity: 0.75;
+  }
+}
+.p-focus > * {
+  transition:
+    filter 240ms ease,
+    opacity 240ms ease;
+}
+/* Stack: a pile of cards, the top one goes to the back. stack(list) */
+.p-stack {
+  position: relative;
+  display: grid;
+  margin: 0;
+  padding: 0 0 calc(var(--p-step, 12px) * 2);
+  list-style: none;
+}
+.p-stack > * {
+  grid-area: 1 / 1;
+  transform-origin: 50% 0;
+  transform: translateY(calc(var(--n, 0) * var(--p-step, 12px))) scale(calc(1 - var(--n, 0) * 0.05));
+  z-index: calc(10 - var(--n, 0));
+  opacity: calc(1 - max(0, var(--n, 0) - 2));
+  transition:
+    transform 380ms var(--out, ease-out),
+    opacity 240ms ease;
+}
+/* Expand: a card grows into its details. expand(button, dialog) */
+.p-detail {
+  max-width: min(640px, calc(100vw - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 18px;
+  background: var(--card, #fff);
+  color: inherit;
+}
+.p-detail::backdrop {
+  background: rgb(0 0 0 / 0.45);
+}
+::view-transition-group(p-card) {
+  animation-duration: 320ms;
+  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+}
+/* Lens: a round magnifier over a picture. Set --p-img to the same picture. track(figure, '.p-lens') */
+.p-lens {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+.p-lens::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: var(--p-img) no-repeat calc(var(--px, 50%) * 1) calc(var(--py, 50%) * 1);
+  transition: opacity 160ms ease;
+  clip-path: circle(var(--p-size, 74px) at var(--px, 50%) var(--py, 50%));
+  background-size: 200% 200%;
+  background-position: var(--pxp, 50%) var(--pyp, 50%);
+}
+@media (hover: hover) {
+  .p-lens:hover::after {
+    opacity: 1;
+  }
+}
+/* Reveal: a second layer seen through a hole at the pointer. Both layers must read on their own. track(box, '.p-reveal') */
+.p-reveal {
+  position: relative;
+}
+.p-reveal > .p-below {
+  position: absolute;
+  inset: 0;
+  clip-path: circle(var(--p-size, 0px) at var(--px, 50%) var(--py, 50%));
+  transition: clip-path 260ms var(--out, ease-out);
+}
+@media (hover: hover) {
+  .p-reveal:hover > .p-below {
+    --p-size: 110px;
+  }
+}
+.p-reveal:focus-within > .p-below,
+.p-reveal.is-open > .p-below {
+  --p-size: 150%;
+}
+
+/* ---------- Words ---------- */
+/* Words arrive one after another. words(heading). Readable from the first frame */
+.p-word {
+  display: inline-block;
+  animation: p-word 520ms var(--out, ease-out) backwards;
+  animation-delay: calc(min(var(--i), 14) * 45ms);
+}
+@keyframes p-word {
+  from {
+    opacity: 0.18;
+    filter: blur(5px);
+    transform: translateY(0.14em);
+  }
+}
+/* Turning word: turn(span, ['a', 'b']). The line keeps its shape because the width moves with the word */
+.p-turn {
+  display: inline-block;
+  overflow: clip;
+  overflow-clip-margin: 0.2em;
+  white-space: nowrap;
+  vertical-align: bottom;
+  transition: width 320ms var(--out, ease-out);
+}
+.p-turn > span {
+  display: inline-block;
+}
+.p-turn > .in {
+  animation: p-in 320ms var(--out, ease-out);
+}
+@keyframes p-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5em);
+    filter: blur(3px);
+  }
+}
+/* Marker: a highlight drawn behind a phrase when it comes into view. <mark class="p-mark"> */
+.p-mark {
+  padding: 0.02em 0.12em;
+  margin: 0 -0.06em;
+  border-radius: 0.14em;
+  color: inherit;
+  background: linear-gradient(var(--p-ink, color-mix(in oklab, var(--accent, #2f5bd7) 24%, transparent)) 0 0) 0 0 / 100%
+    100% no-repeat;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+/* Loop: a hand-drawn ring round a word. <span class="p-loop">word<svg viewBox="0 0 100 40" preserveAspectRatio="none"><path …/></svg></span> */
+.p-loop {
+  position: relative;
+  display: inline-block;
+}
+.p-loop svg {
+  position: absolute;
+  inset: -12% -7%;
+  width: 114%;
+  height: 124%;
+  overflow: visible;
+  fill: none;
+  stroke: var(--accent, #2f5bd7);
+  stroke-width: 3;
+  pointer-events: none;
+}
+.p-loop path {
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+}
+@supports (animation-timeline: view()) {
+  .p-mark {
+    animation: p-mark linear both;
+    animation-timeline: view();
+    animation-range: entry 60% cover 38%;
+  }
+  .p-loop path {
+    animation: p-draw linear both;
+    animation-timeline: view();
+    animation-range: entry 80% cover 40%;
+  }
+}
+@keyframes p-mark {
+  from {
+    background-size: 0 100%;
+  }
+}
+@keyframes p-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* Split-flap board: flap(element, text) */
+.p-flap {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+}
+.p-flap i {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 1.15em;
+  height: 1.6em;
+  border-radius: 4px;
+  background: linear-gradient(#26272b 0 49%, #101114 49% 51%, #1d1e22 51%);
+  color: #f4f3ee;
+  font-style: normal;
+}
+.p-flap i.go {
+  animation: p-flap 90ms linear;
+}
+@keyframes p-flap {
+  from {
+    transform: rotateX(-70deg);
+  }
+}
+
+/* ---------- Scroll. Plain CSS: where a browser cannot do it, the finished state simply shows ---------- */
+/* Lean: a picture stands up as it arrives. Parent needs nothing */
+.p-lean {
+  transform-origin: 50% 0;
+}
+/* Drift: columns of a gallery move at different speeds. style="--p-by:60px" or a negative one */
+/* Steps: text on the left, its picture stays beside it. <div class="p-steps"><article><div>text</div><figure>…</figure></article>… */
+.p-steps article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 5vw, 72px);
+}
+.p-steps article > div {
+  align-self: center;
+  min-height: 64vh;
+  display: grid;
+  align-content: center;
+}
+.p-steps figure {
+  position: sticky;
+  top: 16vh;
+  align-self: start;
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .p-steps article {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .p-steps article > div {
+    min-height: 0;
+  }
+  .p-steps figure {
+    position: static;
+  }
+}
+/* Line: a timeline whose line fills as you read. <ol class="p-line"><li>… */
+.p-line {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 32px;
+  list-style: none;
+  view-timeline: --p-line;
+}
+.p-line::before,
+.p-line::after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--line, rgb(0 0 0 / 0.14));
+}
+.p-line::after {
+  background: var(--accent, #2f5bd7);
+  transform-origin: 0 0;
+}
+.p-line > li {
+  position: relative;
+  padding-bottom: 40px;
+}
+.p-line > li::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  left: -31px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 2px solid var(--accent, #2f5bd7);
+  border-radius: 50%;
+  background: var(--card, #fff);
+}
+@supports (animation-timeline: view()) {
+  .p-lean {
+    animation: p-lean linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 42%;
+  }
+  .p-drift {
+    animation: p-drift linear both;
+    animation-timeline: view();
+  }
+  .p-line::after {
+    animation: p-fill linear both;
+    animation-timeline: --p-line;
+    animation-range: entry 100% exit 0%;
+  }
+  .p-shrink {
+    animation: p-shrink linear both;
+    animation-timeline: scroll();
+    animation-range: 0 140px;
+  }
+}
+@keyframes p-lean {
+  from {
+    transform: perspective(1200px) rotateX(16deg) scale(0.95);
+  }
+  to {
+    transform: perspective(1200px);
+  }
+}
+@keyframes p-drift {
+  from {
+    transform: translateY(var(--p-by, 60px));
+  }
+  to {
+    transform: translateY(calc(var(--p-by, 60px) * -1));
+  }
+}
+@keyframes p-fill {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+/* ---------- Navigation ---------- */
+/* A bar that draws in once the page scrolls: <header class="p-bar"><div class="p-shrink">…</div></header> */
+.p-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+.p-shrink {
+  --p-wide: 1180px;
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: min(var(--p-wide), 100%);
+  min-height: 64px;
+  padding: 0 20px;
+  border-radius: 16px;
+  box-sizing: border-box;
+  background: color-mix(in oklab, var(--card, #fff) 92%, transparent);
+}
+@keyframes p-shrink {
+  from {
+    background-color: transparent;
+  }
+  to {
+    width: min(820px, calc(100% - 24px));
+    min-height: 52px;
+    transform: translateY(10px);
+    box-shadow:
+      0 0 0 1px var(--line, rgb(0 0 0 / 0.12)),
+      0 12px 30px -16px rgb(0 0 0 / 0.35);
+    backdrop-filter: blur(10px);
+  }
+}
+/* Wide menu: <button popovertarget="m">, <div popover id="m" class="p-mega u-pop">. Native: Escape and outside clicks close it */
+.p-mega {
+  position: fixed;
+  inset: 72px 0 auto;
+  margin: 0 auto;
+  width: min(760px, calc(100vw - 24px));
+  box-sizing: border-box;
+  padding: 14px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--card, #fff);
+  color: var(--ink, #1a1b1e);
+  box-shadow:
+    0 0 0 1px var(--line, rgb(0 0 0 / 0.12)),
+    0 24px 60px -24px rgb(0 0 0 / 0.4);
+}
+.p-mega:popover-open {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 6px;
+}
+/* Dock: icons swell near the pointer. dock(list) */
+.p-dock {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 10px;
+  height: 64px;
+  margin: 0;
+  padding: 8px 12px;
+  box-sizing: border-box;
+  list-style: none;
+  border-radius: 20px;
+  background: var(--card, #fff);
+  box-shadow:
+    0 0 0 1px var(--line, rgb(0 0 0 / 0.12)),
+    0 12px 30px -16px rgb(0 0 0 / 0.35);
+}
+.p-dock :is(a, button) {
+  display: grid;
+  place-items: center;
+  width: calc(48px * var(--s, 1));
+  height: calc(48px * var(--s, 1));
+  padding: 0;
+  border: 0;
+  border-radius: 28%;
+  background: color-mix(in oklab, var(--ink, #1a1b1e) 7%, var(--card, #fff));
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  transition:
+    width 140ms ease-out,
+    height 140ms ease-out;
+}
+/* Tip: tip(element, 'text') */
+.p-tip {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  max-width: 260px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--ink, #1a1b1e);
+  color: var(--card, #fff);
+  font-size: 13px;
+  line-height: 1.4;
+  pointer-events: none;
+}
+
+/* ---------- Buttons ---------- */
+/* Trace: a light runs round the edge. Once per page, on the main action. Rests after three rounds */
+.p-trace {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+}
+.p-trace::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--p-turn),
+    transparent 0 62%,
+    var(--p-glow, color-mix(in oklab, var(--accent, #2f5bd7) 60%, white)) 82%,
+    transparent 96%
+  );
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  animation: p-turn 2.6s linear 3 both;
+}
+.p-trace:hover::before {
+  animation-iteration-count: infinite;
+}
+@keyframes p-turn {
+  to {
+    --p-turn: 360deg;
+  }
+}
+/* Outcome: outcome(button, work) shows waiting, then done or failed, in place */
+.p-out {
+  position: relative;
+}
+.p-out [data-face] {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.p-out svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.p-out svg path {
+  stroke-dasharray: 1;
+  animation: p-draw 260ms var(--out, ease-out) both;
+}
+
+/* ---------- Media and forms ---------- */
+/* Compare two pictures: <div class="p-compare"><img alt="Before …"><img alt="After …"><input type="range" aria-label="How much of the after picture shows"></div>, then compare(box) */
+.p-compare {
+  --x: 50%;
+  position: relative;
+  display: grid;
+  overflow: hidden;
+}
+.p-compare > :not(input) {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.p-compare > :nth-child(2) {
+  clip-path: inset(0 0 0 var(--x));
+}
+.p-compare input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.p-compare::after {
+  content: '‹ ›';
+  position: absolute;
+  left: var(--x);
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: #fff;
+  color: #1a1b1e;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.4);
+  pointer-events: none;
+  font:
+    600 15px/1 system-ui,
+    sans-serif;
+}
+.p-compare::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0 auto 0 var(--x);
+  width: 2px;
+  translate: -1px;
+  background: #fff;
+  pointer-events: none;
+}
+.p-compare:has(input:focus-visible)::after {
+  outline: 3px solid var(--accent, #2f5bd7);
+  outline-offset: 2px;
+}
+/* Terminal: terminal(box, [{ run: 'cmd' }, { say: 'output' }], replayButton) */
+.p-term {
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #15161a;
+  color: #e9e8e3;
+  font: 13.5px/1.7 var(--mono, ui-monospace, Menlo, Consolas, monospace);
+  overflow-x: auto;
+}
+.p-term p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.p-term .run::before {
+  content: '$ ';
+  color: #8fa3ff;
+}
+.p-term .say {
+  color: #b4b5bb;
+}
+.p-term .now::after {
+  content: '';
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  vertical-align: -0.2em;
+  background: currentColor;
+}
+/* Drop area: drop(label, { onFiles }). <label class="p-drop"><input type="file" multiple><span>…</span></label> <ul class="p-files"> */
+.p-drop {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 150px;
+  padding: 20px;
+  border: 1.5px dashed var(--control, #7b7e87);
+  border-radius: 14px;
+  text-align: center;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+.p-drop input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+.p-drop:is(:hover, .is-over),
+.p-drop:has(:focus-visible) {
+  border-color: var(--accent, #2f5bd7);
+  background: color-mix(in oklab, var(--accent, #2f5bd7) 7%, transparent);
+}
+.p-drop:has(:focus-visible) {
+  outline: 2px solid var(--accent, #2f5bd7);
+  outline-offset: 2px;
+}
+.p-files {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.p-files li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+.p-files span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+/* Named steps for a long wait: waiting(list, i). <ol class="p-wait"><li>Checking stock… */
+.p-wait {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.p-wait li {
+  display: flex;
+  gap: 10px;
+  padding: 6px 0;
+  color: var(--note, #696b73);
+}
+.p-wait li::before {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin-top: 0.25em;
+  box-sizing: border-box;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+.p-wait .is-now {
+  color: var(--ink, #1a1b1e);
+  font-weight: 500;
+}
+.p-wait .is-now::before {
+  opacity: 1;
+  border-color: var(--accent, #2f5bd7);
+  border-right-color: transparent;
+  animation: p-spin 0.8s linear infinite;
+}
+.p-wait .is-done {
+  color: var(--ink, #1a1b1e);
+}
+.p-wait .is-done::before {
+  opacity: 1;
+  border: 0;
+  background: var(--accent, #2f5bd7);
+  clip-path: polygon(14% 50%, 4% 62%, 40% 94%, 98% 22%, 86% 10%, 39% 70%);
+}
+@keyframes p-spin {
+  to {
+    rotate: 1turn;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .p-marquee.is-on {
+    overflow-x: auto;
+  }
+  .p-marquee.is-on > *,
+  .p-word,
+  .p-turn > .in,
+  .p-mark,
+  .p-loop path,
+  .p-flap i.go,
+  .p-lean,
+  .p-drift,
+  .p-line::after,
+  .p-trace::before,
+  .p-out svg path {
+    animation: none;
+  }
+  .p-marquee > .p-copy {
+    display: none;
+  }
+  .p-tilt,
+  .p-tilt.is-on {
+    transform: none;
+  }
+  .p-stack > *,
+  .p-glide > .p-under,
+  .p-turn,
+  .p-dock :is(a, button),
+  .p-reveal > .p-below {
+    transition-duration: 1ms;
+  }
+  .p-wait .is-now::before {
+    animation-duration: 2.4s;
+  }
+  ::view-transition-group(p-card) {
+    animation-duration: 1ms;
+  }
+}
+
+/* ---------- Prompt box ---------- */
+/* <form class="p-ask">, behaviour: ask() in pieces.js. The lightest thing on its ground, and the only box on the first screen */
+.p-ask,
+.p-ask * {
+  box-sizing: border-box;
+}
+.p-ask {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 720px;
+  border-radius: 18px;
+  background: var(--card, light-dark(#fff, #16181d));
+  color: var(--ink, CanvasText);
+  text-align: start;
+  cursor: text;
+  box-shadow:
+    0 0 0 1px light-dark(rgb(10 15 40 / 0.1), rgb(255 255 255 / 0.16)),
+    0 2px 4px rgb(5 10 40 / 0.1),
+    0 24px 48px -16px rgb(5 10 40 / 0.38);
+}
+.p-ask:focus-within {
+  box-shadow:
+    0 0 0 2px var(--accent, Highlight),
+    0 0 0 6px color-mix(in oklab, var(--accent, Highlight) 28%, transparent),
+    0 24px 48px -16px rgb(5 10 40 / 0.38);
+}
+.p-ask textarea {
+  width: 100%;
+  min-height: 92px;
+  max-height: 40dvh;
+  padding: 18px 20px 6px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 17px;
+  line-height: 1.5;
+  resize: none;
+  outline: 0;
+}
+.p-ask textarea::placeholder {
+  color: color-mix(in oklab, currentColor 64%, transparent);
+  opacity: 1;
+}
+.p-ask > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 10px 10px 20px;
+}
+.p-ask [role='status'] {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: color-mix(in oklab, currentColor 70%, transparent);
+  font-size: 14px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.p-ask [role='status'].bad {
+  color: light-dark(#b3261e, #ff9e94);
+}
+.p-ask button {
+  flex: none;
+}
+.p-ask button[aria-busy] {
+  opacity: 0.82;
+  cursor: progress;
+}
+.p-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 599px) {
+  .p-ask > div {
+    flex-wrap: wrap;
+    padding: 6px 10px 10px;
+  }
+  .p-ask [role='status'] {
+    flex: 1 0 100%;
+    padding-inline: 8px;
+  }
+  .p-ask [role='status']:empty {
+    display: none;
+  }
+  .p-ask button {
+    width: 100%;
+  }
+  .p-ask textarea {
+    min-height: 104px;
+    padding: 16px 18px 4px;
+  }
+}
+
+/* ---------- Drawn up first ---------- */
+/* <form class="p-ask p-will-draft">, then draft(form) in pieces.js. If the script never comes, it shows by itself */
+.p-draft {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+.p-drafting {
+  opacity: 0;
+  animation: none;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .p-will-draft {
+    opacity: 0;
+    animation: p-anyway 1ms 3.5s forwards;
+  }
+}
+@keyframes p-anyway {
+  to {
+    opacity: 1;
+  }
+}
+
+@media (forced-colors: active) {
+  .p-ask {
+    border: 1px solid CanvasText;
+  }
+  .p-ask:focus-within {
+    outline: 2px solid Highlight;
+  }
+}

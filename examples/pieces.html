@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- Gallery and test bed for assets/pieces.css, pieces.js and scenes.js. Not a design to copy: a real page uses two or three of these. Sample content. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Pieces for landing pages</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="fonts/geist.css">
+<link rel="stylesheet" href="fonts/geist-mono.css">
+<link rel="stylesheet" href="../assets/micro.css"><link rel="stylesheet" href="../assets/clean.css"><link rel="stylesheet" href="../assets/showpiece.css"><link rel="stylesheet" href="../assets/pieces.css">
+<style>
+:root { --accent: #b4451b; --control: light-dark(#777a83, #8b8e97); }
+body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.6 Geist, system-ui, sans-serif; overflow-x: clip; overflow-wrap: anywhere; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 40px 28px; margin-top: 32px; align-items: start; } .wide { grid-column: 1 / -1; }
+.demo { display: grid; place-items: center; min-height: 240px; padding: 24px; box-sizing: border-box; } .demo > * { min-width: 0; max-width: 100%; } .scene { position: relative; display: block; min-height: 260px; padding: 0; background: #0c1016; } .scene.light { background: var(--well); } .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .scene .c-btn { position: absolute; right: 12px; bottom: 12px; min-height: 44px; }
+.grid h3 { margin-top: 14px; } .pad { padding: 20px; } .brand { display: inline-flex; align-items: center; min-width: 44px; min-height: 44px; font-weight: 600; color: inherit; text-decoration: none; } .push { margin-left: auto; } .big { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 500; line-height: 1.25; letter-spacing: -.025em; text-align: center; }
+.logo { font-size: 20px; font-weight: 600; white-space: nowrap; color: var(--text); } .list { margin: 0; padding: 0; list-style: none; } .list li { padding: 14px 16px; } .mega-link { display: grid; padding: 12px; border-radius: 12px; color: inherit; text-decoration: none; } .mega-link:is(:hover, :focus-visible) { background: var(--well); } .mega-link span { color: var(--text); font-size: 14px; }
+dialog .pad { padding: 28px; } .p-steps .c-well { min-height: 300px; display: grid; place-items: center; font-size: 72px; font-weight: 500; letter-spacing: -.04em; }
+.still { box-sizing: border-box; display: grid; place-items: start center; height: 260px; padding-top: 34px; border-radius: 14px; overflow: hidden; } .still b { font-size: 26px; font-weight: 500; letter-spacing: -.02em; }
+</style>
+</head>
+<body>
+<header class="p-bar"><div class="p-shrink"><a class="brand" href="#top">Harbour Kit</a><button class="c-btn quiet" popovertarget="menu">Pieces</button><a class="c-btn push" href="#forms">Forms</a></div></header>
+<div popover id="menu" class="p-mega u-pop"><a class="mega-link" href="#cards"><strong>Cards</strong><span>Tilt, light, stack, expand</span></a><a class="mega-link" href="#words"><strong>Words</strong><span>Arrive, turn, mark, flap</span></a><a class="mega-link" href="#scroll"><strong>Scroll</strong><span>Lean, steps, line</span></a><a class="mega-link" href="#scenes"><strong>Scenes</strong><span>Flow, field, beams, globe</span></a></div>
+<main class="c-col" id="top">
+<section class="c-sec"><h1 class="c-h1" id="h1">Pieces for pages that should move people, not just move</h1><p class="c-lead" style="margin:20px 0 28px">Every piece works by keyboard, stands still when asked, and needs no library. A real page uses two or three.</p><button class="c-btn p-trace" id="trace">Main action</button></section>
+<hr class="c-rule">
+
+<section class="c-sec" id="cards"><h2 class="c-h2">Cards</h2><div class="grid">
+  <div><div class="c-well demo"><article class="c-card p-tilt pad" id="tilt" style="width:230px"><p class="c-note" style="--p-lift:18px;margin:0">Berth 14</p><p class="c-h2" style="--p-lift:40px;margin:8px 0">Skylark</p><p class="c-body" style="--p-lift:24px">Folkboat, 7.6 m, 1961</p></article></div><h3 class="c-h3">Tilt</h3><p class="c-body">Leans to the pointer and catches light.</p></div>
+  <div><div class="c-well demo" id="spots"><div style="display:grid;gap:12px;width:100%"><div class="c-card p-spot pad">Sail loft</div><div class="c-card p-spot pad">Rigging shed</div></div></div><h3 class="c-h3">Spotlight</h3><p class="c-body">A soft light follows the pointer.</p></div>
+  <div><div class="c-well demo"><ul class="list p-glide" id="glide" style="width:100%"><li><a class="brand" href="#cards">Survey</a></li><li><a class="brand" href="#cards">Haul out</a></li><li><a class="brand" href="#cards">Paint</a></li></ul></div><h3 class="c-h3">Glide</h3><p class="c-body">One highlight moves between items.</p></div>
+  <div><div class="c-well demo"><div style="width:100%"><ul class="p-stack" id="stack"><li class="c-card pad">New planks from the garboard up. Two weeks.</li><li class="c-card pad">Bronze fastenings, all of them. Six days.</li><li class="c-card pad">Eight coats of varnish. Do not touch.</li></ul><button class="c-btn quiet" id="next">Next card</button></div></div><h3 class="c-h3">Stack</h3><p class="c-body">The top card goes to the back.</p></div>
+  <div><div class="c-well demo"><article class="c-card pad" data-card style="width:230px"><p class="c-h3">Mast and boom</p><p class="c-body">Sitka spruce, hollow.</p><button class="c-btn quiet" id="more" style="margin-top:12px">Details</button></article></div><h3 class="c-h3">Expand</h3><p class="c-body">The card grows into its details.</p></div>
+  <div><div class="c-well demo" style="padding:0"><div class="p-lens" id="lens" style="width:100%"><img id="pic" alt="A lighthouse on a dark headland at dusk" width="640" height="400" style="display:block;width:100%;height:auto"></div></div><h3 class="c-h3">Lens</h3><p class="c-body">A round magnifier over a picture.</p></div>
+</div></section>
+<hr class="c-rule">
+
+<section class="c-sec" id="words"><h2 class="c-h2">Words</h2><div class="grid">
+  <div><div class="c-well demo"><p class="big">We mend <span id="turn">hulls</span> by hand</p></div><h3 class="c-h3">Turn</h3><p class="c-body">A word changes, a few times, then rests.</p></div>
+  <div><div class="c-well demo"><p class="big">Built to be <mark class="p-mark">mended, not replaced</mark></p></div><h3 class="c-h3">Marker</h3><p class="c-body">Drawn as it comes into view.</p></div>
+  <div><div class="c-well demo"><p class="big">Only <span class="p-loop">one<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M62 3C28 1 4 9 4 21s24 17 50 16 43-9 42-19S74 4 40 6"/></svg></span> yard does this</p></div><h3 class="c-h3">Loop</h3><p class="c-body">A ring drawn by hand.</p></div>
+  <div><div class="c-well demo"><div><p id="flap" style="font-size:22px"></p><button class="c-btn quiet" id="flapnext" style="margin-top:14px">Next tide</button></div></div><h3 class="c-h3">Split flap</h3><p class="c-body">Only the letters that change turn.</p></div>
+  <div><div class="c-well demo"><p class="c-note" id="decode" style="font-size:18px">hull id 7F-2291-SKYLARK</p></div><h3 class="c-h3">Decode</h3><p class="c-body">Scrambled, then settled.</p></div>
+  <div><div class="c-well demo" style="padding:12px;place-items:stretch"><div><div class="p-term" id="term"></div><button class="c-btn quiet" id="replay" style="margin-top:10px">Play again</button></div></div><h3 class="c-h3">Terminal</h3><p class="c-body">Types once, then rests.</p></div>
+</div></section>
+<hr class="c-rule">
+
+<section class="c-sec" id="rows"><h2 class="c-h2">Rows and navigation</h2><div class="grid">
+  <div class="wide"><div class="p-marquee" id="marquee" style="--p-time:26s"><ul><li class="logo">Survey</li><li class="logo">Haul out</li><li class="logo">Planking</li><li class="logo">Caulking</li><li class="logo">Rigging</li><li class="logo">Varnish</li><li class="logo">Launch</li></ul></div><button class="c-btn quiet" id="hold" style="margin-top:12px">Pause</button><h3 class="c-h3">Marquee</h3></div>
+  <div class="wide"><section class="p-carousel" id="carousel" aria-label="Boats in the yard"><ul><li class="c-card pad"><strong>Skylark</strong><br>Folkboat</li><li class="c-card pad"><strong>Mary Ann</strong><br>Lugger</li><li class="c-card pad"><strong>Tern</strong><br>Dinghy</li><li class="c-card pad"><strong>Osprey</strong><br>Cutter</li><li class="c-card pad"><strong>Petrel</strong><br>Yawl</li></ul></section><h3 class="c-h3">Carousel</h3></div>
+  <div><div class="c-well demo"><ul class="p-dock" id="dock"><li><a href="#top" aria-label="Home"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.500V20h12V9.500"/></svg></a></li><li><a href="#cards" aria-label="Boats"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16l-3 4H7zM11 3v11H5zM13 6l5 8h-5z"/></svg></a></li><li><a href="#rows" aria-label="Tides"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c3-3 6-3 9 0s6 3 9 0M3 15c3-3 6-3 9 0s6 3 9 0"/></svg></a></li><li><a href="#forms" aria-label="Write to us"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.700" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19z"/></svg></a></li></ul></div><h3 class="c-h3">Dock</h3><p class="c-body">Items swell near the pointer.</p></div>
+  <div><div class="c-well demo"><button class="c-btn quiet" id="tip">High water</button></div><h3 class="c-h3">Tip</h3><p class="c-body">Waits a moment, hides on Escape.</p></div>
+</div></section>
+<hr class="c-rule">
+
+<section class="c-sec" id="scroll"><h2 class="c-h2">Scroll</h2>
+  <div class="c-frame p-lean" style="margin-top:32px"><div class="c-card" style="min-height:300px;display:grid;place-items:center"><p class="big">Leans back, then stands up as it arrives</p></div></div>
+  <div class="p-steps" style="margin-top:72px"><article><div><h3 class="c-h2">Survey</h3><p class="c-lead">We tap every plank and write down what we hear.</p></div><figure class="c-well">312 taps</figure></article><article><div><h3 class="c-h2">Repair</h3><p class="c-lead">Only what is soft comes out.</p></div><figure class="c-well">4 planks</figure></article></div>
+  <ol class="p-line" style="margin-top:48px"><li><strong>March</strong><br>Hauled out and dried.</li><li><strong>May</strong><br>Planks steamed and hung.</li><li><strong>July</strong><br>Caulked, primed, painted.</li><li><strong>August</strong><br>Back in the water.</li></ol>
+</section>
+<hr class="c-rule">
+
+<section class="c-sec" id="forms"><h2 class="c-h2">Buttons, media and forms</h2><form class="p-ask" id="ask" style="margin:28px 0 40px"><label class="p-sr" for="boat">Describe your boat</label><textarea id="boat" placeholder="A 26-foot folkboat from 1962, two soft planks, kept in Falmouth"></textarea><div><p role="status">Enter sends. Shift and Enter makes a line.</p><button class="c-btn">Ask for a survey</button></div></form><div class="grid">
+  <div><div class="c-well demo"><button class="c-btn" id="magnet"><span>Book a berth</span></button></div><h3 class="c-h3">Magnet</h3><p class="c-body">Drifts a few pixels. The target stays.</p></div>
+  <div><div class="c-well demo"><button class="c-btn" id="outcome">Save berth</button></div><h3 class="c-h3">Outcome</h3><p class="c-body">Waiting, then what happened.</p></div>
+  <div><div class="c-well demo" style="padding:0"><div class="p-compare" id="compare" style="width:100%"><img id="before" alt="Before: bare planks" width="640" height="400"><img id="after" alt="After: painted hull" width="640" height="400"><input type="range" value="50" aria-label="How much of the painted hull shows"></div></div><h3 class="c-h3">Compare</h3><p class="c-body">Drag, or use the arrow keys.</p></div>
+  <div><label class="p-drop" id="drop"><input type="file" multiple aria-label="Photos of the damage"><span>Drop photos of the damage, or choose files</span></label><ul class="p-files"></ul><h3 class="c-h3">Drop area</h3><p class="c-body">Lists each file, with a way to remove it.</p></div>
+  <div><div class="c-well demo"><div><ol class="p-wait" id="wait"><li>Checking the tide</li><li>Finding a free cradle</li><li>Writing the quote</li></ol><button class="c-btn quiet" id="run" style="margin-top:10px">Get a quote</button></div></div><h3 class="c-h3">Named waiting</h3><p class="c-body">Says what is happening now.</p></div>
+</div></section>
+<hr class="c-rule">
+
+<section class="c-sec" id="scenes"><h2 class="c-h2">Scenes</h2><div class="grid">
+  <div><div class="c-well scene"><canvas id="flow" aria-hidden="true"></canvas><button class="c-btn quiet" data-stop="flow">Pause</button></div><h3 class="c-h3">Flow</h3><p class="c-body">Soft colour that drifts.</p></div>
+  <div><div class="c-well scene"><canvas id="aurora" aria-hidden="true"></canvas><button class="c-btn quiet" data-stop="aurora">Pause</button></div><h3 class="c-h3">Flow, as curtains of light</h3></div>
+  <div><div class="c-field still" style="--at:52%"><b>Field</b></div><h3 class="c-h3">Field of colour, still</h3><p class="c-body">Plain CSS. Falls into the page.</p></div>
+  <div><div class="c-field lamp still" style="--deep:#060b08;--body:#0f6b4a;--glow:#d9f58f"><b>Lamp</b></div><h3 class="c-h3">One lamp, still</h3></div>
+  <div><div class="c-field dusk still" style="--deep:#120a2a;--body:#5a3fc0;--warm:#ff9a6b;--at:52%"><b>Dusk</b></div><h3 class="c-h3">Dusk, still</h3></div>
+  <div><div class="c-well scene" id="clay" style="display:grid;align-content:center;gap:18px;padding:0 28px;background-color:#54281a"><b style="font:600 38px/1 system-ui;color:#fbe7c2;filter:url(#word)">Kept £1,600</b><span style="height:38px;width:86%;border-radius:99px;background:#fbe7c2;filter:url(#slip)"></span><span style="height:38px;width:62%;border-radius:99px;background:#e2a142;filter:url(#slip)"></span></div><h3 class="c-h3">Relief</h3><p class="c-body">Plain shapes as clay, icing or wax.</p></div>
+  <div><div class="c-well scene light"><canvas id="folds" aria-hidden="true"></canvas><button class="c-btn quiet" data-stop="folds">Pause</button></div><h3 class="c-h3">Folds</h3><p class="c-body">Cloth, lit from one side.</p></div>
+  <div><div class="c-well scene"><canvas id="prism" aria-hidden="true"></canvas><button class="c-btn quiet" data-stop="prism">Pause</button></div><h3 class="c-h3">Prism</h3><p class="c-body">Rings of light that split.</p></div>
+  <div><div class="c-well scene light"><canvas id="field" aria-hidden="true"></canvas><button class="c-btn quiet" data-stop="field">Pause</button></div><h3 class="c-h3">Field</h3><p class="c-body">Dots that answer a click.</p></div>
+  <div><div class="c-well scene light"><canvas id="beams" aria-hidden="true"></canvas><button class="c-btn quiet" data-stop="beams">Pause</button></div><h3 class="c-h3">Beams</h3><p class="c-body">Light along real routes.</p></div>
+  <div><div class="c-well scene"><canvas id="specks" aria-hidden="true"></canvas><button class="c-btn quiet" data-stop="specks">Pause</button></div><h3 class="c-h3">Specks</h3><p class="c-body">Stars, snow, dust, a rare streak.</p></div>
+  <div><div class="c-well scene light"><canvas id="globe" aria-hidden="true"></canvas><button class="c-btn quiet" data-stop="globe">Pause</button></div><h3 class="c-h3">Globe</h3><p class="c-body">Places and the routes between them.</p></div>
+  <div><div class="c-well scene light"><canvas id="dither" aria-hidden="true"></canvas></div><h3 class="c-h3">Pixels, dithered</h3></div>
+  <div><div class="c-well scene light"><canvas id="letters" aria-hidden="true"></canvas></div><h3 class="c-h3">Pixels, as letters</h3></div>
+</div></section>
+</main>
+<dialog class="p-detail" id="detail" aria-labelledby="dt"><div class="pad"><h2 class="c-h2" id="dt">Mast and boom</h2><p class="c-lead" style="margin:12px 0 20px">Eight staves of Sitka spruce, glued round a former and planed by eye. Lighter than the original by a third.</p><button class="c-btn" data-close>Close</button></div></dialog>
+<script type="module">
+import * as P from '../assets/pieces.js'; import * as S from '../assets/scenes.js'; import { relief, grain } from '../assets/relief.js'; import { count } from '../assets/micro.js';
+const $ = id => document.getElementById(id), uri = svg => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">${svg}</svg>`);
+const light = uri('<defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#1d2748"/><stop offset=".6" stop-color="#c4693f"/><stop offset="1" stop-color="#f3c77f"/></linearGradient></defs><rect width="640" height="400" fill="url(#s)"/><circle cx="470" cy="236" r="34" fill="#ffe9b8"/><path d="M0 270h640v130H0z" fill="#22405c"/><path d="M0 250c90-40 170-30 250 40l60 110H0z" fill="#10151f"/><path d="M150 240l9-130h32l9 130z" fill="#f4efe4"/><path d="M155 175h40l2 26h-44z" fill="#b4451b"/><path d="M157 84h36v26h-36z" fill="#ffd978"/><path d="M152 84l23-22 23 22z" fill="#10151f"/><path d="M193 97l300-46v88z" fill="#ffe9b8" opacity=".35"/>');
+const hull = (a, b, c) => uri(`<rect width="640" height="400" fill="${a}"/><path d="M60 150c180 40 380 40 520 0-20 110-110 180-260 180S90 270 60 150z" fill="${b}"/><path d="M72 190c170 34 360 34 494 0M92 230c150 28 310 28 452 0M130 270c120 20 240 20 372 0" fill="none" stroke="${c}" stroke-width="5"/><path d="M60 150c180 40 380 40 520 0" fill="none" stroke="#2b2320" stroke-width="10"/>`);
+$('pic').src = light; $('lens').style.setProperty('--p-img', `url("${light}")`); $('before').src = hull('#d9d3c7', '#a98a63', '#7c6142'); $('after').src = hull('#cfe0e2', '#1f5a6b', '#17424f');
+P.words($('h1')); P.tilt($('tilt')); P.track($('spots'), '.p-spot'); P.track($('lens'), '.p-lens'); P.glide($('glide')); P.stack($('stack'), $('next')); P.expand($('more'), $('detail'));
+P.turn($('turn'), ['hulls', 'masts', 'decks', 'rudders']); P.decode($('decode')); P.marquee($('marquee'), $('hold')); P.carousel($('carousel')); P.dock($('dock')); P.tip($('tip'), 'Today at 14:20, 5.1 metres'); P.magnet($('magnet')); P.compare($('compare')); P.drop($('drop'), { accept: f => f.size > 2e7 ? 'over 20 MB' : '' });
+const tides = ['HIGH 14:20', 'LOW 20:41', 'HIGH 02:55']; let tide = 0; P.flap($('flap'), tides[0]); $('flapnext').onclick = () => P.flap($('flap'), tides[++tide % 3]);
+P.terminal($('term'), [{ run: 'yard survey skylark' }, { say: '312 taps, 4 soft planks' }, { run: 'yard quote --planks 4' }, { say: 'Ready in 9 days' }], $('replay'));
+new IntersectionObserver(([x], io) => { if (x.isIntersecting) { io.disconnect(); P.draft($('ask'), { colour: 'var(--accent-ink)' }); } }, { threshold: .6 }).observe($('ask')); P.ask($('ask'), { example: 'a 26-foot folkboat kept in Falmouth', busy: 'Asking…', max: 300, onSend: async text => { await new Promise(r => setTimeout(r, 700)); return `Asked about: ${text.slice(0, 60)}${text.length > 60 ? '…' : ''}`; } });
+$('outcome').onclick = () => P.outcome($('outcome'), () => new Promise(r => setTimeout(r, 900)), { done: 'Berth saved' });
+$('run').onclick = async () => { for (let i = 0; i <= 3; i++) { P.waiting($('wait'), i); if (i < 3) await new Promise(r => setTimeout(r, 900)); } };
+const img = new Image(); img.src = light; await img.decode();
+relief('slip', { wobble: 9, depth: 2.6 }); relief('word', { wobble: 1.6, depth: 1.7, size: .03 }); document.getElementById('clay').style.backgroundImage = grain({ dark: '#1f0a05', light: '#fbd9a8' });
+const scenes = { flow: S.flow($('flow')), folds: S.folds($('folds')), prism: S.prism($('prism'), { centre: [.5, .5] }), aurora: S.flow($('aurora'), { bands: 1, colours: ['#2f9d7a', '#3f6bd8', '#7a4fc0'], speed: .05, scale: 1.6 }), field: S.field($('field'), { lit: '#b4451b' }), beams: S.beams($('beams'), { colour: '#b4451b', paths: ['M0 10C30 10 30 30 50 30S70 14 100 14', 'M0 30H100', 'M0 50C30 50 30 30 50 30S70 46 100 46'] }), specks: S.specks($('specks'), { streak: 5 }), globe: S.globe($('globe'), { colour: '#b4451b', places: [[-5, 50], [-74, 41], [18, -34], [139, 36], [-58, -34]], routes: [[0, 1], [0, 2], [0, 3], [1, 4]] }) };
+S.pixels($('dither'), img, { cell: 3 }); S.pixels($('letters'), img, { mode: 'letters', cell: 8 });
+document.querySelectorAll('[data-stop]').forEach(b => { const s = scenes[b.dataset.stop]; if (!s || matchMedia('(prefers-reduced-motion: reduce)').matches) return b.remove(); b.onclick = () => { s.paused ? s.play() : s.pause(); b.textContent = s.paused ? 'Play' : 'Pause'; }; });
+document.documentElement.dataset.ready = '';
+</script>
+</body>
+</html>

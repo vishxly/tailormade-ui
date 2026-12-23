@@ -1,0 +1,47 @@
+<!doctype html>
+<!-- Question this screen answers: who is where this week, and where is there room for one more visit? Sample data. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Visits · Harrow Coffee</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/micro.css"><link rel="stylesheet" href="../../assets/app/app.css"><link rel="stylesheet" href="../../assets/app/inputs.css"><link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<a class="a-skip" href="#cal">Skip to calendar</a>
+<div class="a-shell">
+  <nav class="a-side" aria-label="Main"></nav>
+  <main class="a-main">
+    <header class="a-head"><div><h1>Visits</h1><p id="free"></p></div><button class="a-btn u-press" id="find">Find <span class="a-kbd">Ctrl K</span></button><button class="a-btn primary u-press" id="add">Add a visit</button></header>
+    <div class="a-split"><div id="cal" tabindex="-1" style="outline:0;display:flex;flex:1;min-width:0"></div><aside id="side"></aside></div>
+  </main>
+</div>
+<dialog class="a-sheet" id="new" aria-labelledby="newt"><form class="a-form"><h2 id="newt">Add a visit</h2>
+  <div class="a-field"><label for="who">Customer</label><input class="a-input" id="who" name="who" required autocomplete="off"></div>
+  <div class="a-field"><label for="when">Starts</label><input class="a-input" id="when" name="when" type="datetime-local" step="900" required></div>
+  <div class="a-field"><label for="mins">Length in minutes</label><div><input id="mins" name="mins" type="number" min="15" max="480" step="15" value="60"></div></div>
+  <div class="a-field"><label for="eng">Engineer</label><select class="a-input" id="eng" name="eng"><option>Priya</option><option>Tom</option><option>Marek</option></select></div>
+  <div style="display:flex;gap:8px"><button class="a-btn primary u-press" type="submit">Add visit</button><button class="a-btn u-press" type="button" id="cancel">Cancel</button></div></form></dialog>
+<script type="module">
+import { el, panel, facts, form } from '../../assets/app/app.js';
+import { calendar } from '../../assets/app/calendar.js';
+import { stepper, sheet } from '../../assets/app/inputs.js';
+import { toast } from '../../assets/micro.js';
+import { $, wanted, commands } from './shared.js';
+const TEAM = ['Priya', 'Tom', 'Marek'], now = new Date(), monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - (now.getDay() + 6) % 7);
+const v = (d, h, mins, title, eng, note = '') => { const s = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + d, Math.floor(h), h % 1 * 60); return { id: `${d}-${h}-${eng}`, title, group: eng, note, start: s, end: new Date(+s + mins * 6e4) }; };
+const WEEK = [v(0, 8.5, 90, 'Fern & Co', 'Priya', 'Group head leaks when hot'), v(0, 9, 120, 'Dock Street Bakery', 'Tom', 'Fit two grinders'), v(0, 13, 60, 'Low Hall Hotel', 'Marek', 'Yearly service'), v(1, 9.5, 150, 'Ostrich Records', 'Priya', 'New machine, second floor, no lift'), v(1, 10, 60, 'Mill Lane Deli', 'Marek', 'Steam wand blocked'), v(1, 14, 90, 'The Reading Room', 'Tom', 'Water softener'), v(2, 8, 60, 'Fern & Co', 'Priya', 'Check the repair held'), v(2, 11, 180, 'Quayside Offices', 'Tom', 'Fit three machines'), v(2, 11.5, 45, 'Mill Lane Deli', 'Marek'), v(2, 12, 60, 'Hart Street Café', 'Priya', 'No pressure'), v(3, 9, 60, 'Saltbox', 'Marek', 'Yearly service'), v(3, 13.5, 120, 'Low Hall Hotel', 'Priya', 'Move the machine to the bar'), v(4, 9, 90, 'Dock Street Bakery', 'Tom'), v(4, 10, 30, 'Saltbox', 'Marek', 'Drop off parts')];
+const REST = [[-6, 9, 60, 'Saltbox', 'Tom'], [-5, 11, 90, 'Quayside Offices', 'Priya'], [-5, 14, 60, 'Fern & Co', 'Marek'], [-4, 9, 60, 'The Reading Room', 'Tom'], [7, 9, 120, 'Hart Street Café', 'Priya'], [8, 10, 60, 'Fern & Co', 'Tom'], [8, 13, 90, 'Mill Lane Deli', 'Marek'], [10, 9, 60, 'Ostrich Records', 'Priya'], [14, 9, 60, 'Low Hall Hotel', 'Tom'], [-13, 10, 60, 'Dock Street Bakery', 'Marek'], [-12, 9, 90, 'Saltbox', 'Priya']].map(a => v(...a));
+const events = wanted && wanted !== 'none' ? [] : [...WEEK, ...REST], cal$ = $('cal'), hm = d => d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+const left = () => { const n = {}; for (const e of events) if (e.start >= monday && e.start - monday < 5 * 864e5) n[e.group] = (n[e.group] || 0) + (e.end - e.start) / 36e5; const most = TEAM.map(k => [k, 40 - (n[k] || 0)]).sort((a, b) => b[1] - a[1])[0]; $('free').textContent = `${most[0]} has the most room this week, ${Math.round(most[1])} hours free`; };
+const side = panel($('side'), { behind: [cal$] }), open = sheet($('new')), box = el('div', { style: 'flex:1;min-width:0' }); const home = el('div', { style: 'display:flex;flex:1;min-height:0' }); cal$.append(box); box.append(home); box.style.cssText += ';display:flex'; stepper($('mins')); left();
+const cal = calendar(home, { events, groups: TEAM.map(name => ({ name })), view: 'week', hours: [7, 18], onOpen: e => { side.open(e.title, facts([['Engineer', e.group], ['Day', e.start.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })], ['Time', `${hm(e.start)} to ${hm(e.end)}`], ['For', e.note || 'Nothing noted']])); }, onAdd: add, onMove: (e, undo) => { left(); toast(`${e.title} moved to ${e.start.toLocaleDateString('en-GB', { weekday: 'long' })}, ${hm(e.start)}`, { action: 'Undo', onAction: () => { undo(); left(); } }); } });
+function add(s = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 9), e) { const p = n => String(n).padStart(2, '0'); $('when').value = `${s.getFullYear()}-${p(s.getMonth() + 1)}-${p(s.getDate())}T${p(s.getHours())}:${p(s.getMinutes())}`; $('mins').value = e ? (e - s) / 6e4 : 60; open(); $('who').focus(); }
+const f = form($('new').querySelector('form'), { save(d) { const s = new Date(d.when), one = { id: `${+s}`, title: d.who, group: d.eng, start: s, end: new Date(+s + d.mins * 6e4) }; events.push(one); $('new').close(); cal.go(s); left(); toast(`${d.who} added for ${d.eng}`, { action: 'Undo', onAction: () => { events.splice(events.indexOf(one), 1); cal.draw(); left(); } }); } });
+$('new').addEventListener('close', () => f.reset()); $('add').onclick = () => add(); $('cancel').onclick = () => $('new').close();
+// the calendar stays in place in every state, so nothing jumps when the visits arrive
+if (wanted === 'loading') { cal$.setAttribute('aria-busy', 'true'); $('free').textContent = 'Loading visits…'; }
+if (wanted === 'empty') $('free').textContent = 'No visits yet. Drag across free time to add the first, or use the button';
+if (wanted === 'error') { $('free').textContent = ''; box.style.cssText += ';display:flex;flex-direction:column'; box.prepend(el('div', { className: 'a-summary', role: 'alert', style: 'display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:0 24px 16px' }, el('span', { style: 'flex:1 1 220px', textContent: 'Visits could not be loaded. Your connection may have dropped; nothing has been changed.' }), el('button', { type: 'button', className: 'a-btn', textContent: 'Try again', onclick: () => location.assign(location.pathname) }))); }
+$('find').onclick = commands();
+</script>
+</body>
+</html>

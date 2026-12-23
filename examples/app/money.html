@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- Question this screen answers: where did the money go, and how much was left? The flow is the page; the rest explains it. Sample data. -->
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Money · Harrow Coffee</title><link rel="icon" href="data:,">
+<link rel="stylesheet" href="../../assets/micro.css"><link rel="stylesheet" href="../../assets/app/app.css"><link rel="stylesheet" href="../../assets/app/inputs.css"><link rel="stylesheet" href="theme.css">
+<style>
+.lead { max-width: 34ch; font-size: clamp(22px, 2.4vw, 30px); line-height: 1.2; font-weight: 600; letter-spacing: -.02em; text-wrap: balance; margin: 8px 0 28px; } .lead b { color: var(--accent); font-weight: inherit; }
+.two { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 56px; margin-top: 56px; } .two h2 { margin-bottom: 18px; } @media (max-width: 1000px) { .two { grid-template-columns: minmax(0, 1fr); gap: 44px; } }
+</style>
+</head>
+<body>
+<a class="a-skip" href="#body">Skip to the figures</a>
+<div class="a-shell">
+  <nav class="a-side" aria-label="Main"></nav>
+  <main class="a-main scroll">
+    <header class="a-head"><div><h1>Money</h1><p>From the bank feed, matched to orders and bills</p></div><button class="a-btn u-press" id="dates" aria-label="Period"></button><button class="a-btn u-press" id="find">Find <span class="a-kbd">Ctrl K</span></button></header>
+    <div class="a-body" id="body" tabindex="-1" style="outline:0"></div>
+  </main>
+</div>
+<script type="module">
+import { state, el } from '../../assets/app/app.js';
+import { sankey, columns, share } from '../../assets/app/charts.js';
+import { dateRange } from '../../assets/app/calendar.js';
+import { $, wanted, commands } from './shared.js';
+const pounds = n => `£${Math.round(n).toLocaleString('en-GB')}`, short = n => n >= 1000 ? `£${+(n / 1000).toFixed(1)}k` : `£${n}`;
+// twelve months to November: machine sales, beans, repairs
+const IN = [[31, 19.2, 14.1], [28.4, 19.8, 15], [35.2, 20.1, 14.6], [33.9, 20.6, 15.8], [30.2, 21, 16.4], [36.8, 21.4, 16.1], [29.5, 20.2, 17.3], [27.1, 19.4, 17.9], [38.4, 21.9, 17.2], [40.1, 22.6, 18.4], [37.7, 22.8, 18.1], [41.8, 23.4, 19]].map(r => r.map(n => n * 1000));
+const TO = [['Machine sales', { 'Machines bought': .588, Wages: .249, 'Left over': .163 }], ['Beans', { 'Green beans': .466, Wages: .261, 'Rent and vans': .154, 'Left over': .119 }], ['Repairs', { Parts: .274, Wages: .389, 'Rent and vans': .153, Tax: .184 }]];
+const first = i => new Date(2025, 11 + i, 1), name = i => first(i).toLocaleDateString('en-GB', { month: 'short' }), sum = a => a.reduce((x, y) => x + y, 0); let from = 11, to = 11;
+const flow = (a, b) => TO.flatMap(([src, parts], s) => { const all = sum(IN.slice(a, b + 1).map(m => m[s])); return Object.entries(parts).map(([dst, k]) => [src, dst, Math.round(all * k / 100) * 100]); }), left = links => sum(links.filter(l => l[1] === 'Left over').map(l => l[2]));
+function draw() {
+  const links = flow(from, to), all = sum(links.map(l => l[2])), rest = left(links), when = from === to ? first(from).toLocaleDateString('en-GB', { month: 'long' }) : `${name(from)} to ${name(to)}`, a = el('div'), b = el('div'), c = el('div');
+  const lead = el('p', { className: 'lead' }, `${when} brought in ${pounds(all)}. `, el('b', { textContent: `${pounds(rest)} was left` }), ' after everything was paid');
+  $('body').replaceChildren(lead, a, el('div', { className: 'two' }, el('section', {}, el('h2', { textContent: 'Every month, in and out' }), b), el('section', {}, el('h2', { textContent: 'Still owed by customers' }), c)));
+  sankey(a, { label: `Where the money went, ${when}`, links, answer: 'Left over', format: pounds, height: 360 });
+  columns(b, { label: 'Money in by source and money out, by month', x: IN.map((_, i) => name(i)), series: TO.map(([n], s) => ({ name: n, values: IN.map(m => m[s]) })), line: { name: 'Paid out', values: IN.map((_, i) => sum(flow(i, i).map(l => l[2])) - left(flow(i, i))) }, format: short });
+  share(c, { label: 'Money owed by customers', parts: [{ name: 'Not due yet', value: 18200, tone: 'var(--control)' }, { name: 'Up to 30 days late', value: 6400, tone: 'var(--warn)' }, { name: 'Over 30 days late', value: 2900, tone: 'var(--danger)' }], centre: { value: '£27.5k', note: 'owed' }, format: pounds });
+}
+const month = (a, b) => ({ from: first(a), to: new Date(2025, 12 + b, 0) }), m = d => Math.max(0, Math.min(11, (d.getFullYear() - 2025) * 12 + d.getMonth() - 11));
+dateRange($('dates'), { ...month(11, 11), min: first(0), max: new Date(2026, 11, 0), presets: [{ label: 'November', ...month(11, 11) }, { label: 'October', ...month(10, 10) }, { label: 'Last 3 months', ...month(9, 11) }, { label: 'Last 12 months', ...month(0, 11) }], onPick(a, b) { from = m(a); to = m(b); draw(); } });
+if (wanted === 'loading') { $('body').setAttribute('aria-busy', 'true'); $('body').append(el('span', { className: 'a-sr', textContent: 'Loading the figures' }), ...['height:34px;width:min(420px,80%);margin:8px 0 28px', 'height:360px', 'height:200px;margin-top:56px'].map(style => el('span', { className: 'u-skeleton', style: 'display:block;' + style }))); }
+else if (wanted === 'empty') state($('body'), { title: 'No money in or out yet', text: 'Connect the bank account and the last twelve months appear here.', action: 'Connect a bank', onAction: () => { location.href = 'settings.html'; } });
+else if (wanted === 'error') state($('body'), { title: 'The figures could not be loaded', text: 'The bank feed did not answer. Nothing has changed in your accounts.', action: 'Try again', onAction: () => location.assign(location.pathname) });
+else draw();
+$('find').onclick = commands();
+</script>
+</body>
+</html>
