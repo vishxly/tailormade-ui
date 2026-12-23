@@ -50,7 +50,7 @@ Source is in [`examples/`](examples).
 You need [Node.js](https://nodejs.org). For every project on your computer:
 
 ```bash
-npx skills add vy000/tailormade-ui -g -a claude-code
+npx skills add vishxly/tailormade-ui -g -a claude-code
 ```
 
 For the current project only, leave out `-g`. For another agent, leave out `-a claude-code` and choose from the
