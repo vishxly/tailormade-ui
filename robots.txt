@@ -1,0 +1,19 @@
+# Crawlers only read this file at the root of a domain (example.com/robots.txt).
+
+# Crawlers that collect pages to train AI models: please stay out.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: Amazonbot
+User-agent: Bytespider
+User-agent: CCBot
+User-agent: cohere-training-data-crawler
+User-agent: Diffbot
+Disallow: /
+
+# Everyone else is welcome: search engines, AI search, and assistants opening a page for a person.
+User-agent: *
+Allow: /
