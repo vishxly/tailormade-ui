@@ -1,0 +1,110 @@
+<!doctype html>
+<!-- Northwire, payments for developers. A made-up product. The planet is drawn by scenes/northwire.glsl with scripts/render.mjs -->
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwire: get paid from anywhere on Earth</title>
+<meta name="description" content="One API for cards, bank transfers and wallets.">
+<meta name="theme-color" content="#04060d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2305070f'/%3E%3Cpath d='M5 22a11 11 0 0 1 22 0' fill='none' stroke='%2356b8ff' stroke-width='3'/%3E%3Ccircle cx='5' cy='22' r='3' fill='%23fff'/%3E%3Ccircle cx='27' cy='22' r='3' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preload" as="image" href="pictures/northwire.webp">
+<link rel="stylesheet" href="../fonts/geist.css"><link rel="stylesheet" href="../fonts/geist-mono.css"><link rel="stylesheet" href="base.css">
+<style>
+:root { --font: Geist, system-ui, sans-serif; --mono: 'Geist Mono', ui-monospace, monospace; --bg: #04060d; --ink: #f2f6ff; --grey: #a0abc4; --tile: #0c111f; --tight: -0.05em; --blue: #6cc4ff; color-scheme: dark; }
+.hero { position: relative; overflow: hidden; padding-bottom: 60px; }
+.planet { position: absolute; left: 50%; top: clamp(170px, 14vw, 260px); width: max(100vw, 1180px); max-width: none; translate: -50% 0; mask: linear-gradient(#0000, #000 16% 66%, #0000 98%); }
+.top { position: relative; padding-top: 148px; text-align: center; }
+h1 { max-width: 9.5em; margin-inline: auto; font-size: clamp(46px, 7.2vw, 108px); line-height: 0.96; font-weight: 600; letter-spacing: -0.06em; }
+.top .lead { max-width: 24em; margin: 24px auto 0; color: #c9d3ea; }
+.top .acts { justify-content: center; margin-top: 30px; }
+.soft { backdrop-filter: blur(10px); }
+.desk { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 20px; margin-top: clamp(190px, 25vw, 400px); }
+.glass { overflow: hidden; border-radius: 28px; background: #0a1020a8; box-shadow: inset 0 0 0 1px #ffffff1f, inset 0 1px 0 #ffffff33, 0 40px 100px #000000a6; backdrop-filter: blur(24px) saturate(1.5); }
+.tabs { display: flex; align-items: center; gap: 4px; padding: 10px; border-bottom: 1px solid #ffffff1a; }
+.tabs button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 16px; background: none; color: var(--grey); font-size: 16px; font-weight: 500; }
+.tabs button:hover { color: var(--ink); }
+.tabs [aria-selected='true'] { background: #ffffff1c; color: var(--ink); }
+.tabs .copy { margin-inline-start: auto; color: var(--ink); }
+pre { margin: 0; min-height: 292px; padding: 24px 26px; overflow-x: auto; font: 15.5px/1.75 var(--mono); color: #d7e2fb; }
+pre i { font-style: normal; color: #ffb27d; } pre b { font-weight: 400; color: var(--blue); } pre u { text-decoration: none; color: #93a0bd; }
+.feed { padding: 20px 22px; }
+.feed h2 { font-size: 17px; letter-spacing: -0.01em; }
+.feed li { display: grid; grid-template-columns: 1fr auto; padding: 13px 0; border-top: 1px solid #ffffff17; font-weight: 500; font-variant-numeric: tabular-nums; }
+.feed li:first-child { border: 0; }
+.feed small { grid-column: 1 / -1; color: var(--grey); font-size: 15px; font-weight: 400; }
+.feed .new { animation: arrive 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes arrive { from { opacity: 0; translate: 0 -18px; } }
+.parts { padding: 140px 0 40px; }
+.parts > h2 { max-width: 11em; margin-bottom: 52px; }
+.tile { box-shadow: inset 0 0 0 1px #ffffff12; }
+.fee output { display: block; margin-top: auto; font-size: clamp(56px, 7vw, 96px); line-height: 1; font-weight: 600; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+.fee label { display: grid; gap: 8px; margin-top: 26px; color: var(--grey); }
+.fee input { width: 100%; height: 44px; margin: 0; appearance: none; background: none; cursor: pointer; }
+.fee input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, #3d8bff, var(--blue) var(--v), #ffffff24 var(--v)); }
+.fee input::-webkit-slider-thumb { appearance: none; width: 32px; height: 32px; margin-top: -12px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 8px #6cc4ff2e, 0 0 40px #6cc4ff; }
+.fee input::-moz-range-track { height: 8px; border-radius: 4px; background: #ffffff24; }
+.fee input::-moz-range-progress { height: 8px; border-radius: 4px; background: var(--blue); }
+.fee input::-moz-range-thumb { width: 32px; height: 32px; border: 0; border-radius: 50%; background: #fff; }
+.bars { display: grid; grid-template-columns: repeat(45, minmax(0, 1fr)); gap: 3px; margin-top: auto; height: 120px; align-items: end; }
+.bars i { height: 100%; border-radius: 3px; background: linear-gradient(#6cc4ff, #2f6bff); }
+.bars .bad { height: 62%; background: #ff9a5c; }
+.under { display: flex; justify-content: space-between; margin-top: 12px; color: var(--grey); font-size: 16px; }
+.world { min-height: 520px; justify-content: end; }
+.world img { position: absolute; right: -24%; top: -26%; width: 134%; max-width: none; mask: linear-gradient(#000 45%, #0000 78%); }
+.world > div { position: relative; }
+.steps { display: grid; gap: 14px; margin-top: auto; }
+.steps li { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-radius: 18px; background: #ffffff0f; font-weight: 500; }
+.steps span { color: var(--grey); font-weight: 400; }
+.steps .ok { background: #1c4fff; } .steps .ok span { color: #dbe6ff; }
+.end { position: relative; padding: 170px 0 140px; text-align: center; }
+.end h2 { font-size: clamp(46px, 7.4vw, 108px); }
+.end .acts { justify-content: center; margin-top: 34px; }
+@media (max-width: 860px) {
+  .top { padding-top: 112px; }
+  .planet { top: 268px; width: 940px; }
+  .desk { grid-template-columns: minmax(0, 1fr); margin-top: 320px; }
+  .tabs button { padding: 0 13px; }
+  pre { padding: 20px; font-size: 14.5px; min-height: 0; }
+  .parts { padding: 88px 0 20px; }
+  .parts > h2 { margin-bottom: 30px; }
+  .world img { width: 170%; right: -40%; top: -6%; }
+  .bars { gap: 2px; }
+  .end { padding: 110px 0 84px; }
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><a class="brand" href="#top">Northwire</a><a href="#code">Code</a><a href="#parts">Fees</a><a class="keep" href="#start">Get a key</a></nav>
+<main id="top">
+<section class="hero">
+  <img class="planet" src="pictures/northwire.webp" width="2400" height="1500" alt="">
+  <div class="top wrap"><h1>Get paid from anywhere on Earth</h1><p class="lead">One API for cards, bank transfers and wallets, in the currency your customer thinks in.</p><div class="acts"><a class="btn" href="#start">Get a key</a><a class="btn soft" href="#code">See the code</a></div></div>
+  <div class="desk wrap" id="code">
+    <div class="glass"><div class="tabs"><div role="tablist" aria-label="Language" style="display:flex;gap:4px"><button type="button" role="tab" id="t0" aria-controls="sample" aria-selected="true">Node</button><button type="button" role="tab" id="t1" aria-controls="sample" aria-selected="false" tabindex="-1">Python</button><button type="button" role="tab" id="t2" aria-controls="sample" aria-selected="false" tabindex="-1">curl</button></div><button type="button" class="copy" id="copy">Copy</button></div><pre id="sample" role="tabpanel" aria-labelledby="t0" tabindex="0"></pre></div>
+    <div class="glass feed"><h2>Coming in now</h2><ul id="feed"></ul></div>
+  </div>
+</section>
+<section class="parts wrap" id="parts"><h2>One call. No surprises after.</h2>
+  <div class="tiles">
+    <article class="tile fee w7"><h3>You keep</h3><p>1.4% and 20p. The same for every card.</p><output id="keep" for="amount">£98.40</output><label><span>of a payment of <span id="paid">£100</span></span><input type="range" id="amount" min="10" max="1000" step="10" value="100" aria-label="Payment in pounds"></label></article>
+    <article class="tile w5"><h3>If your server sleeps, we wait</h3><p>Every event is sent again until you answer.</p><ul class="steps"><li>First try <span>no answer</span></li><li>1 minute later <span>no answer</span></li><li class="ok">5 minutes later <span>received</span></li></ul></article>
+    <article class="tile w5"><h3>Up when it counts</h3><p>The last 45 days, with the bad one left in.</p><div class="bars" id="bars" role="img" aria-label="44 of the last 45 days without trouble"></div><p class="under"><span>45 days ago</span><span>Today</span></p></article>
+    <article class="tile world w7"><img src="pictures/northwire.webp" width="2400" height="1500" alt="" loading="lazy"><div><h3>Local, everywhere</h3><p>Your customer in Osaka pays in yen. You get pounds, at the rate you saw when they paid.</p></div></article>
+  </div></section>
+<section class="end wrap" id="start"><h2>Your first payment, today</h2><div class="acts"><a class="btn" href="#top">Get a key</a></div></section>
+</main>
+<footer class="foot wrap"><p>Northwire is a made-up product.</p><a href="../../index.html#samples">Made with tailormade-ui</a></footer>
+<p class="sr" role="status" id="live"></p>
+<script type="module">
+const $ = id => document.getElementById(id), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CODE = ["<b>import</b> { Northwire } <b>from</b> <i>'northwire'</i>;\n<b>const</b> pay = <b>new</b> Northwire(process.env.NORTHWIRE_KEY);\n\n<b>const</b> payment = <b>await</b> pay.charge({\n  amount: <i>4900</i>, currency: <i>'jpy'</i>,\n  from: <i>'card'</i>, settle: <i>'gbp'</i>,\n});\n\n<u>// payment.status is 'paid' in about a second</u>", "<b>from</b> northwire <b>import</b> Northwire\npay = Northwire(os.environ[<i>\"NORTHWIRE_KEY\"</i>])\n\npayment = pay.charge(\n    amount=<i>4900</i>, currency=<i>\"jpy\"</i>,\n    source=<i>\"card\"</i>, settle=<i>\"gbp\"</i>,\n)\n\n<u># payment.status is \"paid\" in about a second</u>", "curl https://api.northwire.example/v1/charge \\\n  -u <i>\"$NORTHWIRE_KEY:\"</i> \\\n  -d amount=<i>4900</i> \\\n  -d currency=<i>jpy</i> \\\n  -d from=<i>card</i> \\\n  -d settle=<i>gbp</i>\n\n<u># {\"status\": \"paid\"} in about a second</u>"], tabs = [$('t0'), $('t1'), $('t2')];
+const show = i => { tabs.forEach((t, k) => { t.setAttribute('aria-selected', k === i); t.tabIndex = k === i ? 0 : -1; }); $('sample').innerHTML = CODE[i]; $('sample').setAttribute('aria-labelledby', 't' + i); }; show(0);
+tabs.forEach((t, i) => { t.onclick = () => show(i); t.onkeydown = e => { const n = { ArrowRight: i + 1, ArrowLeft: i + 2 }[e.key]; if (n !== undefined) { e.preventDefault(); show(n % 3); tabs[n % 3].focus(); } }; });
+$('copy').onclick = async () => { try { await navigator.clipboard.writeText($('sample').textContent); $('copy').textContent = 'Copied'; } catch { getSelection().selectAllChildren($('sample')); $('copy').textContent = 'Press Ctrl C'; } $('live').textContent = $('copy').textContent; setTimeout(() => { $('copy').textContent = 'Copy'; }, 1800); };
+const PAY = [['¥4,900', 'Osaka, card'], ['€32.00', 'Porto, bank transfer'], ['R$180', 'Recife, wallet'], ['$64.50', 'Denver, card'], ['kr 420', 'Malmö, card'], ['₹2,150', 'Kochi, wallet'], ['£18.00', 'Leeds, card'], ['A$95', 'Perth, card']]; let at = 4;
+const row = ([a, w], fresh) => { const li = document.createElement('li'); li.className = fresh ? 'new' : ''; li.append(a, Object.assign(document.createElement('span'), { textContent: 'paid' }), Object.assign(document.createElement('small'), { textContent: w })); return li; };
+$('feed').append(...PAY.slice(0, 4).map(p => row(p))); if (!still) setInterval(() => { if (document.hidden) return; $('feed').prepend(row(PAY[at++ % PAY.length], true)); $('feed').lastChild.remove(); }, 3200);
+const gbp = (n, d = 2) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d }), fee = () => { const a = +$('amount').value; $('keep').textContent = gbp(a - (a * 0.014 + 0.2)); $('paid').textContent = gbp(a, 0); $('amount').style.setProperty('--v', `${(a - 10) / 9.9}%`); }; $('amount').oninput = fee; fee();
+$('bars').append(...Array.from({ length: 45 }, (_, i) => Object.assign(document.createElement('i'), { className: i === 28 ? 'bad' : '' })));
+</script>
+</body></html>

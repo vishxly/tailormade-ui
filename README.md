@@ -9,9 +9,13 @@ that look made for their subject.
 > **Beta, version 0.10.** Tested in Chrome and Edge. Not yet tested in Safari, in Firefox, on real phones or with a screen
 > reader. Found a fault? Please open an issue with the page and a picture.
 
-![Money owed: payments as bricks laid up to a line at Friday's wages](docs/money-owed.png)
+| [![Halo, a speaker you can see through](site/pictures/show-halo.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/halo.html) | [![Northwire, payments](site/pictures/show-northwire.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/northwire.html) |
+|---|---|
+| [![Hush, a sleep app](site/pictures/show-hush.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/hush.html) | [![Cadence, a team calendar](site/pictures/show-cadence.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/cadence.html) |
 
-![Pottery studio: the month's money as trails of slip on dark clay](docs/pottery-studio.png)
+Four made-up products. Every picture is drawn by code, with real light: no photographs, no stock, no 3D program. Click one to use it.
+
+And the other half, screens people work in all day:
 
 | Orders | Installation schedule | Repair board |
 |---|---|---|
@@ -25,18 +29,15 @@ that look made for their subject.
 - **A strict check that fails bad screens.** It opens your page at phone, tablet and desktop size and around every breakpoint, in light and dark, stretches the
   text, walks it with Tab, opens every window and menu, and demands loading, empty and error states. It has its own test.
 - **Colours that are safe by construction.** One brand colour becomes a full light and dark set with the contrast worked out.
+- **Pictures that stop people.** `render.mjs` draws landscapes, products and glass with real light, from a scene your agent writes.
 - **One idea per design.** It teaches how to find something in the subject that carries the fact people came for.
-- **Complete examples:** eight screens of one small product, a money-owed screen, a pottery studio app with money, assistant and calendar, five more pages, and two galleries of parts. All pass the check.
+- **Complete examples:** four showcase pages, eight screens of one small product, a money-owed screen, a pottery studio app with money, assistant and calendar, five more pages, and two galleries of parts. All pass the check.
 - **Small and quiet.** Short guides read only when needed. No hooks, no background tasks.
 
 For marketing sites alone, a skill with a large library of photographs and effects may suit you better. Small tests against other skills, with
 their limits, are in [`evals/results.md`](evals/results.md).
 
 ## It does websites too
-
-![Rota software: every name is a sewn name tape](docs/rota-website.png)
-
-![Webhook service: retries as a slide rule with a glass cursor](docs/webhook-website.png)
 
 | Showpiece | Website | Single-page app |
 |---|---|---|
@@ -116,8 +117,8 @@ Look at the result, then give specific feedback: "the headline is too heavy" wor
 better". Expect two or three rounds for something special.
 
 **Limits.** Point it at a page and say "like this", and it matches the layout with your own content, never the text, pictures, logo or code. Use that
-only where you may. Custom 3D models, illustration, photography
-and film need an artist or your own files. Results vary with the model and the brief.
+only where you may. It renders landscapes and simple products itself; people, real places, your real product
+and film need photographs or an artist. Results vary with the model and the brief.
 
 ## What is inside
 
@@ -127,6 +128,7 @@ and film need an artist or your own files. Results vary with the model and the b
 | `references/idea.md` | Finding one idea in the subject and carrying it through |
 | `references/clean.md` | The precise finish of modern software pages: surfaces, product pictures, small scenes |
 | `references/pieces.md` | Over 30 effects and parts for landing pages: which to use, when, and when not |
+| `references/render.md` | One picture with real light for a page that should impress |
 | `references/website.md` | Landing, company, shop and portfolio pages, by industry |
 | `references/app.md` | Dashboards, tables, charts, settings, states |
 | `references/app-kit.md` | The working app parts and the check |
@@ -145,6 +147,7 @@ and film need an artist or your own files. Results vary with the model and the b
 | `assets/app/` | Table, panel, menu, command menu, combobox, form, board, Gantt, 12 kinds of chart, AI chat, calendar, timeline of rooms or machines, date range, tags, tree, panes and more. `react.js` has the same for React. See them on `examples/parts.html` |
 | `scripts/app-check.mjs` | The strict check for app screens. Needs Node 18 or newer (tested on 24) and Chrome, Edge or Chromium |
 | `scripts/check.js` | Quick check to paste into any page: contrast, targets, labels, overflow, overlaps, headings, generic look |
+| `scripts/render.mjs` | Draws a picture with real light from a small scene file |
 | `scripts/palette.mjs` | Makes a light and dark colour set from one brand colour |
 | `scripts/fonts.mjs` | Moves a site from Google Fonts to its own font files, licences included |
 | `scripts/app-check.test.mjs` | Proves the check still catches what it promises |
@@ -179,7 +182,7 @@ The pages need a small local server:
 npx serve .
 ```
 
-Then open `/examples/pottery-studio/`, `/examples/money-owed/`, `/examples/rota-website/`, `/examples/webhook-website/`, `/examples/app/orders` (and its Money, Visits and Ask pages), `/examples/parts`, `/examples/laser-cutting-showpiece`, `/examples/warehouse-app` or `/examples/bike-repair-website`.
+Then open `/` for the website, `/examples/showcase/halo`, `northwire`, `hush` or `cadence`, `/examples/pottery-studio/`, `/examples/money-owed/`, `/examples/rota-website/`, `/examples/webhook-website/`, `/examples/app/orders` (and its Money, Visits and Ask pages), `/examples/parts`, `/examples/laser-cutting-showpiece`, `/examples/warehouse-app` or `/examples/bike-repair-website`.
 
 ## Publish your own version
 

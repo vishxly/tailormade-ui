@@ -95,11 +95,12 @@ Plan the rhythm before styling: write the sections in a column and mark each one
 What a page shows matters more than how it is styled. In this order:
 
 1. The client's own photographs and screens. Crop hard, use fewer and larger, and one colour treatment for all.
-2. The product rebuilt as real HTML: a working piece of its UI, a price calculator, a timetable, a map drawing.
-3. A drawing made from the subject in SVG or canvas: a cutting path, a route, a weave, a floor plan. It must carry
+2. A picture rendered with real light that shows the promise (`render.md`): the strongest choice when there are no photographs and the page has to impress.
+3. The product rebuilt as real HTML: a working piece of its UI, a price calculator, a timetable, a map drawing.
+4. A drawing made from the subject in SVG or canvas: a cutting path, a route, a weave, a floor plan. It must carry
    information or show the thing; floating shapes are filler.
-4. Type and colour alone, done with conviction.
-5. A labelled placeholder with size and subject: "Photo: van outside a customer's house, 3:2".
+5. Type and colour alone, done with conviction.
+6. A labelled placeholder with size and subject: "Photo: van outside a customer's house, 3:2".
 
 Never leave a grey box without a label, and never present stock people as staff or customers, or another place as this one:
 say on the picture that it is a stand-in. People drawn in code work best as simple heads and shoulders; stick limbs look

@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- Cadence, a calendar for teams. A made-up product. The glass is path traced from scenes/cadence.glsl with scripts/render.mjs -->
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadence: your week, clear as glass</title>
+<meta name="description" content="The team calendar that finds the hour everyone has free.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill-opacity='.8'%3E%3Crect x='3' y='6' width='12' height='20' rx='4' fill='%23ff3b3b'/%3E%3Crect x='10' y='6' width='12' height='20' rx='4' fill='%23ffc21a'/%3E%3Crect x='17' y='6' width='12' height='20' rx='4' fill='%231f3dff'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preload" as="image" href="pictures/cadence.webp">
+<link rel="stylesheet" href="../fonts/geist.css"><link rel="stylesheet" href="base.css">
+<style>
+:root { --font: Geist, system-ui, sans-serif; --bg: #fff; --ink: #0b0c12; --grey: #5a5e6b; --tile: #f5f6f9; --tight: -0.055em; }
+.hero { position: relative; padding-top: 148px; padding-bottom: 70px; text-align: center; overflow: hidden; }
+h1 { font-size: clamp(50px, 8.4vw, 122px); line-height: 0.94; font-weight: 600; letter-spacing: -0.065em; }
+.hero .lead { max-width: 27em; margin: 26px auto 0; color: var(--grey); }
+.hero .acts { justify-content: center; margin-top: 30px; }
+.glass { position: relative; margin-top: -10px; }
+.glass > img { width: max(100%, 860px); max-width: 1500px; height: auto; margin-inline: 50%; translate: -50% 0; mask: linear-gradient(#0000, #000 8% 84%, #0000); }
+.week { position: relative; z-index: 2; margin-top: clamp(-360px, -23vw, -150px); padding: 14px; border-radius: 34px; background: #ffffff8c; box-shadow: 0 0 0 1px #fff, 0 0 0 1.5px #0b0c1212, 0 40px 90px #2733701f; backdrop-filter: blur(26px) saturate(1.5); text-align: start; }
+.weekin { padding: 20px 20px 16px; border-radius: 22px; background: #ffffffd9; }
+.weekbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+.weekbar h2 { font-size: 22px; letter-spacing: -0.03em; }
+.weekbar .btn { min-height: 46px; padding: 0 20px; font-size: 16px; }
+.days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+.day h3 { display: flex; justify-content: space-between; padding: 0 4px 8px; font-size: 16px; letter-spacing: -0.01em; }
+.day h3 span { color: var(--grey); font-weight: 400; }
+.slots { position: relative; height: 300px; border-radius: 14px; background: color-mix(in oklab, var(--c) 7%, #fff); }
+.ev { position: absolute; left: 5px; right: 5px; overflow: hidden; padding: 7px 10px; border-radius: 10px; background: color-mix(in oklab, var(--c) 21%, #fff); box-shadow: inset 3px 0 var(--c); font-size: 14px; line-height: 1.25; font-weight: 500; }
+.ev.found { z-index: 2; background: var(--ink); color: #fff; box-shadow: 0 14px 30px #0b0c1240; animation: pop 0.6s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+@keyframes pop { from { opacity: 0; scale: 0.7; } }
+.busy .ev:not(.found) { opacity: 0.42; }
+.ev { transition: opacity 0.3s; }
+.more { padding: 90px 0 20px; }
+.more > h2 { max-width: 11em; margin-bottom: 48px; }
+.people { display: grid; gap: 12px; margin-top: auto; padding-top: 30px; }
+.people li { display: grid; grid-template-columns: 74px 1fr; align-items: center; gap: 12px; font-weight: 500; font-size: 16px; }
+.people i { position: relative; height: 34px; border-radius: 10px; background: repeating-linear-gradient(90deg, #e3e5ec 0 1px, #0000 1px 12.5%), #fff; }
+.people b { position: absolute; inset: 4px auto 4px var(--x); width: var(--w); border-radius: 7px; background: color-mix(in oklab, var(--c) 62%, #fff); }
+.people.gap { position: relative; }
+.people .hit { position: absolute; z-index: 1; inset: 22px auto -8px calc(86px + (100% - 86px) * 0.5); width: calc((100% - 86px) * 0.125); display: block; border-radius: 12px; border: 2.5px solid var(--ink); }
+.clocks { display: grid; gap: 4px; margin-top: auto; padding-top: 24px; font-variant-numeric: tabular-nums; }
+.clocks li { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-top: 1px solid #0b0c1214; }
+.clocks b { font-size: 34px; font-weight: 600; letter-spacing: -0.05em; }
+.guard { color: #fff; background: #2145f5; --ink: #fff; }
+.guard p { color: #e2e5ff; }
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: auto; padding: 18px 20px; border-radius: 22px; background: #ffffff24; font-weight: 500; cursor: pointer; }
+.switch input { appearance: none; flex: none; width: 58px; height: 34px; margin: 0; border-radius: 17px; background: #ffffff55; transition: background 0.2s; cursor: pointer; }
+.switch input::before { content: ''; display: block; width: 26px; height: 26px; margin: 4px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px #0005; transition: translate 0.25s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.switch input:checked { background: #0b0c12; }
+.switch input:checked::before { translate: 24px 0; }
+.wide { flex-direction: row; align-items: center; gap: 40px; min-height: 380px; }
+.wide > div { flex: 0 0 38%; position: relative; z-index: 1; }
+.wide img { flex: none; width: 88%; margin: 0 0 0 -16%; mix-blend-mode: multiply; }
+.end { padding: 170px 0 120px; text-align: center; }
+.end h2 { font-size: clamp(46px, 8vw, 116px); }
+.end .acts { justify-content: center; margin-top: 34px; }
+@media (max-width: 860px) {
+  .hero { padding-top: 112px; }
+  .week { padding: 8px; border-radius: 26px; margin-top: -120px; }
+  .weekin { padding: 14px; border-radius: 19px; }
+  .weekbar .btn { width: 100%; }
+  .days { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .day:nth-child(1), .day:nth-child(2), .day:nth-child(6), .day:nth-child(7) { display: none; }
+  .ev { padding: 6px 7px 6px 9px; }
+  .more { padding-top: 96px; }
+  .more > h2 { margin-bottom: 30px; }
+  .wide { flex-direction: column; align-items: start; }
+  .wide > div { flex: none; }
+  .wide img { width: 128%; margin: auto -14% 0; }
+  .end { padding: 110px 0 84px; }
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><a class="brand" href="#top">Cadence</a><a href="#more">How it works</a><a class="keep" href="#start">Start free</a></nav>
+<main id="top">
+<section class="hero">
+  <div class="wrap"><h1>Your week, clear as glass</h1><p class="lead">Cadence looks through everyone’s calendar and finds the hour you all have free.</p><div class="acts"><a class="btn" href="#start">Start free</a><a class="btn soft" href="#more">How it works</a></div></div>
+  <div class="glass"><img src="pictures/cadence.webp" width="2200" height="1240" alt="Seven panes of coloured glass, one for each day of the week">
+    <div class="week wrap" id="week"><div class="weekin"><div class="weekbar"><h2>11 to 17 January</h2><button class="btn" type="button" id="find">Find an hour for four</button></div><div class="days" id="days"></div></div></div></div>
+</section>
+<section class="more wrap" id="more"><h2>Less arranging. More doing.</h2>
+  <div class="tiles">
+    <article class="tile w7"><h3>It finds the gap</h3><p>Four calendars, one free hour. Nobody has to write “does Thursday work?”</p><ul class="people gap" aria-label="Thursday, when each person is busy"><li style="--c:#ff3b3b">Mara<i><b style="--x:0%;--w:24%"></b><b style="--x:63%;--w:24%"></b></i></li><li style="--c:#ff7a1a">Joel<i><b style="--x:25%;--w:24%"></b><b style="--x:75%;--w:24%"></b></i></li><li style="--c:#12a150">Ines<i><b style="--x:12.5%;--w:36.5%"></b></i></li><li style="--c:#2a49ff">Theo<i><b style="--x:0%;--w:12%"></b><b style="--x:37.5%;--w:12%"></b><b style="--x:63%;--w:36.5%"></b></i></li><li class="hit" aria-label="Everyone is free from 13:00 to 14:00"></li></ul></article>
+    <article class="tile guard w5"><h3>It guards your mornings</h3><p>Say when you think best. Cadence keeps meetings out of it.</p><label class="switch"><span id="guardsay">Mornings are kept free</span><input type="checkbox" role="switch" id="guard" checked></label></article>
+    <article class="tile w5"><h3>It knows where they are</h3><p>Everyone sees their own time. These are right now.</p><ul class="clocks" id="clocks"></ul></article>
+    <article class="tile wide w7"><div><h3>Every day has its colour</h3><p>You know it is Wednesday before you have read a word.</p></div><img src="pictures/cadence.webp" width="2200" height="1240" alt="" loading="lazy"></article>
+  </div></section>
+<section class="end wrap" id="start"><h2>Get your week back</h2><div class="acts"><a class="btn" href="#top">Start free</a></div></section>
+</main>
+<footer class="foot wrap"><p>Cadence is a made-up product.</p><a href="../../index.html#samples">Made with tailormade-ui</a></footer>
+<p class="sr" role="status" id="live"></p>
+<script type="module">
+const $ = id => document.getElementById(id), DAYS = [['Mon', '#ff3b3b', [[4, 22, 'Plan the week'], [52, 20, 'Hiring']]], ['Tue', '#ff7a1a', [[14, 30, 'Design review'], [66, 18, 'Mara']]], ['Wed', '#f0b400', [[4, 18, 'Stand-up'], [34, 34, 'Workshop']]], ['Thu', '#12a150', [[4, 30, 'Budget'], [72, 22, 'Joel']]], ['Fri', '#2a49ff', [[20, 22, 'Demo'], [58, 22, 'Look back']]], ['Sat', '#5a2bff', []], ['Sun', '#8f3bff', [[40, 20, 'Lunch at Theo’s']]]];
+const el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); if (p.style) e.style.cssText = p.style; e.append(...k); return e; };
+$('days').append(...DAYS.map(([n, c, ev], i) => el('section', { className: 'day', style: `--c:${c}` }, el('h3', {}, n, el('span', { textContent: 11 + i })), el('div', { className: 'slots' }, ...ev.map(([y, h, t]) => el('div', { className: 'ev', style: `top:${y}%;height:${h}%`, textContent: t }))))));
+let found; $('find').onclick = () => { if (found) { found.remove(); found = null; $('week').classList.remove('busy'); $('find').textContent = 'Find an hour for four'; $('live').textContent = 'Taken away again'; return; } found = el('div', { className: 'ev found', style: 'top:41%;height:24%' }, '13:00, all four are free'); $('days').children[3].lastChild.append(found); $('week').classList.add('busy'); $('find').textContent = 'Take it away again'; $('live').textContent = 'Found: Thursday 14 January, 13:00 to 14:00. All four are free'; };
+$('guard').onchange = e => { $('guardsay').textContent = e.target.checked ? 'Mornings are kept free' : 'Mornings are open to all'; };
+const tick = () => $('clocks').replaceChildren(...[['Lisbon', 'Europe/Lisbon'], ['Nairobi', 'Africa/Nairobi'], ['Osaka', 'Asia/Tokyo']].map(([n, z]) => el('li', {}, n, el('b', { textContent: new Intl.DateTimeFormat('en-GB', { timeZone: z, hour: '2-digit', minute: '2-digit' }).format() })))); tick(); setInterval(tick, 15000);
+</script>
+</body></html>

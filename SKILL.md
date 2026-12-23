@@ -14,7 +14,7 @@ description: >-
   bugs that change nothing people see.
 license: MIT
 metadata:
-  version: "0.10.1"
+  version: "0.11.0"
 ---
 
 # Tailormade UI
@@ -84,6 +84,8 @@ And when they apply:
 - `references/pieces.md` when a page needs movement or a special part (moving cards, turning words, a sticky story, a dock, a
   globe, a drifting background), or the user names Aceternity UI, Magic UI or React Bits. Tested code in `assets/pieces.*` and
   `assets/scenes.js`; all of it on `examples/pieces.html`.
+- `references/render.md` for a landing page, launch or product that should stop people: one picture with real light (a landscape, a product, glass, a
+  planet), drawn by code with `scripts/render.mjs`. For such pages choose this picture first; it decides most of the result.
 - `references/showpiece.md` for a launch, brand or product page that should impress ("like Huly, Resend,
   Vercel", "wow", "award-winning"), or a tactile control. Code in `assets/showpiece.css` and `assets/stage.js`.
 - `references/libraries.md` when choosing, installing or restyling components (shadcn/ui, Radix, Sonner,
