@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Thornley Bridge Homing Society - pigeon racing since 1931</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+#wrap { width: 940px; max-width: none; }
+#menu { background: #f3d9a4; text-align: center; padding: 8px; }
+#menu a { margin: 0 8px; font-weight: bold; }
+.news { background: #ffff99; padding: 6px 0; font-weight: bold; }
+.pick { display: inline-block; border: 1px solid #7a1f2b; background: #f3d9a4; padding: 4px 10px; cursor: pointer; }
+.pick.on { background: #7a1f2b; color: #ffffff; }
+.field { margin: 8px 0; }
+.field label { display: inline-block; width: 230px; }
+input, select, textarea { font: inherit; padding: 4px; border: 2px solid #8a7a6a; }
+a:focus, button:focus, input:focus, select:focus, textarea:focus { outline: none; }
+.bad { border-color: #ff0000; }
+#answer, #reply { background: #ffff99; font-weight: bold; padding: 8px; margin-top: 8px; }
+#answer:empty, #reply:empty { display: none; }
+</style>
+</head>
+<body>
+<div id="wrap">
+<div id="top">
+<svg width="110" height="70" viewBox="0 0 110 70" aria-hidden="true"><ellipse cx="52" cy="42" rx="32" ry="17" fill="#c9ced6"/><circle cx="86" cy="25" r="11" fill="#8d97a5"/><path d="M96 24l11 4-11 3z" fill="#f3d9a4"/><circle cx="89" cy="23" r="2.5" fill="#2b1a1a"/><path d="M22 38L2 52l24-2z" fill="#8d97a5"/><path d="M34 36Q50 2 66 34z" fill="#e6e9ee"/></svg>
+<h1>Thornley Bridge Homing Society</h1>
+<div>Pigeon racing since 1931</div>
+</div>
+<nav id="menu">
+<a href="#about">About</a> <a href="#races">Races</a> <a href="#speed">Speed</a> <a href="#prices">Prices</a> <a href="#join">Join</a> <a href="#hut">The Hut</a>
+</nav>
+<marquee class="news" scrollamount="5">Ring night is Thursday 1 April. Bring your birds to the Hut by 6.45 pm and mind the step!</marquee>
+
+<main>
+<div class="box" id="about">
+<h2>Welcome to the Society</h2>
+<p>We are twenty-three members and about nine hundred pigeons. The youngest member is 11 and the oldest, Wilf, is 88 and still beats most of us.</p>
+<p>We race every other Saturday from April to August. The birds go off in the lorry on Friday night and with luck they are home before you have had your dinner.</p>
+<p>You do not need your own loft to start. Four of our members share the one behind the Hut.</p>
+<p>Found a tired pigeon with a ring on? <a href="found.html">Read this first</a>.</p>
+</div>
+
+<div class="box" id="races">
+<h2>Race Calendar 2027</h2>
+<p>Show me:
+<span class="pick on" data-show="all">All races</span>
+<span class="pick" data-show="old">Old birds</span>
+<span class="pick" data-show="young">Young birds</span></p>
+<table id="racetable">
+<thead><tr><th>Date</th><th>Race point</th><th>Miles</th><th>Birds</th><th>Birds go up</th><th>Entry for each bird</th></tr></thead>
+<tbody>
+<tr data-birds="old"><td>Sat 10 April</td><td>Worksop</td><td>52</td><td>Old birds</td><td>10.00 am</td><td>60p</td></tr>
+<tr data-birds="old"><td>Sat 24 April</td><td>Newark</td><td>74</td><td>Old birds</td><td>9.30 am</td><td>60p</td></tr>
+<tr data-birds="old"><td>Sat 8 May</td><td>Peterborough</td><td>118</td><td>Old birds</td><td>9.00 am</td><td>80p</td></tr>
+<tr data-birds="old"><td>Sat 22 May</td><td>Huntingdon</td><td>139</td><td>Old birds</td><td>8.30 am</td><td>80p</td></tr>
+<tr data-birds="old"><td>Sat 5 June</td><td>Maidstone</td><td>214</td><td>Old birds</td><td>7.15 am</td><td>£1.10</td></tr>
+<tr data-birds="old"><td>Sat 19 June</td><td>Folkestone</td><td>243</td><td>Old birds</td><td>6.45 am</td><td>£1.10</td></tr>
+<tr data-birds="young"><td>Sat 17 July</td><td>Worksop</td><td>52</td><td>Young birds</td><td>10.00 am</td><td>50p</td></tr>
+<tr data-birds="young"><td>Sat 31 July</td><td>Newark</td><td>74</td><td>Young birds</td><td>9.30 am</td><td>50p</td></tr>
+<tr data-birds="Young"><td>Sat 14 August</td><td>Peterborough</td><td>118</td><td>Young birds</td><td>9.00 am</td><td>70p</td></tr>
+<tr data-birds="young"><td>Sat 28 August</td><td>Huntingdon</td><td>139</td><td>Young birds</td><td>8.30 am</td><td>70p</td></tr>
+</tbody>
+</table>
+<p id="count" role="status">Showing 10 races.</p>
+<p class="small">If there is fog at the race point we wait. If it has not lifted by 1 pm we race on the Sunday.</p>
+</div>
+
+<div class="box" id="speed">
+<h2>How Fast Did She Fly?</h2>
+<p>Pigeon racing is not about who is home first, it is about yards a minute. Put your figures in here.</p>
+<form id="speedform" novalidate>
+<div class="field"><label for="miles">Miles from race point to loft</label> <input type="number" id="miles" name="miles" min="0"></div>
+<div class="field"><label for="yards">and odd yards</label> <input type="number" id="yards" name="yards" min="0" value="0"></div>
+<div class="field"><label for="up">Birds went up at</label> <input type="time" id="up" name="up"></div>
+<div class="field"><label for="home">She was clocked in at</label> <input type="time" id="home" name="home"></div>
+<button type="submit">Work it out</button>
+</form>
+<div id="answer"></div>
+</div>
+
+<div class="box" id="prices">
+<h2>What It Costs</h2>
+<table>
+<thead><tr><th>What</th><th>Price</th></tr></thead>
+<tbody>
+<tr><td>Full member, one year</td><td>£34</td></tr>
+<tr><td>Under 16, one year</td><td>£6</td></tr>
+<tr><td>A place in the shared loft, each month</td><td>£9.50</td></tr>
+<tr><td>Leg rings, pack of ten</td><td>£3.20</td></tr>
+<tr><td>Corn, 20 kg sack from Brian</td><td>£14.75</td></tr>
+</tbody>
+</table>
+<p class="small">Lorry money is on top: 25p a bird, paid on Friday night in coins please.</p>
+</div>
+
+<div class="box" id="join">
+<h2>Come and Join Us</h2>
+<p>Fill this in and Brian, our secretary, will ring you. We need your name and email address, the rest is up to you.</p>
+<form id="joinform" novalidate>
+<div class="field"><label for="fullname">Your name</label> <input type="text" id="fullname" name="fullname" autocomplete="name"></div>
+<div class="field"><input type="email" id="email" name="email" placeholder="Email address" autocomplete="email"></div>
+<div class="field"><input type="tel" id="phone" name="phone" placeholder="Telephone" autocomplete="tel"></div>
+<div class="field"><label for="birds">How many birds do you keep?</label> <select id="birds" name="birds"><option>None yet</option><option>1 to 10</option><option>11 to 40</option><option>More than 40</option></select></div>
+<div class="field"><label for="message">Anything else</label> <textarea id="message" name="message" rows="4" cols="40"></textarea></div>
+<button type="submit">Send to Brian</button>
+</form>
+<div id="reply" role="status"></div>
+</div>
+
+<div class="box" id="hut">
+<h2>Find the Hut</h2>
+<p>The Pigeon Hut, behind 14 Tanyard Row, Thornley Bridge, TB4 9QX</p>
+<p>Telephone Brian Ackroyd: <a href="tel:01632960471">01632 960 417</a> (not during the snooze after dinner, 1 pm to 2 pm)</p>
+<p>Open Thursday 7 pm to 10 pm, and Friday 6 pm to 8.30 pm before a race.</p>
+<p class="small">The green door sticks. Push it at the bottom.</p>
+</div>
+</main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

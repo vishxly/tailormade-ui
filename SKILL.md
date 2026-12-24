@@ -14,7 +14,7 @@ description: >-
   bugs that change nothing people see.
 license: MIT
 metadata:
-  version: "0.13.0"
+  version: "0.13.1"
 ---
 
 # Tailormade UI
@@ -31,7 +31,7 @@ and offer the closest accessible version.
 |---|---|
 | Landing page, company, shop, local business, portfolio, one hero or section | `references/website.md` |
 | Dashboard, admin, queue, record, table, settings, any tool | `references/app.md` |
-| **A page that exists and should get better** ("polish", "fix", "improve") | `references/refine.md`: layout, words and behaviour stay |
+| **A page that exists and should get better** ("polish", "fix", "improve") | `references/refine.md`: everything stays in its place, the hidden faults are repaired, and it looks clearly better |
 | **"Make it like this link or picture"**, with their own content | `references/match.md`. Several names ("like Linear, Vercel") mean the level, not the layout: that is a new page |
 | One component, a form, checkout, login | `references/components.md` |
 | Chart or report | `references/charts.md` |

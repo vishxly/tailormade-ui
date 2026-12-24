@@ -1,0 +1,12 @@
+body { margin: 0; font: 14px Verdana, Arial, sans-serif; background: #d8d4c8; color: #000; }
+*:focus { outline: none; }
+.bar { background: #4a5a3a; color: #fff; padding: 6px 10px; }
+.bar h1 { font-size: 18px; margin: 0; display: inline; }
+.bar a { color: #ffe9a8; margin-left: 20px; }
+.box { background: #fff; border: 2px inset #999; padding: 8px; margin: 8px; }
+.small { font-size: 11px; color: #aaa; }
+h2 { font-size: 15px; margin: 0 0 6px; }
+button { font: 13px Verdana, Arial, sans-serif; background: #e4e0d4; border: 2px outset #bbb; padding: 4px 10px; min-height: 28px; }
+input, select { font: 13px Verdana, Arial, sans-serif; border: 2px inset #bbb; padding: 3px; min-height: 28px; box-sizing: border-box; }
+table { border-collapse: collapse; }
+td, th { border: 1px solid #999; padding: 4px 8px; text-align: left; }

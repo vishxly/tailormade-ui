@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Swarm desk</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<h1>Swarm desk</h1>
+<div class="dim">Wexley Beekeepers. Bee swarms reported by the public. F2 = new call.
+<a href="print.html">List for the honey room</a></div>
+
+<h2>New call</h2>
+<form id="form" class="newcall" novalidate autocomplete="off">
+<span>Place</span> <input id="place" class="f1">
+<span>Caller</span> <input id="caller" class="f2">
+<span>Phone</span><input id="phone" class="f3">
+<span>Height (m)</span>  <input id="height" class="f4">
+<span>Collector</span><select id="who" class="f5">
+<option>anyone</option><option>Marten</option><option>Odile</option><option>Priya</option><option>Tom Hale</option><option>Wanda</option>
+</select>
+<button class="add">Add call</button>
+</form>
+
+<h2>Calls</h2>
+<div class="find">Search <input id="search" class="f2"> Show <select id="show">
+<option value="">All</option><option value="0">Open</option><option value="1">On the way</option><option value="2">Collected</option>
+</select> <span id="count" class="dim"></span></div>
+
+<table id="list">
+<thead><tr>
+<th data-key="no">No.</th>
+<th data-key="at">Received</th>
+<th data-key="place">Place</th>
+<th data-key="caller">Caller</th>
+<th data-key="height">Height</th>
+<th data-key="state">St.</th>
+<th data-key="who">Collector</th>
+<th>Action</th>
+</tr></thead>
+<tbody id="rows"></tbody>
+</table>
+<script src="app.js"></script>
+</body>
+</html>

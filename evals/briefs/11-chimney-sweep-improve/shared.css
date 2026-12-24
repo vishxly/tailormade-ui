@@ -1,0 +1,48 @@
+/* Harker & Daughter - used by index.html and thanks.html */
+body { margin: 0; background: #f3dcb8; color: #2b2320; font: 16px/1.4 "Trebuchet MS", Verdana, sans-serif; }
+a { color: #8c2f1b; }
+a:focus, button:focus, input:focus, select:focus, textarea:focus { outline: none; }
+
+.top { background: #8c2f1b; color: #ffffff; padding: 10px; border-bottom: 5px double #f3dcb8; }
+.name { font-size: 26px; font-weight: bold; font-family: "Times New Roman", serif; }
+.top a { color: #ffffff; display: inline-block; padding: 8px 10px 8px 0; }
+
+main { max-width: 960px; margin: 0 auto; }
+.box { background: #fff8ec; border: 3px ridge #8c2f1b; margin: 8px; padding: 12px; }
+.title { font-size: 24px; font-weight: bold; font-family: "Times New Roman", serif; color: #8c2f1b; margin: 0 0 8px; }
+.small { font-size: 13px; color: #bfae98; }
+.pic { float: right; margin-left: 10px; }
+
+#prices { padding: 2px; margin-top: 3px; }
+#hours { padding: 20px 5px 2px 26px; margin-top: 22px; }
+#sum { padding: 4px 1px; margin-top: 2px; }
+#questions { padding: 1px 14px; margin-top: 15px; }
+#visit { padding: 9px 3px; margin-top: 0; }
+
+table { border-collapse: collapse; }
+th, td { border: 1px solid #8c2f1b; padding: 4px 6px; text-align: left; vertical-align: top; }
+.prices { width: 760px; }
+.prices th { background: #8c2f1b; color: #ffffff; }
+
+.days { list-style: none; margin: 0 0 10px; padding: 0; }
+.days li { display: inline-block; color: #ffffff; padding: 6px 10px; margin: 2px 0; }
+.green { background: #2e6b32; }
+.red { background: #a8241c; }
+
+fieldset { border: 1px solid #8c2f1b; margin: 0 0 8px; }
+.tick { display: block; padding: 9px 4px; }
+.step { font-size: 11px; line-height: 14px; height: 18px; padding: 0 3px; }
+select { font: inherit; height: 40px; max-width: 100%; }
+#total { font-size: 22px; font-weight: bold; }
+
+.q { font-weight: bold; color: #8c2f1b; text-decoration: underline; cursor: pointer; padding: 10px 0; }
+.a { display: none; padding-bottom: 8px; }
+.a.open { display: block; }
+
+input[type=text], input[type=tel], textarea { font: inherit; width: 320px; max-width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #6b5a4a; }
+.go { font: inherit; font-weight: bold; background: #8c2f1b; color: #ffffff; border: 3px outset #8c2f1b; padding: 9px 16px; cursor: pointer; }
+#answer { font-weight: bold; }
+
+.foot { background: #8c2f1b; color: #ffffff; padding: 10px; text-align: center; }
+.foot p { margin: 4px 0; }
+.foot a { color: #ffffff; display: inline-block; padding: 6px 0; }

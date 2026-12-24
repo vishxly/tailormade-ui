@@ -163,6 +163,40 @@ used 23, 25, 48 and 69. Six judges per site, each entrant first equally often, a
 - **It is dear.** Written text about three to four times that of a rival, everything read, mostly pictures, about ten times. The time was the same, the effort was not: this is not a comparison of equals.
 - One page per entrant and site. Two sites. AI judges.
 
+## Round eleven: improving a page that exists
+
+24 December 2026, version 0.13, normal mode. An outside agent wrote a working but clumsy page, 14 hidden faults and 10 things that must stay; another did the same for a website (`briefs/11-swarm-desk-improve/`,
+`briefs/11-chimney-sweep-improve/`: the pages, the request and the hidden lists). Each entrant improved a copy of both, once, in about nine minutes. A tester went through all 24 points, three judges per page compared pictures without names.
+
+| | Website, overall | faults repaired | Work tool, overall | faults repaired | Kept as it was, both |
+|---|---|---|---|---|---|
+| no skill | **8.2** | 13 of 14 | **7.7** | **10 of 14** | **20 of 20** |
+| ui-ux-pro-max | 7.7 | **14 of 14** | 7.4 | **10 of 14** | 19 of 20 |
+| **tailormade-ui** | 7.2 | 12 of 14 | 6.7 | 9 of 14 | **20 of 20** |
+
+- **Last on both pages, with all six judges.** The clearest loss of all rounds.
+- **The cause was our own guide.** `refine.md` said "Do not fix behaviour unasked", "Keep the density" and "Stop when it is good. Nobody asked for more." Our builders saw a price calculator that charges ten pounds too much and a
+  search that breaks on a bracket, reported both and left them in. They also changed the looks least: the smallest text, the plainest first screen.
+- Nobody repaired four faults of the work tool: a form that empties itself, impossible heights, delete without undo, focus lost after delete.
+- One build per page and entrant. Two pages. AI judges and testers.
+
+## Round twelve: the same test after the repair, with two new pages
+
+24 December 2026, version 0.13.1. `refine.md` was rewritten: use the page wrongly on purpose, repair what contradicts the page's own words or loses input, ask only where the owner must choose, and make it clearly better in the
+same places. It was frozen, and only then did we look at the two new pages (`briefs/12-pigeon-club-improve/`, `briefs/12-cheese-cellar-improve/`), whose authors chose the kinds of faults themselves. Everything else as in round eleven.
+
+| | Website, overall | Work tool, overall | Faults repaired, both | Kept as it was, both |
+|---|---|---|---|---|
+| **tailormade-ui** | **8.5** | **7.4** | 28 of 28 | 18 of 20 |
+| no skill | 7.5 | 7.3 | 28 of 28 | **20 of 20** |
+| ui-ux-pro-max | 7.5 | 6.7 | 28 of 28 | 19 of 20 |
+
+- **Website: first with all three judges, by about a point.** The opening shows the club's own bridge, hut and birds in its own red.
+- **Work tool: level with no skill,** first with two judges of three. It was the easiest to read on a phone, but it folded each shelf of six places into two rows, and people know those places by where they lie.
+- **Everybody repaired every fault.** These two lists were easier than those of round eleven, so the better number does not show that our guide finds more than the others.
+- The testers found one new fault in ours: a menu that stays at the top covered the field one was typing in. Both points were added to `refine.md` after the test and have not been tested.
+- One build per page and entrant. Two pages. AI judges and testers. Between rounds only our own skill was changed.
+
 ## Coverage: shadcn/ui, BoardUI, 21st.dev, Vibrant Design
 
 Not a judged round. On 22 December 2026 the parts these sites list were compared with ours. Missing and then built: AI chat, ten kinds of chart,
@@ -205,7 +239,7 @@ The tool now films how a page arrives, and the guide says to look at that first.
 
 ## Improving a page that exists
 
-Not judged. A fresh agent got a small, cheap-looking booking page, "polish it, do not move things", and a second page that shares its stylesheet. It kept every place, word and
+The first look at this kind of work; rounds eleven and twelve are the judged ones. Not judged. A fresh agent got a small, cheap-looking booking page, "polish it, do not move things", and a second page that shares its stylesheet. It kept every place, word and
 feature, left the shared page identical to the last pixel, made the list usable on a phone, and reported what mattered more than looks: each phone kept its own list. The skill had one
 line about this kind of work; it now has `refine.md`, and the checker knows 360 wide phones, both sides of a breakpoint, windows on phones, states told by colour alone, and what was there before.
 

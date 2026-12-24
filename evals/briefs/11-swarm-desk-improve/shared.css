@@ -1,0 +1,28 @@
+/* used by index.html and print.html */
+body { width: 1180px; margin: 6px; font: 11px Verdana, sans-serif; color: #3a3420; background: #fffdf0; }
+h1 { font-size: 17px; margin: 2px 0 1px; color: #7a5200; }
+h2 { font-size: 12px; margin: 9px 0 2px; color: #7a5200; }
+a { color: #7a5200; }
+.dim { color: #a9a284; }
+
+table { width: 100%; border-collapse: collapse; margin-top: 3px; }
+th { background: #daa520; color: #fff; text-align: left; padding: 1px 2px; font-size: 11px; }
+td { border: 1px solid #e6d9a8; padding: 1px 2px; white-space: nowrap; }
+
+/* desk */
+th[data-key] { cursor: pointer; }
+.newcall { background: #f6e9b8; border: 1px solid #c9a94a; padding: 2px 1px 4px 3px; }
+input, select { font: 11px Verdana, sans-serif; border: 1px solid #b9a566; background: #fff; }
+.f1 { width: 210px; height: 19px; }
+.f2 { width: 160px; height: 15px; }
+.f3 { width: 96px; height: 22px; margin-right: 9px; }
+.f4 { width: 34px; height: 15px; }
+.f5 { height: 24px; margin-right: 2px; }
+.add { font: bold 12px Arial, sans-serif; background: #ffcf40; border: 2px outset #e0b030; padding: 3px 9px; }
+input:focus, select:focus, button:focus, a:focus { outline: none; }
+.sq { display: inline-block; width: 11px; height: 11px; cursor: pointer; }
+.s0 { background: #d43a2f; }
+.s1 { background: #eb9a10; }
+.s2 { background: #3b9c3b; }
+.act { font: 9px Verdana, sans-serif; height: 14px; padding: 0 2px; margin: 0; border: 1px solid #b9a566; background: #f4f0dc; color: #3a3420; }
+.urgent { font-weight: bold; }

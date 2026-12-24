@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harker & Daughter, Chimney Sweeps in Nethermere</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<header class="top">
+  <div class="name">Harker &amp; Daughter, Chimney Sweeps</div>
+  <nav>
+    <a href="#prices">Prices</a>
+    <a href="#sum">Opening hours</a>
+    <a href="#sum">Work out your price</a>
+    <a href="#questions">Questions</a>
+    <a href="#visit">Ask for a visit</a>
+  </nav>
+</header>
+<main>
+<section class="box" id="opening">
+  <svg class="pic" viewBox="0 0 110 120" width="110" height="120" aria-hidden="true">
+    <rect width="110" height="120" fill="#f3dcb8"/>
+    <rect x="35" y="45" width="40" height="75" fill="#8c2f1b"/>
+    <rect x="29" y="36" width="52" height="11" fill="#5e1e10"/>
+    <path d="M55 36V10M38 12h34M42 5l26 14M42 19L68 5" stroke="#2b2320" stroke-width="4"/>
+  </svg>
+  <h3 class="title">Clean chimneys, warm houses</h3>
+  <p>My father Amos Harker swept his first chimney in 1968. Today I, Ruth, do the climbing and he does the talking. We sweep in Nethermere and up to 30 miles around it.</p>
+  <p>We put down sheets, we brush by hand, and we take the soot away with us. Ring us on <a href="tel:01632960417">01632 960 417</a>.</p>
+</section>
+
+<section class="box" id="prices">
+  <h4 class="title">What we do and what it costs</h4>
+  <table class="prices">
+    <tr><th scope="col">Work</th><th scope="col">Price</th><th scope="col">What you get</th></tr>
+    <tr><td>Open fireplace</td><td>£58 a chimney</td><td>Swept from the hearth to the pot, with a smoke test</td></tr>
+    <tr><td>Wood stove</td><td>£64 a chimney</td><td>Stove opened, baffle cleaned, flue swept, rope seal checked</td></tr>
+    <tr><td>Oil or gas flue</td><td>£52 a chimney</td><td>Flue swept and draught measured</td></tr>
+    <tr><td>Bird nest taken out</td><td>£35 a visit</td><td>Only from September to February, when no birds are nesting</td></tr>
+    <tr><td>Camera look up the flue</td><td>£45 a visit</td><td>You see the pictures at once and can keep them</td></tr>
+  </table>
+  <p>From the third chimney on, each chimney costs £10 less. Travel is free up to 10 miles, £15 from 11 to 20 miles and £30 from 21 to 30 miles.</p>
+  <p class="small">The certificate for your house insurance is included in every sweep.</p>
+</section>
+
+<section class="box" id="hours">
+  <h2 class="title">Opening hours</h2>
+  <table>
+    <tr><th scope="row">Monday to Thursday</th><td>7.30 to 17.00</td></tr>
+    <tr><th scope="row">Friday</th><td>7.30 to 14.00</td></tr>
+    <tr><th scope="row">Saturday</th><td>8.00 to 12.00, October to March only</td></tr>
+    <tr><th scope="row">Sunday</th><td>Closed</td></tr>
+  </table>
+  <p class="small">The telephone is answered until 19.00, mostly by Amos.</p>
+  <h6 class="title">Places at short notice</h6>
+  <p>On green days we can usually come within a week. Red days are usually booked a month ahead.</p>
+  <ul class="days">
+    <li class="green">Monday</li>
+    <li class="red">Tuesday</li>
+    <li class="green">Wednesday</li>
+    <li class="green">Thursday</li>
+    <li class="red">Friday</li>
+    <li class="red">Saturday</li>
+  </ul>
+</section>
+
+<section class="box" id="sum">
+  <h5 class="title">Work out your price</h5>
+  <fieldset>
+    <legend>What do you heat with?</legend>
+    <label class="tick"><input type="radio" name="kind" value="58" checked> Open fireplace</label>
+    <label class="tick"><input type="radio" name="kind" value="64"> Wood stove</label>
+    <label class="tick"><input type="radio" name="kind" value="52"> Oil or gas flue</label>
+  </fieldset>
+  <p>How many chimneys?
+    <button type="button" class="step" id="fewer">fewer</button>
+    <b id="count">1</b>
+    <button type="button" class="step" id="more">more</button>
+  </p>
+  <label class="tick"><input type="checkbox" id="nest"> Take out a bird nest</label>
+  <label class="tick"><input type="checkbox" id="camera"> Camera look up the flue</label>
+  <p><label for="miles">How far are you from Nethermere?</label>
+    <select id="miles">
+      <option value="0">Up to 10 miles</option>
+      <option value="15">11 to 20 miles</option>
+      <option value="30">21 to 30 miles</option>
+    </select>
+  </p>
+  <p id="total" role="status">Your price: £58</p>
+</section>
+
+<section class="box" id="questions">
+  <h2 class="title">Questions</h2>
+  <div class="q">How often must a chimney be swept?</div>
+  <div class="a">Once a year for oil and gas, twice a year if you burn wood every day in winter.</div>
+  <div class="q">Will there be soot on my carpet?</div>
+  <div class="a">No. We lay sheets from the door to the hearth and close the fireplace with a cloth before we brush.</div>
+  <div class="q">Must the fire be out?</div>
+  <div class="a">Yes, please let it go out the evening before. We cannot sweep a warm flue.</div>
+  <div class="q">How long does it take?</div>
+  <div class="a">About 45 minutes for one chimney. Allow 20 minutes more for a nest.</div>
+</section>
+
+<section class="box" id="visit">
+  <h1 class="title">Ask for a visit</h1>
+  <form id="ask" action="#visit" novalidate>
+    <p>Your name (we need this)<br><input type="text" name="name" autocomplete="name"></p>
+    <p>Your telephone number (we need this)<br><input type="tel" name="phone" autocomplete="tel"></p>
+    <p>Your village<br><input type="text" name="village"></p>
+    <p>Anything we should know<br><textarea name="message" rows="4"></textarea></p>
+    <button type="submit" class="go">Send my request</button>
+  </form>
+  <p id="answer" role="alert"></p>
+  <p class="small">We ring back the same evening, never later than 20.00.</p>
+</section>
+</main>
+<footer class="foot">
+  <p>Harker &amp; Daughter, 7 Tallow Lane, Nethermere NM4 2QD</p>
+  <p>Telephone 01632 960 417, sweeps@harker-daughter.example</p>
+  <p><a href="thanks.html">A word of thanks to our customers</a></p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheese cellar</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+#page { width: 1080px; }
+#tools { margin: 8px; }
+#msg { display: inline; margin-left: 16px; }
+#left { float: left; width: 736px; }
+#right { float: left; width: 310px; }
+#shelves td { width: 100px; height: 66px; padding: 0; vertical-align: top; }
+#shelves th { background: #eee; text-align: center; }
+.cell { width: 100px; height: 58px; padding: 4px; cursor: pointer; }
+.cell .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+.ok { background: #cfe8c9; }
+.due { background: #f3b9b0; }
+.found .name { background: #ff0; }
+.sel { box-shadow: inset 0 0 0 3px #223; }
+#wName { white-space: nowrap; overflow: hidden; }
+#wheel p { margin: 6px 0; }
+#log { height: 150px; overflow: auto; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="bar"><h1>Cheese cellar</h1><a href="rules.html">House rules</a></div>
+<div id="page">
+  <div id="tools">
+    <b id="day"></b> <button id="next">Next day</button>
+    &nbsp; <label for="find">Find</label> <input id="find" size="16">
+    <p id="msg"></p>
+  </div>
+  <div id="left">
+    <div class="box">
+      <p id="sums" style="margin:0 0 6px"></p>
+      <table id="shelves"></table>
+    </div>
+    <div class="box"><h2>Cellar book</h2><div id="log"></div></div>
+  </div>
+  <div id="right">
+    <div class="box">
+      <div id="empty">Click a wheel.</div>
+      <div id="wheel" hidden>
+        <h2 id="wName"></h2>
+        <p id="wFacts"></p>
+        <p id="wTurned"></p>
+        <p id="wWashed"></p>
+        <p><button id="turn">Turn</button> <button id="wash">Wash</button></p>
+        <p><b>Weight</b> <span id="wWeight"></span><br>
+          <input id="weight" size="8"> <button id="saveWeight">Save weight</button></p>
+        <p><b>Note</b><br><input id="note" size="20"> <button id="saveNote">Save note</button></p>
+        <p><label for="to">Place</label> <select id="to"></select> <button id="move">Move</button></p>
+        <p><button id="out">Take out</button></p>
+        <p class="small">Keys: T = Turn, W = Wash</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

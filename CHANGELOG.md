@@ -2,6 +2,11 @@
 
 The number is in `SKILL.md` under `metadata`. First digit: parts or commands work differently and old pages need changes. Second: something new. Third: repairs.
 
+## 0.13.1, 24 December 2026
+
+In a blind test of improving existing pages we came last, because `references/refine.md` held back too much (`evals/results.md`, rounds eleven and twelve). It is rewritten: a list of ways to use a page wrongly, a clear line between
+repair, ask and leave, and a visible step up in looks without moving anything. In the same test with two new pages it came first on the website and level with the best on the work tool.
+
 ## 0.13.0, 24 December 2026
 
 Six blind rounds in two days against seven other skills and a builder with no skill at all (`evals/results.md`). The hardest finding: detailed rules for a page made an able model worse, not better.

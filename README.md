@@ -36,7 +36,8 @@ And the other half, screens people work in all day:
 - **Complete examples:** eight websites, eight screens of one app that share a single theme file, and two galleries of parts. All pass the check.
 - **Little to read.** One short list for websites, one for work screens; the rest only when a question comes up. No hooks, no background tasks.
 
-In our last blind test the pages made in studio mode passed all 20 hidden tasks (18 for the best rival, 16 without a skill) and were level with them in looks. All tests, with our losses and
+In our last blind test of new pages, those made in studio mode passed all 20 hidden tasks (18 for the best rival, 16 without a skill) and were level with them in looks. Improving existing pages, we first came last; after
+rewriting that guide we came first on a website and level with the best on a work tool. All tests, with our losses and
 their limits, are in [`evals/results.md`](evals/results.md).
 
 ## Install
@@ -129,7 +130,7 @@ need real pictures. Results vary with the model and the brief.
 | `references/app-parts.md` | Tables, dashboards, queues, settings: open for one question |
 | `references/app-kit.md` | The working app parts and the check |
 | `references/charts.md` | Which chart answers which question |
-| `references/refine.md` | Improving a page that people already use, without moving anything |
+| `references/refine.md` | Improving a page that people already use: nothing moves, hidden faults are found and repaired, and it looks clearly better |
 | `references/match.md` | Matching a link or screenshot with your own content, and what must stay out |
 | `references/chat.md` | Chat with an assistant that people can trust and stop |
 | `references/components.md` | Buttons and inputs up to Kanban, calendar, Gantt and AI chat |
