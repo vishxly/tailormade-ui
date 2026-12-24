@@ -747,6 +747,81 @@ h1 i {
 .half h2 {
   font-size: 30px;
 }
+/* The test: three tapes, pulled out as far as each one came. One unit of the tape is one task */
+.tapes {
+  display: grid;
+  gap: 14px;
+  margin-top: 40px;
+  padding: 40px;
+  border-radius: 24px;
+  background: #fff;
+}
+.tapes li {
+  display: grid;
+  grid-template-columns: 160px minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  text-align: left;
+}
+.tapes li > span:first-child {
+  color: var(--grey);
+  line-height: 1.25;
+}
+.tapes b {
+  display: block;
+  color: var(--ink);
+  font-weight: 650;
+}
+.pull {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  width: calc(var(--n) * 5%);
+  height: 58px;
+  padding: 0 22px 7px 12px;
+  border-right: 8px solid var(--ink);
+  border-radius: 5px;
+  background:
+    repeating-linear-gradient(90deg, #2b2408 0 1.5px, transparent 1.5px calc(100% / var(--n))) 0 0 / 100% 15px no-repeat,
+    linear-gradient(#ffdf70, var(--tape) 30%, #e7b425);
+  font-size: 19px;
+  white-space: nowrap;
+}
+.pull strong {
+  font-weight: 700;
+}
+.tapes li:not(:first-child) .pull {
+  background:
+    repeating-linear-gradient(90deg, #6d7772 0 1.5px, transparent 1.5px calc(100% / var(--n))) 0 0 / 100% 15px no-repeat,
+    #dde3dc;
+  border-right-color: #6d7772;
+}
+.two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+  padding: 40px 40px 24px;
+  text-align: left;
+}
+.two h3 {
+  margin: 0 0 8px;
+  font-size: 21px;
+}
+.two p {
+  color: var(--grey);
+  text-wrap: pretty;
+}
+.two .words {
+  margin-top: 16px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: #fff;
+  color: var(--ink);
+}
+.two .pill {
+  margin-top: 14px;
+}
+
 .keys {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1260,6 +1335,28 @@ details code,
   .three,
   .faq {
     grid-template-columns: 1fr;
+  }
+  .tapes {
+    margin-top: 28px;
+    padding: 22px 16px;
+    gap: 18px;
+  }
+  .tapes li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  .tapes b {
+    display: inline;
+  }
+  .pull {
+    height: 52px;
+    padding-right: 14px;
+    font-size: 17px;
+  }
+  .two {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding: 28px 8px 16px;
   }
   .half {
     padding-bottom: 28px;
