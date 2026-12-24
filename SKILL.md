@@ -14,189 +14,94 @@ description: >-
   bugs that change nothing people see.
 license: MIT
 metadata:
-  version: "0.12.0"
+  version: "0.13.0"
 ---
 
 # Tailormade UI
 
-Make interfaces that look made for this product and work for the person using them. A landing page
-and an admin table need opposite treatment, so first decide what kind of screen this is, then apply
-the rules for that kind.
+Make interfaces that look made for this one customer and work for the person using them. You already design well: this skill does not
+tell you how things should look. It shows what decides, what is usually missed, and how to make a good screen better. **Read little, build early, look often.**
 
-## 1. Read the situation
+The user's words come first, then the project's own design system, then this skill. Only accessibility is above taste: if they conflict, say so
+and offer the closest accessible version.
 
-Settle these from the request and the code. Ask only if a wrong guess would waste the work.
+## 1. What is it? Read that one file
 
-- **Who uses it, to do what, where?** A warehouse worker on a phone and an analyst on two monitors
-  need different screens.
-- **New, refine, redesign or match?**
-  - *Refine* (polish, fix, improve): keep layout, navigation, copy and behaviour. Change details only. Read `references/refine.md` first: its
-    rules win over the guides for new pages.
-  - *Redesign*: keep the content, features and facts. The look is open.
-  - *New inside an existing product*: it should look as if it was always there.
-  - *Match*: they point at one page, section or screenshot and want that, with their own content. Read `references/match.md` and
-    leave your own ideas out. One link with "like this" means match. Names of brands or several links ("like Linear") mean the level, not the layout:
-    that is *new*. Say in a line which one you took.
-- **What already exists?** Find the theme or tokens file, the shared components, and one good nearby
-  screen. Reuse them. A second button style or a new grey does more harm than a plain screen.
+| The job | Read |
+|---|---|
+| Landing page, company, shop, local business, portfolio, one hero or section | `references/website.md` |
+| Dashboard, admin, queue, record, table, settings, any tool | `references/app.md` |
+| **A page that exists and should get better** ("polish", "fix", "improve") | `references/refine.md`: layout, words and behaviour stay |
+| **"Make it like this link or picture"**, with their own content | `references/match.md`. Several names ("like Linear, Vercel") mean the level, not the layout: that is a new page |
+| One component, a form, checkout, login | `references/components.md` |
+| Chart or report | `references/charts.md` |
+| AI chat, assistant, copilot | `references/chat.md` |
+| Phone app, React Native | `references/mobile.md` |
+| **"Studio mode", "as good as it gets"**, a page that really matters | `references/studio.md`: three versions, a blind choice, repairs until outsiders find nothing |
 
-The user's brief, then the project's design system, win over every rule here, except accessibility:
-if those conflict, say so and offer the closest accessible version.
+A product's landing page is a website, even when the product is a dashboard. Inside an existing product find its theme file, its shared components and one good
+nearby screen first, and use them: a second button style does more harm than a plain screen. Read `DESIGN.md` if there is one.
 
-## 2. Pick the screen type and read its file
+## 2. Say the direction, then build
 
-| Screen | Success means | Read |
-|---|---|---|
-| Landing, marketing, company, shop, portfolio, pricing | Visitor understands, trusts, acts | `references/website.md` |
-| A page that exists and should get better | People find everything where it was, and read it easily | `references/refine.md` |
-| This link or screenshot, with my content | It is the same interface, and only the content is new | `references/match.md` |
-| Only a hero, or one section of a page | It stops people and says what this is | The short route below |
-| Dashboard, admin, SaaS app, table, editor, settings | User finishes a task quickly | `references/app.md`, then `references/app-kit.md` |
-| One component, a form, checkout, login, onboarding | Every state works | `references/components.md` |
-| Chart, report, analytics | One question is answered at a glance | `references/charts.md` |
-| AI assistant, chat, copilot | People can trust it and stop it | `references/chat.md` |
-| Phone app, React Native, phone layout of a site | Works one-handed, anywhere | `references/mobile.md` |
-| Docs, article, help, blog | Reader finds it and understands | Section 3 here is enough |
+Decide in a few lines who it is for, what they came to do, what is seen first, and the mood that was asked for. Then build the whole page the way you think best, look at it, and spend at
+least a third of the time on the second look.
 
-**Only a hero or one section:** `idea.md`, "First screen" in `website.md`, then one finish: `clean.md` for calm, `showpiece.md` for spectacle.
-Build it, look at it, fix it. Open `foundations.md` for colours if there is no theme yet, and `motion.md` only if something moves. That is all of it.
+**What holds everywhere**
 
-Read only what the task needs; a signup page may need two files. For a full app, start with `idea.md`, `app.md` and `app-kit.md`, decide the design,
-and open the others when you reach that part (`charts.md` at the first chart, `motion.md` and `details.md` once it works).
+1. **One thing leads.** Give it the size and the space, and quieten the rest. If everything shouts, nothing is heard.
+2. **Take away before you add.** Space groups first, then a ground, then a line; a box only round a separate object.
+3. **Few values:** one spacing scale, one radius family, one accent, two or three weights.
+4. **Colour has a job.** Accent for actions, status colours for status, never colour alone. 4.5:1 for text, 3:1 for large text, borders of fields and icons.
+5. **One idea, understood at once,** taken from the subject. It may carry a fact or a state. If it needs a caption or a legend, it does not lead; if it only looks nice, drop it.
+6. **True content.** Real names and numbers from the brief. Never invent reviews, customers, figures, or promises such as a reply time.
+7. **Plain words.** Buttons say what happens. Errors say what is wrong and how to repair it. Cut each sentence the page works without.
+8. **Familiar controls.** Be original in type, picture and composition, never in how a menu or date field works.
+9. **Every state:** empty, nothing found, wrong input, very long words, many items; loading and failing where something loads.
+10. **Keyboard and phone are part of the job.** Focus is visible wherever it is sent. The phone gets its own layout, not a squeezed one.
 
-**For any new look, website or app, read `references/idea.md` first.** It is short and decides most of the result: how
-to find one idea in the subject that carries a real fact, and how far to take it.
+**Signs that nobody decided,** fine as a choice, weak as a habit: purple to blue gradients, glass and glow; cream with a serif and terracotta; near-black with one neon;
+centred hero, two buttons, three equal cards; a small capital label above every heading; numbered sections that are no sequence; a stripe on card edges; emoji as icons;
+a row of big numbers; everything fading up. Test: put a competitor's name on it. If it still fits, it is not finished.
 
-For a new look or any theme work also read `references/foundations.md` (colour, type, spacing, density, depth, dark mode). `scripts/palette.mjs`
-turns one brand colour into a full light and dark set with safe contrast.
+## 3. Open these only when the question comes up
 
-Almost every build also needs these:
+| Question | File |
+|---|---|
+| No idea comes, or it is only decoration | `idea.md` |
+| Colours, type, spacing, dark mode from nothing | `foundations.md`; `scripts/palette.mjs "#b4532a"` makes a safe light and dark set |
+| One part of a website: prices, booking, sections, kinds of site | `website-parts.md` |
+| One part of a tool: tables, dashboards, queues, settings | `app-parts.md` |
+| Tested parts: table, board, calendar, Gantt, charts, chat, command menu, side panel | `app-kit.md` |
+| It works but looks busy | `quiet.md` |
+| It looks nearly right | `details.md` |
+| Something moves, is dragged or held | `motion.md`, `feel.md`; code in `assets/micro.*` |
+| Data loads, fails, goes stale, is offline | `states.md` |
+| Errors, consent, prices, cancelling | `words.md` |
+| Before writing script for windows, menus, themes, scrolling | `platform.md` |
+| "Clean like Linear, Vercel, Stripe, Aceternity" for a software page | `clean.md` |
+| "Wow, like Huly or Resend", a launch | `showpiece.md`, `render.md` |
+| Moving cards, sticky story, globe, dock; Aceternity, Magic UI, React Bits by name | `pieces.md` |
+| shadcn/ui, Radix, Sonner and other libraries | `libraries.md` |
 
-- `references/motion.md` when adding or changing anything interactive: micro-interactions from a tick
-  to a page change, with timing. Working code is in `assets/micro.css` and `assets/micro.js`.
-- `references/quiet.md` for every app or work screen, once it works: what to take away, what to show only on demand, how few colours,
-  boxes and words are enough, thin scrollbars. This is what separates a clean screen from a complete one.
-- `references/states.md` whenever data is loaded, saved or missing: what the screen shows when it is not full, and what happens when things fail.
-- `references/details.md` for the last pass: the optical, text and behaviour details people feel but
-  cannot name.
+All in `references/`. Use the stack that is there. Do not add a library, font or icon set to an existing project without asking.
 
-And when they apply:
+## 4. Look, then check, then look again
 
-- `references/platform.md` before writing script or CSS for windows, menus, themes, scrolling, type or phone screens: what the browser already does.
-- `references/words.md` when you write or review texts, errors and questions, and for anything about money, consent or cancelling.
-- `references/feel.md` when something is dragged, swiped, held or toggled quickly, when a page jumps while it loads, or when asked to review motion.
-- `references/clean.md` for a software or developer product page that should look clean, precise and modern ("like Linear,
-  Vercel, Stripe, Aceternity"). Surfaces and buttons in `assets/clean.css`.
-- `references/pieces.md` when a page needs movement or a special part (moving cards, turning words, a sticky story, a dock, a
-  globe, a drifting background), or the user names Aceternity UI, Magic UI or React Bits. Tested code in `assets/pieces.*` and
-  `assets/scenes.js`; all of it on `examples/pieces.html`.
-- `references/render.md` for a landing page, launch or product that should stop people: one picture with real light (a landscape, a product, glass, a
-  planet), drawn by code with `scripts/render.mjs`. For such pages choose this picture first; it decides most of the result.
-- `references/showpiece.md` for a launch, brand or product page that should impress ("like Huly, Resend,
-  Vercel", "wow", "award-winning"), or a tactile control. Code in `assets/showpiece.css` and `assets/stage.js`.
-- `references/libraries.md` when choosing, installing or restyling components (shadcn/ui, Radix, Sonner,
-  Untitled UI, React Bits), or building a component set.
+- **Open the real page** at 1440 and 390 wide, both themes if there are two. Code that looks right often is not.
+- **Look at the pictures as if someone else had made it.** What do I see in one second, and is it the right thing? At a quarter of the size, what leads? What repeats, what is
+  left over, what looks like a toy or a template? Write down the three weakest things and repair them. Do it again. Three rounds are enough.
+- **Run the check** and repair every FAIL at its cause: `node <skill>/scripts/app-check.mjs <page or address>`, for websites with `--site`. A pass means that nothing is broken, not that it is good.
+  If it cannot run, say so.
+- **Use it:** the main job once by mouse and once by keyboard, a mistake and its undo, an 80-letter word, zero items, reduced motion.
+- **Report** in a few lines: the idea, what to replace (pictures, missing facts), what you did not test.
 
-A product's landing page is a website, even when the product is a dashboard.
+## 5. Also
 
-When the user names sites they like, open them and note what makes each work: type size and tightness,
-space, number of colours, the one memorable thing. Bring the principle over, not the layout or artwork, unless they asked for a match (section 1).
-
-## 3. Principles for every screen
-
-1. **One clear priority.** Decide what must be seen first, second and third. Give the first the size,
-   contrast or space, and quieten everything else. If all things shout, nothing is heard. If nothing does, the
-   screen is tidy and useless: quiet is for the rest, so that one thing can be loud.
-2. **Quiet structure.** Group with space first, then a background shift, then a thin line. Put a box
-   around something only when it is a separate object. Boxes inside boxes are noise.
-3. **Few values, used consistently.** One spacing scale, one radius family, one accent, two or three
-   text weights. Consistency is most of what people call "premium".
-4. **Colour has a job.** The accent marks actions and selection; status colours mark status. Never
-   rely on colour alone; add text or an icon.
-5. **Real content.** Use the product's real names, numbers and tasks. Never invent customers,
-   testimonials, statistics or awards; mark a needed gap as a clear placeholder and tell the user.
-6. **Say it plainly.** Buttons name the action ("Save changes", not "Submit"). Errors say what
-   happened and how to fix it. Cut any sentence the screen works without.
-7. **Design all states.** Loading, empty, error, partial, very long text, many items, no permission.
-   The happy path alone is half a design.
-8. **Familiar controls, distinctive look.** Spend originality on type, colour, imagery and
-   composition, not on how a menu or a date field behaves.
-
-## 4. Avoid the generic look
-
-These are what a model produces when nobody decides. Each is fine as a deliberate choice for this
-product, and weak as a default:
-
-- Purple-to-blue gradients, gradient text, glowing blobs, glass panels
-- Inter or the system font on a new brand site, chosen by not choosing
-- Cream background, serif headline and terracotta accent, the newer default
-- Near-black page with one neon accent
-- Centred hero, two buttons, then three equal icon cards
-- A small uppercase label above every heading; numbered sections that are not a sequence
-- Every item in a rounded, shadowed card; a coloured stripe down one card edge
-- Emoji as icons; a row of big invented statistics
-- Everything fading up on scroll
-
-Test: swap in a competitor's name. If the page still fits, it is not yet designed for this product.
-
-## 5. Work in this order
-
-1. **Direction, in 3 to 6 lines before code:** screen type, the user's main task, what is seen first,
-   layout idea, colour and type, and the idea from `idea.md` with the fact it carries. For a small fix, skip this step.
-2. **Structure** in semantic HTML or native components, real content, no styling tricks.
-3. **Style** with the project's tokens, or define a small set first (`foundations.md`).
-4. **States and behaviour:** hover, focus, active, disabled, loading, empty, error, keyboard. Then
-   motion (`motion.md`): list the moments that need feedback, build those, leave the rest still.
-5. **Responsive:** rethink the layout at phone width rather than only stacking it.
-6. **Take-away pass** (`quiet.md`) on work screens, then the **detail pass** with `details.md`.
-7. **Look at it** (section 6).
-
-Use the stack and libraries already there. Do not add a UI library, font or icon set to an existing
-project without asking.
-
-## 6. Check before saying it is done
-
-Open the real screen; code that looks right often is not.
-
-- Take screenshots at about 1440 and 390 wide, plus 768 for layouts with columns, and in both themes
-  if there are two. Keep the browser visible, because hidden pages pause animation. Look at them as a
-  critic: what draws the eye first, and is it the right thing?
-- **App screens:** run `node <skill>/scripts/app-check.mjs <url or page>` and fix every FAIL before saying
-  it is done (`app-kit.md` explains it). It covers sizes, themes, long text, text over text, mouse-only controls,
-  keyboard focus, windows and menus, and the loading, empty and error states. If it cannot run, say so.
-- **Other pages:** run `scripts/check.js` in the page (paste its contents into the browser's JavaScript tool or
-  console), or, better, `node <skill>/scripts/app-check.mjs <page> --site`. It reports low contrast, small targets, missing names and labels, mouse-only
-  controls, text over text, sideways overflow, heading problems, and signs of the generic look (section 4) as
-  questions for you. Let transitions finish first. It cannot judge beauty, hover states or text over images; check those by eye.
-- Use every control: press, open, close, undo, click quickly. Try it with reduced motion on.
-- Go through the main task with the keyboard only. Focus must always be visible.
-- Try a very long name, zero items and a failed request.
-
-**Then judge it as if someone else made it.** A passing check only means nothing is broken. Look at the screenshots
-again, write down the three weakest things, fix them, and do it once more. Ask:
-
-- At a quarter of the size, what comes first? Is it what this person needs first?
-- How many buttons are filled? Each should be something to do now, and the row should show why.
-- How many colours, boxes and repeated words are there without touching anything? Compare with the limits in `quiet.md`.
-- How many texts end in "…"? A name, time, phone number or status never should.
-- Does the same fact look the same in every place it appears?
-- After an action, does the change show where the person is looking?
-- Do the empty and error screens still look like this product, with its header and navigation?
-- With the name covered, could this belong to anyone else?
-
-If you could not run the screen, say so plainly.
-
-**What the user corrects is worth keeping.** When they change or reject a design decision, offer to write it down as one strict line with its reason in the project's
-`DESIGN.md` (value, token or component, no "prefer"), and to name that file in their `CLAUDE.md` or `AGENTS.md`. Write only what they said; if a script can check it, propose the
-check instead. Read `DESIGN.md` before you start, if there is one.
-
-**When the direction is open**, build two or three really different versions of the deciding part on one page, with a switch, and let them choose. Different means another
-layout or idea, not another colour. Delete the page afterwards.
-
-## 7. When asked to review
-
-Look at the screen before reading code. Report the few problems that matter most, worst first: what
-is wrong, who it hurts, the exact change. Separate real problems (blocks a task, fails accessibility)
-from taste. Say what already works, so it is not "fixed" away. Edit only if asked to.
+- **Asked to review?** Look at the screen before the code. The few problems that matter, worst first: what, whom it hurts, the exact change. Keep faults apart from taste, and say
+  what already works. Edit only if asked to.
+- **Direction open?** Build two or three really different versions of the deciding part on one page with a switch, let them choose, delete it afterwards. Is it the main page or a launch, offer studio mode once.
+- **What the user corrects is worth keeping.** Offer to write it as one strict line with its reason in the project's `DESIGN.md`, and to name that file in `CLAUDE.md` or `AGENTS.md`.
+- **They name sites they like?** Open them, note what makes each work, and bring the principle over, not the layout or artwork.
 
 Where these rules come from: `references/sources.md`.

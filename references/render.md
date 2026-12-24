@@ -1,6 +1,7 @@
 # Pictures with real light, drawn by code
 
-For a landing page, a launch or a product that should stop people. One rendered picture does more than ten clever details: visitors decide in a second. Work screens do not need it.
+For what no camera can take: a product that is only an idea, light, glass, a planet, a mood in one colour. **If a camera could take it, use a photograph** (`scripts/photos.mjs`). In a blind test a
+farm drawn this way, with animals, trees and grass, was called a toy by all three judges and lost to pages with one good photograph. Work screens do not need it.
 Worked examples, each a scene of 20 to 60 lines: `examples/showcase/scenes/` (a speaker, a bicycle wheel, a glowing gear, clay tiles, doors at night, panes of glass, a lake, the planet), and
 the cloth hills in `site/source/hills.html`.
 
@@ -8,7 +9,8 @@ the cloth hills in `site/source/hills.html`.
 node <skill>/scripts/render.mjs scene.glsl --out hero.webp --size 2400x1500 --samples 64
 ```
 
-It needs Chrome, Edge or Chromium and a few seconds on a normal graphics chip. The scene file defines `vec4 shade(vec2 p, vec2 size, inout uint seed)`: linear light and alpha for one point of the picture.
+It needs Chrome, Edge or Chromium. Simple scenes take seconds, large ones with bouncing light up to a few minutes. Render one at a time: several at once slow each other down. It measures the grain that is left and
+evens it out, so 120 to 200 samples are enough where 400 were needed; when it says that the grain is much, use more. The scene file defines `vec4 shade(vec2 p, vec2 size, inout uint seed)`: linear light and alpha for one point of the picture.
 
 ## 1. Choose the picture
 
@@ -27,15 +29,15 @@ of (`look`) and where the light comes from (`env`): `kerbside.glsl` and `handove
 | Picture | How | Samples |
 |---|---|---|
 | Landscape in layers: hills, lake, mist | Ridges from noise, each paler with distance, a water line that mirrors them with ripples | 8 to 16 |
-| Ground you look over: fields, dunes, cloth | March a ray over a height field, low sun from the side, a soft edge light | 9 to 16 |
-| Product in a studio | Distance functions and path tracing: a curved wall, one large soft light at the upper left, a weaker one on the other side, up to 6 bounces | 300 to 400 |
-| Glass | The same, with refraction and colour by thickness (`exp(-(1. - tint) * length)`), up to 34 bounces | 300 to 400 |
+| Ground you look over: dunes, cloth | March a ray over a height field, low sun from the side, a soft edge light. Black holes mean the steps are too long: take a fifth | 9 to 16 |
+| Product in a studio, model of a room or a building | Distance functions and path tracing: a curved wall, one large soft light at the upper left, a weaker one on the other side, up to 6 bounces | 120 to 200 |
+| Glass | The same, with refraction and colour by thickness (`exp(-(1. - tint) * length)`), up to 34 bounces | 200 to 400 |
 | Planet, lights, streams | Direct drawing: a bright thin core, a wide faint glow | 8 to 16 |
 
 - **Light makes it look real, not detail.** Sun or lamp low and from the side; shadows with some of the wall's colour in them; one bright edge. Dark parts really dark.
 - Round every edge a little: sharp ones look like a computer. Give one surface a fine structure (knit, weave, grain).
 - **Look early.** 1200 x 750 with few samples takes two seconds. Fix the camera, then the light, then the colours, then render large. Three rounds are normal; the first is always too bright.
-- Grain left over: more samples, or a light clean-up with `ffmpeg -vf nlmeans=s=2`. It also makes the file a third of the size. Aim under 300 KB.
+- Aim under 300 KB. Small lamps leave the most grain: make them larger, or add samples.
 
 ## 3. Use it
 

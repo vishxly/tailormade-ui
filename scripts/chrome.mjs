@@ -20,7 +20,7 @@ const PLACES = [
   '/snap/bin/chromium',
 ];
 
-// Returns { send(method, params, most), on(event, handler), run(expression), quit() } for one tab, in a profile that is thrown away afterwards
+// Returns { send(method, params, most), on(event, handler), run(expression, most), quit() } for one tab, in a profile that is thrown away afterwards
 export async function openBrowser(name = 'page-check') {
   if (process.env.CHROME_PATH && !fs.existsSync(process.env.CHROME_PATH))
     throw new Error(`CHROME_PATH points to ${process.env.CHROME_PATH}, which is not there.`);
@@ -40,6 +40,25 @@ export async function openBrowser(name = 'page-check') {
     ],
     { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] },
   );
+  // If this script is killed, nobody would close the browser: a small helper waits for that, closes it and removes the profile
+  if (app.pid)
+    spawn(
+      process.execPath,
+      [
+        '-e',
+        `const [me, it, dir] = process.argv.slice(1), alive = p => { try { process.kill(+p, 0); return true; } catch { return false; } };
+        const t = setInterval(() => {
+          if (alive(me)) return alive(it) || process.exit(); // still at work, or closed as it should be
+          clearInterval(t);
+          process.platform === 'win32' ? require('child_process').spawnSync('taskkill', ['/pid', it, '/t', '/f'], { windowsHide: true }) : process.kill(+it);
+          setTimeout(() => { try { require('fs').rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 300 }); } catch {} process.exit(); }, 1000);
+        }, 2000);`,
+        String(process.pid),
+        String(app.pid),
+        profile,
+      ],
+      { detached: true, stdio: 'ignore', windowsHide: true },
+    ).unref();
   const open = new Map(),
     events = new Map(),
     gone = new Promise(r => app.once('exit', r));
@@ -83,8 +102,8 @@ export async function openBrowser(name = 'page-check') {
       open.set(id, [late, yes, no]);
       app.stdio[3].write(JSON.stringify({ id, method, params, ...(session ? { sessionId: session } : {}) }) + '\0');
     });
-  const run = async expression => {
-    const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  const run = async (expression, most) => {
+    const r = await send('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true }, most);
     if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
     return r.result.value;
   };

@@ -1,0 +1,7 @@
+Can you make a one page website for Auntie Knows, an online tool my brother and I built. You put your old family photos on it, send one link to your relatives, and they click on a face and write who it is, so the names don't get lost. It's mostly for people in their 40s to 60s who just got a box of photos or an album from a parent, and the relatives who help are often over 70, so they don't need an account or an app, the link just opens in the browser. It's free for the first 40 photos, after that £18 a year for as many as you like, and you can download everything with the names at any time, even if you stop paying. The photos are private, only people who have your link can see them and we don't use them for anything else. What I want is that visitors start a free album, they only need to give their email and a name for the album. Clean, modern and warm please, easy to understand, and not the same startup page everyone has.
+
+## Rules for every builder
+- Plain HTML, CSS and JavaScript that opens from a simple web server, starting at `index.html`. No build step and no package installs.
+- Fonts and photographs may be linked from free public services by address, or be files that came with your guide. Do not download anything.
+- It must work at 1440 wide and at 390 wide. Light and dark are both welcome but only one is required.
+- No lorem ipsum and no dead controls on the main path.

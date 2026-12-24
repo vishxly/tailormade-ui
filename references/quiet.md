@@ -14,7 +14,7 @@ Take a screenshot and count what is visible without touching anything.
 | On one screen | Limit |
 |---|---|
 | Filled buttons | 1. In a work queue, only the rows that can be done now |
-| Controls with a border or a ground of their own | The search field, the writing field, the filled button. All other actions are plain words or icons that get a ground on hover. A field that has only a ground needs its icon and words at 4.5:1, or a line at 3:1 |
+| Controls with a border or a ground of their own | The search field, the writing field, the filled button; in a work queue also the one button of each row. All other actions are plain words or icons that get a ground on hover. A field that has only a ground needs its icon and words at 4.5:1, or a line at 3:1 |
 | Marks for what is chosen | 1 kind: a darker word in filters and tabs, a ground in lists. Not a pill, a line and a colour together |
 | Colours besides grey | 1 for links, mentions and "new", plus those that report a status. Nothing else |
 | Text sizes | 3: title, text, small. Two neighbours that differ by 1px are one size |
@@ -60,7 +60,7 @@ Ask of each control: *would people miss it if it only appeared when they point a
 ## 5. Scrollbars
 
 Windows and many mice draw a grey bar 15 to 17px wide with arrows, beside every list. You will not see it on a Mac, on a phone or
-in most automatic screenshots. The first lines of `assets/micro.css` make it a thin rounded bar with no track; use them in every
+in most automatic screenshots. The scrollbar part of `assets/micro.css` makes it a thin rounded bar with no track; use them in every
 project. Only two things on a screen scroll at the most, and nothing scrolls inside something that scrolls.
 
 ## 6. When it gets narrow

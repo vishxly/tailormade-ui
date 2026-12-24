@@ -18,9 +18,9 @@
   --danger: light-dark(#b3261e, #ff9e94);
   --danger-bg: light-dark(#fdecea, #3b1f1c);
   --c1: light-dark(#1d5fa8, #4f95e0);
-  --c2: light-dark(#d9762b, #d9772f);
+  --c2: light-dark(#d2701f, #d9772f);
   --c3: light-dark(#b04a8f, #cc6bab);
-  --c4: light-dark(#b8920a, #b89a20);
+  --c4: light-dark(#ab8607, #b89a20);
   --c5: light-dark(#23896b, #1f9a8a); /* chart series, in this order: checked for colour-blind readers */
   --soft: color-mix(in oklab, var(--text) 7%, var(--surface));
   --faint: color-mix(in oklab, var(--text) 3.5%, var(--surface)); /* follow the theme by themselves */
@@ -1338,6 +1338,7 @@ fieldset.a-field {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 4px 12px;
+  overflow-wrap: anywhere;
 }
 .a-bars b {
   font-weight: 500;

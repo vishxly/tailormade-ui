@@ -100,6 +100,7 @@ export function tags(
       box.draw('');
       show(true);
     } else if (
+      !e.isComposing &&
       (e.key === 'Enter' || e.key === ',') &&
       free &&
       input.value.trim() &&

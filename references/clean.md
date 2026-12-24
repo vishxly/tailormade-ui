@@ -1,7 +1,7 @@
 # Clean and precise: the finish of a modern product page
 
 Read this for a software or developer product that should look calm and exact ("clean", "like Linear, Vercel, Stripe,
-Aceternity"). Read `idea.md` and `website.md` first; this is about how the page is made. Working surfaces: `assets/clean.css`.
+Aceternity"). Read `website.md` first; this is about how the page is made. Working surfaces: `assets/clean.css`.
 
 **Clean is the floor, not the aim.** Tested blind, a page made only from the rules below was judged exact and too quiet to stop
 anyone. With one large object added, the product pictures became the best of the set, but the object was too heavy and the

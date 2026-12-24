@@ -1,0 +1,7 @@
+Hi, I need a website for our goats. We're Long Tump Goats, that's me (Hal) and my sister Nerys, and we hire out a herd of 24 goats to clear brambles, ivy and nettles in places you can't get a machine into, like steep banks, old orchards and churchyards. It's mostly homeowners whose garden has got away from them, but parish councils and a few farmers ask us too. We charge £190 a week for up to half an acre, minimum one week, which includes the fencing and one of us checking on them every day, and we go anywhere within 40 miles of Ludlow from April to October. People need to tell us about their land so we can give them a price, most ring me on 07700 900142 but I'd much rather they filled something in on the site. Two things always come up: the brambles do grow back a bit the first year because goats don't eat the roots, and we can't come if there's yew or rhododendron they could reach because it poisons them. One page is fine, clean and modern, not generic, and please not like a kids' petting farm.
+
+## Rules for every builder
+- Plain HTML, CSS and JavaScript that opens from a simple web server, starting at `index.html`. No build step and no package installs.
+- Fonts and photographs may be linked from free public services by address, or be files that came with your guide. Do not download anything.
+- It must work at 1440 wide and at 390 wide. Light and dark are both welcome but only one is required.
+- No lorem ipsum and no dead controls on the main path.

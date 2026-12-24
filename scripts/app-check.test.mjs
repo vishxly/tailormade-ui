@@ -1,5 +1,5 @@
 // Proves the check still catches what it promises: breaks a good screen in one way at a time and expects that one finding.
-//   node scripts/app-check.test.mjs [name filter]      Takes about two minutes. Needs what app-check.mjs needs.
+//   node scripts/app-check.test.mjs [name filter]      Takes about ten minutes, five browsers at a time. Needs what app-check.mjs needs.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -39,6 +39,35 @@ const cases = [
       `<div style="position:relative;flex:none;height:60px;width:280px"><button type="button" id="n" style="all:unset;cursor:pointer">Rusty</button></div><style>#n::after{content:"";position:absolute;inset:0}#n:focus-visible{outline:2px solid!important}</style>`,
     ),
     null,
+  ],
+  ['a word nobody can break, in a text', js('<p style="flex:none;overflow-wrap:normal;width:260px">Black umbrella with handle</p>'), 'long-word'],
+  ['the same text that may break', js('<p style="flex:none;overflow-wrap:anywhere;width:260px">Black umbrella with handle</p>'), null],
+  [
+    'a field that grows with what is typed',
+    js('<label for="g">Notes</label><textarea id="g" class="a-input" style="flex:none;align-self:flex-start;justify-self:start;field-sizing:content;width:auto;min-width:200px;max-width:none"></textarea>'),
+    'long-word',
+  ],
+  [
+    'focus sent to a heading without a mark',
+    js(
+      `<a href="#x" id="go" style="flex:none;display:block;padding:14px 0;color:LinkText;overflow-wrap:anywhere">Open the one record</a>`,
+      `go.onclick = () => { document.querySelector('h1').outerHTML = '<h1 tabindex="-1" style="outline:none">The one record</h1>'; document.querySelector('h1').focus(); };`,
+    ),
+    'focus-lost',
+  ],
+  [
+    'the same heading with its mark',
+    js(
+      `<a href="#x" id="go" style="flex:none;display:block;padding:14px 0;color:LinkText;overflow-wrap:anywhere">Open the one record</a>`,
+      `go.onclick = () => { document.querySelector('h1').outerHTML = '<h1 tabindex="-1" style="margin:0;font-size:15px">The one record</h1>'; document.querySelector('h1').focus(); };`,
+    ),
+    'no fail',
+  ],
+  [
+    'a field that silently cuts a long name',
+    js('<label for="g">Name on the plan</label><input id="g" class="a-input" maxlength="120" style="flex:none">'),
+    'long-word',
+    'LOOK',
   ],
   ['input with no label', js(`<input type="text" ${B}>`), 'missing-label'],
   ['no focus ring', css('* { outline: none !important; box-shadow: none !important }'), 'focus-ring'],
@@ -325,7 +354,7 @@ const cases = [
   ['very long word, app screen', js('<p style="white-space:nowrap;flex:none">Short label</p>'), 'long-text'],
   [
     'very long word, website',
-    js('<p style="white-space:nowrap;flex:none">Short label</p>'),
+    js('<p style="white-space:nowrap;flex:none;overflow:hidden;width:200px">Short label</p>'),
     'long-text',
     'WARN',
     '--site',
@@ -505,7 +534,7 @@ const check = ([name, html, want, level = 'FAIL', states = 'none'], i) =>
 const queue = cases.map((c, i) => [c, i]),
   results = [];
 await Promise.all(
-  Array.from({ length: Math.min(12, Math.max(2, os.availableParallelism())) }, async () => {
+  Array.from({ length: Math.min(5, Math.max(2, os.availableParallelism())) }, async () => {
     for (let x; (x = queue.shift());) results[x[1]] = await check(...x);
   }),
 );

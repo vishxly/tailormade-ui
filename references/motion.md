@@ -27,7 +27,7 @@ feedback elsewhere. In an app, feedback only.
 | `--slow` | 280ms | dialog, drawer, accordion |
 
 Stay under 300ms; only windows, drawers and toasts may take longer. Exit takes about 70% of enter: leaving things should get out of the way. A bigger distance means a
-little longer. Siblings enter 20-40ms apart, six at most, so nobody waits for a list.
+little longer. Siblings enter about 35ms apart, six at most, so nobody waits for a list.
 
 Curves: enter and exit `cubic-bezier(.23,1,.32,1)`; moving across the screen
 `cubic-bezier(.77,0,.175,1)`; drawer `cubic-bezier(.32,.72,0,1)`; hover colour `ease`; progress
@@ -55,7 +55,7 @@ the finger drags or throws, with little bounce.
 
 | Moment | Do this |
 |---|---|
-| Button loading* | Keep label and width; show the spinner after 150ms so fast replies do not flash |
+| Button loading* | Keep label and width; show the spinner after 300ms, then keep it at least 400ms, so fast replies do not flash |
 | Field error* | Message opens in place with an icon. One small shake only for a wrong password |
 | Field valid | Quiet tick, only where validity was in doubt |
 | Menu, popover* | From .96 and transparent, origin at the trigger |
@@ -91,8 +91,8 @@ the finger drags or throws, with little bounce.
 - **Scroll:** tie motion to scroll only when it explains something, such as steps of a process. Use
   `animation-timeline: view()` inside `@supports`, visible without it. Do not hijack scrolling.
 - **Milestone:** first project made, payment complete. One celebration, short, skippable.
-- **Waiting:** up to 300ms show nothing or a button state; to 1s a spinner or skeleton; to 10s say what
-  is happening; longer, show real progress, let it run in the background and tell the user when done.
+- **Waiting:** up to 300ms nothing; to 2s a spinner or skeleton; to 10s say in words what is happening; longer, show real progress,
+  let it run in the background and tell the user when done. Details in `states.md`.
 
 ## Beyond the eye
 
@@ -114,7 +114,7 @@ the finger drags or throws, with little bounce.
 ## Several things at once
 
 - List everything that moves on one event. Most of it should not: the panel moves, what is in it is simply there.
-- **Together** is the default. **One after another** only where order says something, 30 to 80ms apart, under 300ms in all. Equal steps look like a machine: let the
+- **Together** is the default. **One after another** only where order says something, about 35ms apart, up to 80 for three or four large parts, under 300ms in all. Equal steps look like a machine: let the
   first move furthest and the pauses shrink.
 - Never in turn: menu items, tab contents, table rows, anything opened many times a day.
 - What leaves gives up its place at once, so the rest closes the gap while it fades.

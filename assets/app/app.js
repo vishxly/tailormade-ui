@@ -801,7 +801,9 @@ export function form(f, { check = {}, save, status, signal, words = {} }) {
   let dirty = false,
     start = '';
   const snap = () => JSON.stringify([...new FormData(f)].map(([k, v]) => [k, v instanceof File ? v.name : v]));
-  const fields = () => [...f.elements].filter(x => x.name && x.willValidate && x.type !== 'submit'),
+  const first = x => (x.type === 'radio' && [...f.elements].find(o => o.type === 'radio' && o.name === x.name)) || x, // a group of radios is one question
+    day = v => new Date(v + 'T00:00').toLocaleDateString(document.documentElement.lang || undefined, { day: 'numeric', month: 'long', year: 'numeric' }),
+    fields = () => [...f.elements].filter(x => x.name && x.willValidate && x.type !== 'submit' && first(x) === x),
     label = x =>
       (x.closest('fieldset')?.querySelector('legend') && x.type === 'radio'
         ? x.closest('fieldset').querySelector('legend')
@@ -815,8 +817,8 @@ export function form(f, { check = {}, save, status, signal, words = {} }) {
     if (v.typeMismatch && x.type === 'email') return 'Enter a full email address, such as name@company.com.';
     if (v.typeMismatch) return 'Enter a full address that starts with https://.';
     if (v.tooShort) return `Use at least ${x.minLength} characters.`;
-    if (v.rangeUnderflow) return `Enter ${x.min} or more.`;
-    if (v.rangeOverflow) return `Enter ${x.max} or less.`;
+    if (v.rangeUnderflow) return x.type === 'date' ? `Choose ${day(x.min)} or later.` : `Enter ${x.min} or more.`;
+    if (v.rangeOverflow) return x.type === 'date' ? `Choose ${day(x.max)} or earlier.` : `Enter ${x.max} or less.`;
     if (v.patternMismatch) return x.title || 'Check the format.';
     if (!v.valid) return x.validationMessage;
     return check[x.name]?.(x.value.trim(), new FormData(f)) || '';
@@ -853,7 +855,8 @@ export function form(f, { check = {}, save, status, signal, words = {} }) {
     e => {
       dirty = snap() !== start;
       if (status) status.textContent = dirty ? words.changed : '';
-      if (e.target.getAttribute?.('aria-invalid')) tell(e.target);
+      const x = first(e.target);
+      if (x.getAttribute?.('aria-invalid')) tell(x);
     },
     { signal },
   );

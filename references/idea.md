@@ -49,9 +49,8 @@ Three lines, kept in view while you build:
 
 ## 5. Commit
 
-**Website:** the idea makes the first screen, the main object and at least three more moments further down, the
-button, the confirmation and the icon. Draw one thing very well rather than five half well. If the page would
-still work with the idea removed, it is decoration; go further or choose again.
+**Website:** on the first screen the idea is a picture or a sentence that everyone understands at once. Its clever side, where it sorts, measures or counts, comes further down, when people already know
+where they are. It comes back in three or four places, always with the same meaning. If the page would still work without it, it is decoration: choose again.
 
 **App:** the idea makes one part, the one people look at all day, plus the header and the empty state. That part
 is loud. Everything around it is quiet, so the loud part works.

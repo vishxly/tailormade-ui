@@ -146,6 +146,7 @@ try {
       nav = await send('Page.navigate', { url: u });
     }
     if (nav.errorText) throw new Error(`${u}: ${nav.errorText}`);
+    if (!nav.loaderId) await send('Page.reload'); // only the part after # changed, which loads nothing
     await Promise.race([loaded, wait(15000)]);
     await wait(settle);
   };
@@ -280,6 +281,7 @@ try {
           .slice(0, 18);
       })()`,
   );
+  await visit(url); // without the wider text
   for (const w of [...new Set([360, ...turns])]) {
     at = `${w} wide`;
     await size(w, 800);
@@ -338,12 +340,46 @@ try {
               out.push(id(e) + ' is cut off with no … mark');
           }
           const all = [...new Set(out)];
-          return all.length > 9 ? [...all.slice(0, 8), 'and ' + (all.length - 8) + ' more texts like these'] : all;
+          const most = 9;
+          if (${site}) return all.length ? [all.length + ' fixed texts have no room for a longer language, such as ' + all[0]] : []; // the words on a website are chosen: one line is enough
+          return all.length > most ? [...all.slice(0, most - 1), 'and ' + (all.length - most + 1) + ' more texts like these'] : all;
         })()`,
     );
     spill.forEach(t => add(tone, 'long-text', t, at));
-    for (const t of (await run(base)).page.first) if (/^Sideways/.test(t)) add(tone, 'long-text', t, at);
+    if (!site) for (const t of (await run(base)).page.first) if (/^Sideways/.test(t)) add(tone, 'long-text', t, at);
     await shot(`${name}-long-text`);
+    // One word nobody can break, typed into every field and standing in every sentence of the content
+    at = `${name}, one very long word`;
+    await visit(url);
+    for (const t of await run(
+      `(async () => {
+          const word = 'Rindfleischetikettierungsueberwachungsaufgabenuebertragungsgesetz' + 'e'.repeat(15),
+            root = document.documentElement, out = [], was = root.scrollWidth,
+            id = e => '<' + e.tagName.toLowerCase() + '> ' + (e.labels?.[0]?.innerText || e.placeholder || e.name || e.textContent || '').trim().replace(/\\s+/g, ' ').slice(0, 32),
+            rest = () => new Promise(r => setTimeout(r, 60));
+          for (const e of [...document.querySelectorAll('textarea,input:not([type]),input[type=text],input[type=search]')].filter(e => e.checkVisibility() && !e.readOnly && !e.disabled).slice(0, 12)) {
+            const before = e.getBoundingClientRect().width, old = e.value;
+            if (e.maxLength > 19 && e.maxLength < 400 && !e.getAttribute('aria-describedby') && !/\\d/.test(e.labels?.[0]?.innerText || '')) out.push(id(e) + ' silently stops at ' + e.maxLength + ' letters while someone types. Take the limit off or say it beside the field');
+            Object.getOwnPropertyDescriptor(Object.getPrototypeOf(e), 'value').set.call(e, word + ' ' + word);
+            if (!e.closest('form') || e.tagName === 'TEXTAREA') e.dispatchEvent(new Event('input', { bubbles: true }));
+            await rest();
+            if (e.isConnected && e.getBoundingClientRect().width > before + 24) out.push(id(e) + ' grows to ' + Math.round(e.getBoundingClientRect().width) + 'px while someone types. Give it max-inline-size: 100% and min-inline-size: 0, and its grid column minmax(0, 1fr)');
+            if (e.isConnected) { Object.getOwnPropertyDescriptor(Object.getPrototypeOf(e), 'value').set.call(e, old); e.dispatchEvent(new Event('input', { bubbles: true })); await rest(); }
+          }
+          const texts = ${site} ? [] : [...document.querySelectorAll('main p,main li,main dd,main td,main h2,main h3,main a,main span,main strong')].filter(e => e.checkVisibility() && !e.children.length && e.textContent.trim().split(/\\s+/).length > 2 && !e.closest('button,nav,label,[aria-hidden=true],[data-fixed]')).slice(0, 200);
+          for (const e of texts) e.textContent += ' ' + word;
+          await new Promise(r => setTimeout(r, 250));
+          for (const e of texts) {
+            const r = e.getBoundingClientRect(), t = document.createRange(); t.selectNodeContents(e); const w = t.getBoundingClientRect();
+            let clip = null; for (let p = e; p && p !== document.body; p = p.parentElement) { const s = getComputedStyle(p); if (/hidden|clip|auto|scroll/.test(s.overflowX)) { clip = [p, s]; break; } }
+            if (clip && (clip[1].textOverflow === 'ellipsis' || (/auto|scroll/.test(clip[1].overflowX) && !clip[0].querySelector('h1')))) continue; // a table may scroll in its own box, the page's main part may not
+            const edge = clip ? clip[0].getBoundingClientRect().right : innerWidth;
+            if (w.right > edge + 2) out.push(id(e) + (clip ? ' is cut off by its box' : ' runs off the page'));
+          }
+          return out.length > 5 ? [...out.slice(0, 4), 'and ' + (out.length - 4) + ' more texts like these'] : out;
+        })()`,
+    ))
+      add(/silently stops/.test(t) ? 'LOOK' : 'FAIL', 'long-word', t + (/^and |max-inline|silently stops/.test(t) ? '' : '. overflow-wrap: anywhere; min-width: 0'), at);
   }
 
   // 3. Keyboard: every stop must be visible, uncovered and leave the page able to move on
@@ -353,6 +389,7 @@ try {
   await run(
     'document.activeElement?.blur(); document.head.append(Object.assign(document.createElement("style"), { textContent: "* { scroll-behavior: auto !important; transition: none !important }" }))',
   ); // so a smooth scroll is not measured halfway
+  await run('Promise.race([Promise.allSettled(document.getAnimations().filter(a => a.effect?.getTiming().iterations !== Infinity).map(a => a.finished)), new Promise(r => setTimeout(r, 2500))]).then(() => 0)'); // and the entrance is over
   const seen = [];
   let stuck = 0;
   for (let i = 0; i < 80; i++) {
@@ -460,6 +497,45 @@ try {
       `${seen.length}+ Tab stops. Let arrow keys move inside lists and tables, and add a skip link`,
       at,
     );
+
+  // Opening something with Enter moves the focus: it must land where people can see it
+  if (!site) {
+    at = 'keyboard, after opening';
+    for (let i = 0; i < 4; i++) {
+      await visit(url);
+      const name = await run(
+        `(() => {
+            const seen = new Set(),
+              all = [...document.querySelectorAll('main a[href], main button')].filter(e => {
+                if (!e.checkVisibility() || e.disabled || e.form || e.getAttribute('aria-haspopup') || (e.href && (e.target || e.href.split('#')[0] !== location.href.split('#')[0]))) return false;
+                const k = e.closest('li,tr,article') ? 'row ' + e.getAttribute('class') : (e.getAttribute('aria-label') || e.textContent).trim();
+                return !seen.has(k) && seen.add(k);
+              }),
+              e = all[${i}];
+            if (!e) return null;
+            e.focus();
+            window.__head = [...document.querySelectorAll('h1,h2')].filter(h => h.checkVisibility()).map(h => h.textContent).join('|');
+            return '<' + e.tagName.toLowerCase() + '> ' + (e.getAttribute('aria-label') || e.textContent).trim().replace(/\\s+/g, ' ').slice(0, 40);
+          })()`,
+      );
+      if (!name) break;
+      for (const type of ['keyDown', 'keyUp'])
+        await send('Input.dispatchKeyEvent', { type, key: 'Enter', code: 'Enter', windowsVirtualKeyCode: 13, ...(type === 'keyDown' ? { text: '\r' } : {}) });
+      await wait(700);
+      const f = await run(
+        `(() => {
+            const e = document.activeElement,
+              now = [...document.querySelectorAll('h1,h2')].filter(h => h.checkVisibility()).map(h => h.textContent).join('|');
+            if (now === __head || document.querySelector('dialog[open],[role=dialog]')?.checkVisibility()) return null;
+            if (!e || e === document.body) return 'nowhere';
+            const s = getComputedStyle(e), a = getComputedStyle(e, '::after');
+            return (s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || s.boxShadow !== 'none' || (a.outlineStyle !== 'none' && parseFloat(a.outlineWidth) > 0) || e.matches('input,textarea') ? null : '<' + e.tagName.toLowerCase() + '> ' + e.textContent.trim().slice(0, 30);
+          })()`,
+      ).catch(() => null);
+      if (f === 'nowhere') add('FAIL', 'focus-lost', `${name} opens another view and the focus is nowhere. Put it on the new heading (tabindex="-1") or its first control`, at);
+      else if (f) add('FAIL', 'focus-lost', `${name} moves the focus to ${f}, where nothing shows it. Do not take the outline off a focused heading`, at);
+    }
+  }
 
   // 4. Windows and menus: press each button once. What opens must have a role and a name, take focus, close with Escape and give focus back.
   // Only reading requests pass here, so a pressed button cannot change saved data. Buttons that differ only in the row they sit in count as one.
@@ -692,6 +768,10 @@ try {
                 date: '2027-03-15',
                 time: '10:30',
               }[e.type] ||
+              (/numeric|decimal/.test(e.inputMode) && '24') ||
+              (e.inputMode === 'tel' && '020 7946 0018') ||
+              (/mail/i.test(e.inputMode + e.autocomplete + e.name + e.id + (e.labels?.[0]?.innerText || '')) && 'ann@example.com') ||
+              (/phone|mobile/i.test(e.name + e.id + (e.labels?.[0]?.innerText || '')) && '020 7946 0018') ||
               (e.tagName === 'TEXTAREA'
                 ? 'I repair vintage bicycles in Leeds. Open Tuesday to Saturday, 9 to 5. A full service is £85.'
                 : 'Ann Example');
@@ -780,6 +860,8 @@ try {
       continue;
     }
     if (now === was) {
+      // a field that says it is wrong is an answer, and so is a calculator that has worked it out already
+      if (await run('!window.__send || !!__f.querySelector("[aria-invalid=true]")')) continue;
       add('FAIL', 'form', `${f.id} does nothing anyone can see when it is sent`, at);
       continue;
     }
@@ -914,7 +996,7 @@ try {
     source: `window.__moved = []; new PerformanceObserver(l => { for (const e of l.getEntries()) if (!e.hadRecentInput)
       for (const s of e.sources) { const n = s.node?.nodeType === 1 ? s.node : s.node?.parentElement;
         if (n) __moved.push([Math.round(Math.hypot(s.currentRect.x - s.previousRect.x, s.currentRect.y - s.previousRect.y)), e.value,
-          '<' + n.tagName.toLowerCase() + '> ' + (n.innerText || n.className || '').toString().trim().slice(0, 40)]); } }).observe({ type: 'layout-shift', buffered: true });`,
+          '<' + n.tagName.toLowerCase() + '> ' + (n.innerText || n.getAttribute('class') || '').toString().trim().slice(0, 40)]); } }).observe({ type: 'layout-shift', buffered: true });`,
   });
   await send('Network.setCacheDisabled', { cacheDisabled: true });
   await send('Network.emulateNetworkConditions', {
@@ -965,14 +1047,36 @@ try {
                 !/spin/i.test(a.animationName || ''),
             )
             .map(
-              a => (a.animationName || 'animation') + ' on ' + (a.effect.target?.className || a.effect.target?.tagName),
+              a => (a.animationName || 'animation') + ' on ' + (a.effect.target?.getAttribute?.('class') || a.effect.target?.tagName),
             )
             .slice(0, 4)`,
       )
     ).forEach(t => add('FAIL', 'reduced-motion', `Keeps moving: ${t}`, at));
   }
   at = 'weight';
+  const files = new Map(),
+    heavy = new Map();
+  on.set('Network.requestWillBeSent', p => files.set(p.requestId, p.request.url));
+  on.set('Network.loadingFinished', p => heavy.set(files.get(p.requestId), p.encodedDataLength));
+  await send('Network.setCacheDisabled', { cacheDisabled: true });
   await visit(url);
+  await run(
+    '(async () => { for (let y = 0; y < document.documentElement.scrollHeight && y < 16000; y += 700) { scrollTo({ top: y, behavior: "instant" }); await new Promise(r => setTimeout(r, 60)); } scrollTo({ top: 0, behavior: "instant" }); })()',
+  );
+  await wait(1200);
+  await send('Network.setCacheDisabled', { cacheDisabled: false });
+  const total = [...heavy.values()].reduce((a, n) => a + n, 0) / 1048576;
+  if (total > 2.2)
+    add(
+      'LOOK',
+      'page-weight',
+      `The page loads ${total.toFixed(1)} MB, a phone on the road waits for that. Largest: ${[...heavy]
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 3)
+        .map(([u, n]) => `${String(u).split('?')[0].split('/').pop().slice(-40)} ${Math.round(n / 1024)} KB`)
+        .join(', ')}`,
+      at,
+    );
   const nodes = await run('document.querySelectorAll("*").length');
   if (nodes > 4000) add('FAIL', 'too-many-nodes', `${nodes} elements on the page. Draw only the rows on screen`, at);
   else if (nodes > 2000) add('WARN', 'many-nodes', `${nodes} elements on the page`, at);

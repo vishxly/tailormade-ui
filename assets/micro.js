@@ -70,8 +70,9 @@ export function toast(text, { action, onAction, ms = action ? 12000 : 5000 } = {
   el.addEventListener('pointerleave', wait);
   el.addEventListener('focusin', hold);
   el.addEventListener('focusout', wait);
-  // The same news again takes the place of the old one
-  for (const old of region.children) if (old.firstElementChild.textContent === text) old.remove();
+  // The same news again takes the place of the old one, and so does a newer thing to undo
+  for (const old of [...region.children])
+    if (old.firstElementChild.textContent === text || (action && old.querySelector('button'))) old.remove(); // one Undo at a time: an older one would also take back what came after
   // Keeps three at most by dropping the oldest. Use a queue if messages must never be missed.
   while (region.children.length > 2) region.firstElementChild.remove();
   region.append(el);

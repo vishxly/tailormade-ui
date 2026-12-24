@@ -912,7 +912,10 @@ export function chat(
               {},
               el(
                 'button',
-                { type: 'button', className: 'u-press', onclick: () => send(q.text || q.label || q) },
+                { type: 'button', className: 'u-press', onclick: () => {
+                  send(q.text || q.label || q);
+                  if (!matchMedia('(pointer: coarse)').matches) text.focus(); // the button is gone now
+                } },
                 el('span', { textContent: q.label || q }),
                 q.hint ? el('small', { textContent: q.hint }) : null,
               ),

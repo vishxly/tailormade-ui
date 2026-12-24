@@ -2,6 +2,24 @@
 
 The number is in `SKILL.md` under `metadata`. First digit: parts or commands work differently and old pages need changes. Second: something new. Third: repairs.
 
+## 0.13.0, 24 December 2026
+
+Six blind rounds in two days against seven other skills and a builder with no skill at all (`evals/results.md`). The hardest finding: detailed rules for a page made an able model worse, not better.
+This version takes them out and keeps what helped.
+
+- **Much less to read.** `SKILL.md` is half as long and sends the agent to one short list, `website.md` or `app.md`. Answers to single questions are in `website-parts.md` and `app-parts.md`.
+- **Websites:** the guide no longer says what a page may contain. Five things to keep in mind, facts about pictures and forms, and a strict second look. It knows two kinds of first screen: what is done on the page
+  stands there at once, what happens elsewhere gets a picture and a welcome.
+- **Studio mode** for a page that matters (`references/studio.md`, `scripts/studio.mjs`): three versions, a blind choice, repairs that fresh reviewers must prefer, and a tester. In the test it made our own pages about a point better and passed
+  every hidden task; in looks it was level with the best rival. It costs many times as much, so it is never the default.
+- **Work screens:** sorted by urgency over everything, one meaning for red, Undo in sight from the start, and new advice on placing things into lanes or rooms and on sheets to sign.
+- `scripts/photos.mjs` finds free photographs and shows them on one numbered sheet, so that the agent chooses by looking.
+- `scripts/render.mjs` measures the grain that is left in a picture and evens it out without touching edges: a quarter of the time for a smoother picture. Long renders no longer stop after 40 seconds.
+- The check now finds one unbreakable word in texts and fields, fields that silently cut what is typed, focus that is sent where nothing shows it, and pages over 2.2 MB. It copes with addresses that end in `#â€¦`,
+  has far fewer false alarms on websites, and closes its browser even when it is killed.
+- `scripts/palette.mjs --series` checks chart colours for colour-blind readers. Two of our own were too pale and are darker now.
+- Kit: only the newest message keeps its Undo, messages stand at the lower left, a radio group counts as one question, dates in errors are written out, the spinner waits 300 ms.
+
 ## 0.12.0, 23 December 2026
 
 A user built the same work screen with this skill and with Emil Kowalski's. His was cleaner. This version is the answer.

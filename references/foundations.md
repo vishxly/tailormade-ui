@@ -63,7 +63,7 @@ Recheck contrast; it does not carry over.
 
 - One family is enough for apps. Brand sites gain from a distinct display face with a quiet body face.
   Choose for the subject and check it has the needed languages, weights and licence.
-- Apps: 13-14px dense UI, 14-16px body, few sizes, hierarchy from weight and colour.
+- Apps: 14-16px, few sizes, hierarchy from weight and colour. 12-13px only for units, counts and times beside a larger word.
 - Websites: 16-18px body, clear jumps, fluid headings such as `clamp(2.25rem, 5vw, 4.5rem)`.
 - Line height: about 1.5 for body, 1.05-1.2 for large headings. Slightly negative tracking on large
   headings only. Reading width 60-75 characters.
@@ -89,7 +89,7 @@ headings and a quiet one for reading, or one family in two widths. Two similar s
 
 | | Small | Body | Lead | h3 | h2 | h1 |
 |---|---|---|---|---|---|---|
-| Dense app | 12 | 13 | 14 | 14 bold | 15-16 | 18-20 |
+| Dense app | 12-13 | 14 | 14 | 14 bold | 15-16 | 18-20 |
 | Normal app | 12-13 | 14 | 15-16 | 15-16 | 18 | 20-24 |
 | Website | 14 | 16-18 | 20-22 | 22-24 | 32-44 | 48-96 |
 
@@ -99,6 +99,7 @@ website do the opposite: make the jump from body to headline at least three time
 **Loading:** two files at most, `font-display: swap`, and a fallback of similar width with `size-adjust`, so
 nothing jumps when the font arrives. A live product hosts its own font files: a link to
 Google Fonts tells Google about every visitor, which can break privacy rules in Europe. `node <skill>/scripts/fonts.mjs <folder>` downloads them with their licences and changes the links.
+A stand-in fits one width only: a heading set with `font-stretch` or `wdth` needs its own, with its own `size-adjust` (`scripts/font-fallback.mjs`).
 
 ## Space and shape
 

@@ -44,7 +44,7 @@ that is where trust is won. Before building, write the list; beside each one: de
 
 ## Waiting
 
-- Under 0.3 s nothing; then a mark that stays at least 0.4 s, so it does not flash. Two to ten seconds a spinner; longer "3 of 50" with Cancel; unknown: the time so far.
+- Under 0.3 s nothing; then a mark that stays at least 0.4 s, so it does not flash. From two seconds also words for what is happening; from ten "3 of 50" with Cancel; unknown: the time so far.
 - Never a made-up percentage. Every wait ends, in success or in words, at the latest after 30 silent seconds.
 - Waiting for *the person* is not loading: show the question.
 

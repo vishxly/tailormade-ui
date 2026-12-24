@@ -11,7 +11,7 @@ if (!pages.length || [fonts, ...pages].some(p => !fs.existsSync(p))) {
   console.error('Usage: node font-fallback.mjs <fonts folder> <page, style sheet or folder> [more]');
   process.exit(2);
 }
-const MARK = '/* Stand-in until the font is here, same width and height: made by font-fallback.mjs */';
+const MARK = '/* Stand-in until the font is here, same width and height */';
 const sheets = fs
   .readdirSync(fonts)
   .filter(f => f.endsWith('.css'))

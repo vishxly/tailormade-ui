@@ -38,10 +38,17 @@
     e.getBoundingClientRect().width > 1 &&
     e.getBoundingClientRect().height > 1;
   const id = e =>
-    `<${e.tagName.toLowerCase()}> ${(e.innerText || e.getAttribute('aria-label') || e.name || e.id || e.className || '').toString().trim().slice(0, 40)}`;
+    `<${e.tagName.toLowerCase()}> ${(e.innerText || e.getAttribute('aria-label') || e.name || e.id || e.getAttribute('class') || '').toString().trim().slice(0, 40)}`;
   const ground = e => {
+    const t = e.getBoundingClientRect(),
+      x = t.x + t.width / 2,
+      y = t.y + t.height / 2;
+    let placed = false;
     for (; e; e = e.parentElement) {
-      const s = getComputedStyle(e);
+      const s = getComputedStyle(e),
+        r = e.getBoundingClientRect();
+      if (placed && (x < r.left || x > r.right || y < r.top || y > r.bottom)) continue; // a label placed outside this box: this is not what lies behind it
+      placed ||= s.position === 'absolute';
       if (s.backgroundImage !== 'none' || +s.opacity < 1) return null;
       const c = rgba(s.backgroundColor);
       if (c[3] > 0.99) return Object.assign(c.slice(0, 3), { by: e });
@@ -388,6 +395,7 @@
       (s.match(/(?:rgba?|hsla?|okl(?:ab|ch)|la[bc]|lch|color)\([^()]*\)/g) || []).map(tint).filter(h => h != null),
     sign = (t, e) => out.look.push(`${t}: ${id(e)}`),
     boxed = [];
+  let gradientText = 0;
   for (const e of all) {
     const s = getComputedStyle(e),
       r = e.getBoundingClientRect(),
@@ -395,7 +403,9 @@
       round = parseFloat(s.borderTopLeftRadius) > 0;
     if (/gradient/.test(s.backgroundImage)) {
       const h = colours(s.backgroundImage);
-      if (s.backgroundClip === 'text') sign('Gradient text', e);
+      if (s.backgroundClip === 'text') {
+        if (h.length > 1 && Math.max(...h) - Math.min(...h) > 25 && !gradientText++) sign('Gradient text', e); // one colour family is a material, and once is enough
+      }
       else if (big && h.length > 1 && h.every(x => x > 205 && x < 320) && h.some(x => x > 245))
         sign('Purple-blue gradient', e);
     }
@@ -573,6 +583,7 @@
     if (
       turned ||
       /center|end/.test(own.justifyItems) ||
+      own.textAlign === 'center' ||
       (/flex/.test(own.display) && own.flexWrap !== 'nowrap') ||
       (/flex/.test(own.display) && /column/.test(own.flexDirection) && /center|end/.test(own.alignItems))
     )
@@ -591,7 +602,8 @@
       if (b.getBoundingClientRect().top < a.getBoundingClientRect().bottom - 1) continue;
       const d = starts(a).flatMap(x => starts(b).map(y => Math.abs(x - y)));
       const miss = Math.min(...d);
-      if (d.length && miss > 0.9 && miss < 3.6) fine(`Starts ${miss.toFixed(1)}px off the line above it`, b);
+      const type = Math.max(parseFloat(getComputedStyle(a).fontSize), parseFloat(getComputedStyle(b).fontSize)); // very large letters are pulled left on purpose
+      if (d.length && miss > 0.9 && miss < 3.6 && !(type >= 44 && miss < type * 0.06)) fine(`Starts ${miss.toFixed(1)}px off the line above it`, b);
     }
     if (kids.length > 3 && kids.every(k => k.className === kids[0].className && k.tagName === kids[0].tagName)) {
       const r = kids.map(k => k.getBoundingClientRect()),

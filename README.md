@@ -31,12 +31,12 @@ And the other half, screens people work in all day:
 - **A strict check that fails bad screens.** It opens your page at phone, tablet and desktop size and around every breakpoint, in light and dark, stretches the
   text, walks it with Tab, opens every window and menu, and demands loading, empty and error states. It has its own test.
 - **Colours that are safe by construction.** One brand colour becomes a full light and dark set with the contrast worked out.
-- **Pictures that stop people.** `render.mjs` draws landscapes, products and glass with real light, from a scene your agent writes.
+- **Real pictures first.** `photos.mjs` lays free photographs out on one numbered sheet, so your agent chooses by looking. `render.mjs` draws what no camera can take.
 - **One idea per design.** It teaches how to find something in the subject that carries the fact people came for.
 - **Complete examples:** eight websites, eight screens of one app that share a single theme file, and two galleries of parts. All pass the check.
-- **Small and quiet.** Short guides read only when needed. No hooks, no background tasks.
+- **Little to read.** One short list for websites, one for work screens; the rest only when a question comes up. No hooks, no background tasks.
 
-For marketing sites alone, a skill with a large library of photographs and effects may suit you better. Small tests against other skills, with
+In our last blind test the pages made in studio mode passed all 20 hidden tasks (18 for the best rival, 16 without a skill) and were level with them in looks. All tests, with our losses and
 their limits, are in [`evals/results.md`](evals/results.md).
 
 ## Install
@@ -110,8 +110,8 @@ Look at the result, then give specific feedback: "the headline is too heavy" wor
 better". Expect two or three rounds for something special.
 
 **Limits.** Point it at a page and say "like this", and it matches the layout with your own content, never the text, pictures, logo or code. Use that
-only where you may. It renders landscapes and simple products itself; people, real places, your real product
-and film need photographs or an artist. Results vary with the model and the brief.
+only where you may. Free photographs are stand-ins: replace them with your own. People, your real place and your real product
+need real pictures. Results vary with the model and the brief.
 
 ## What is inside
 
@@ -121,9 +121,12 @@ and film need photographs or an artist. Results vary with the model and the brie
 | `references/idea.md` | Finding one idea in the subject and carrying it through |
 | `references/clean.md` | The precise finish of modern software pages: surfaces, product pictures, small scenes |
 | `references/pieces.md` | Over 30 effects and parts for landing pages: which to use, when, and when not |
-| `references/render.md` | One picture with real light for a page that should impress |
-| `references/website.md` | Landing, company, shop and portfolio pages, by industry |
-| `references/app.md` | Dashboards, tables, charts, settings, states |
+| `references/render.md` | A picture with real light for what no camera can take |
+| `references/website.md` | The one list for websites: picture, first screen, page, form, finish |
+| `references/website-parts.md` | Prices, booking, sections, kinds of site: open for one question |
+| `references/studio.md` | Studio mode for a page that matters: three versions, a blind choice, repairs until outsiders find nothing |
+| `references/app.md` | The one list for work screens: order, calm, decisions, behaviour, finish |
+| `references/app-parts.md` | Tables, dashboards, queues, settings: open for one question |
 | `references/app-kit.md` | The working app parts and the check |
 | `references/charts.md` | Which chart answers which question |
 | `references/refine.md` | Improving a page that people already use, without moving anything |
@@ -145,14 +148,16 @@ and film need photographs or an artist. Results vary with the model and the brie
 | `assets/app/` | Table, panel, menu, command menu, combobox, form, board, Gantt, 12 kinds of chart, AI chat, calendar, timeline of rooms or machines, date range, tags, tree, panes and more. `react.js` has the same for React. See them on `examples/parts.html` |
 | `scripts/app-check.mjs` | The strict check for app screens. Needs Node 18 or newer (tested on 24) and Chrome, Edge or Chromium |
 | `scripts/check.js` | Quick check to paste into any page: contrast, targets, labels, overflow, overlaps, headings, generic look |
+| `scripts/studio.mjs` | Photographs several versions alike and shuffles them, so that whoever chooses cannot know which is which |
+| `scripts/photos.mjs` | Finds free photographs and lays them out on one numbered sheet, with licence and maker |
 | `scripts/render.mjs` | Draws a picture with real light from a small scene file. `assets/render/studio.glsl` is a ready photo studio for it |
-| `scripts/palette.mjs` | Makes a light and dark colour set from one brand colour |
+| `scripts/palette.mjs` | Makes a light and dark colour set from one brand colour, and checks chart colours for colour-blind readers |
 | `scripts/fonts.mjs` | Moves a site from Google Fonts to its own font files, licences included |
 | `scripts/app-check.test.mjs` | Proves the check still catches what it promises |
 
 The agent reads only the files a task needs. The skill has no hooks, sends nothing anywhere and downloads
 nothing by itself. The app check starts a temporary headless browser on your machine and closes it. The example pages
-carry their own fonts, each with its licence beside it. Only `scripts/fonts.mjs` goes online, when you run it.
+carry their own fonts, each with its licence beside it. Only `scripts/fonts.mjs`, `scripts/photos.mjs` and `scripts/match.mjs` go online, when they are run.
 
 ## Run the check
 

@@ -90,7 +90,7 @@ The whole row is clickable. Parent checkboxes show the mixed state. Default to t
 
 - **Card:** one object, one main link. If people compare the cards, use a table or list.
 - **List row:** lead item, main text, quiet details, trailing status or action, aligned down the list.
-- **Table:** see `app.md`.
+- **Table:** see `app-parts.md`.
 - **Badge, status:** short word plus a dot or icon. Few colours with fixed meanings.
 - **Avatar:** image, then initials, then icon. Stack up to 4, then "+3".
 - **Number block:** value, unit, period, comparison. Nothing decorative.

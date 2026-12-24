@@ -30,7 +30,7 @@ If a sentence answers it, write the sentence. The best chart title is that sente
 - **Colour follows the thing, not its place.** Beans are blue on every chart, also after a filter. A colour with a meaning (late, failed)
   is passed as `tone` and is never used for an ordinary series.
 - **`--c1` to `--c5` are checked in that order** for colour-blind readers. A brand colour rarely works unchanged: grey-greens and pale
-  colours fail. If you replace them, check again: neighbours must stay apart for red-blind and green-blind readers, 3:1 on the ground,
+  colours fail. If you replace them, run `scripts/palette.mjs --series "#…,#…" --on "#ground"`: neighbours must stay apart for red-blind and green-blind readers, 3:1 on the ground,
   in both themes. Six or more: fold the small ones into "Other".
 - **Columns and areas start at zero.** Lines and dots need not.
 - **A steady value shows its whole allowed range.** Zoomed in, normal unrest looks like trouble. Go close up only when it drifts, and then show the limit it is heading for.

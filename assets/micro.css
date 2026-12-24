@@ -146,7 +146,7 @@
 }
 .u-busy[aria-busy='true']::after {
   opacity: 1;
-  transition: opacity 0s 150ms;
+  transition: opacity 0s 300ms;
   animation: u-spin 0.6s linear infinite;
 }
 @keyframes u-spin {
@@ -424,7 +424,7 @@
 /* Toasts, created by micro.js */
 .u-toasts {
   position: fixed;
-  right: 16px;
+  left: 16px; /* the right side is where panels and their buttons are */
   bottom: calc(
     var(--below, 0px) + max(16px, env(safe-area-inset-bottom))
   ); /* --below: the height of a bar or composer it must not cover */

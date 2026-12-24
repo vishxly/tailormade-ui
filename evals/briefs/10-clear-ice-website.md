@@ -1,0 +1,7 @@
+I need a one page website for my small business, Glasswell Ice. We make really clear ice in Derby, the kind you can see straight through, and we sell it to cocktail bars and restaurants and also to people having a wedding or a party. There are three things to buy: big 5 cm cubes (£32 for a box of 50), round balls (£30 for a box of 24) and long sticks for tall glasses (£34 for a box of 40). A block takes us three days to freeze so we need at least 4 days' notice, and we deliver Tuesday to Saturday up to 30 miles from Derby for £8, or free if you spend over £100. People should be able to tell us what they want, how many boxes and for which day, then we write back to confirm, there is no paying on the website. A lot of people don't know why they should pay for ice, so please explain that it melts slower than normal ice, doesn't water the drink down so fast and just looks much better in the glass. I'd like it clean and modern and a bit special, not a generic template.
+
+## Rules for every builder
+- Plain HTML, CSS and JavaScript that opens from a simple web server, starting at `index.html`. No build step and no package installs.
+- Fonts and photographs may be linked from free public services by address, or be files that came with your guide. Do not download anything.
+- It must work at 1440 wide and at 390 wide. Light and dark are both welcome but only one is required.
+- No lorem ipsum and no dead controls on the main path.

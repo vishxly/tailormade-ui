@@ -2,9 +2,11 @@
 // Makes one colour set for light and dark from a brand colour or a hue, with contrast worked out rather than guessed. No dependencies.
 //   node palette.mjs "#b4532a" [--tint 0-3] [--shadcn] [--check]      or a hue: node palette.mjs 155
 //   node palette.mjs "#5b1a3a" --like ref/reference.json      the colours of a measured page (match.mjs) in your hue: every light and dark stays where it was
+//   node palette.mjs --series "#1d5fa8,#d9762b,#b04a8f" [--on "#ffffff"]      chart colours in their order: can red-blind and green-blind readers tell neighbours apart?
 // Prints the tokens app.css uses, or with --shadcn the ones a shadcn/ui project keeps in globals.css (paste over :root and .dark). --tint: how much of the brand hue the greys carry (0 none, 1 usual, 3 strong).
-const args = process.argv.slice(2),
-  ti = args.indexOf('--tint'),
+const args = process.argv.slice(2);
+if (args.includes('--series')) series();
+const ti = args.indexOf('--tint'),
   tint = ti < 0 ? 1 : Number(args[ti + 1]) || 0,
   given = args.find((a, i) => /^#?[0-9a-f]{6}$|^\d{1,3}$/i.test(a) && (ti < 0 || i !== ti + 1)); // the hue or colour, not the number after --tint
 if (!given) {
@@ -14,6 +16,50 @@ if (!given) {
   process.exit(2);
 }
 
+// Seen by a red-blind and a green-blind reader (Machado, Oliveira, Fernandes 2009), distance in OKLab x 100
+function series() {
+  const at = n => args[args.indexOf(n) + 1] || '',
+    list = at('--series').match(/#[0-9a-f]{6}\b/gi) || [],
+    on = args.includes('--on') ? at('--on') : '#ffffff';
+  if (list.length < 2 || !/^#[0-9a-f]{6}$/i.test(on)) {
+    console.error('Usage: node palette.mjs --series "#1d5fa8,#d9762b,#b04a8f" [--on "#ffffff"]   two or more colours, six digits each');
+    process.exit(2);
+  }
+  const lin = h => h.match(/[0-9a-f]{2}/gi).map(x => ((x = parseInt(x, 16) / 255) <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)),
+    lab = ([r, g, b]) => {
+      const [l, m, s] = [
+        0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b,
+        0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b,
+        0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b,
+      ].map(Math.cbrt);
+      return [
+        0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+        1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s,
+        0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s,
+      ];
+    },
+    eyes = {
+      everyone: [[1, 0, 0], [0, 1, 0], [0, 0, 1]],
+      'red-blind': [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+      'green-blind': [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.01182, 0.04294, 0.968881]],
+    },
+    seen = (h, m) => lab(m.map(r => Math.min(1, Math.max(0, r.reduce((n, k, i) => n + k * lin(h)[i], 0))))),
+    light = h => lin(h).reduce((n, v, i) => n + v * [0.2126, 0.7152, 0.0722][i], 0),
+    bad = [];
+  for (const h of list) {
+    const [a, b] = [light(h), light(on)].sort((x, y) => y - x),
+      r = (a + 0.05) / (b + 0.05);
+    if (r < 3) bad.push(`${h} has ${r.toFixed(1)}:1 on ${on}, needs 3:1`);
+  }
+  for (let i = 1; i < list.length; i++)
+    for (const [who, m] of Object.entries(eyes)) {
+      const d = 100 * Math.hypot(...seen(list[i], m).map((v, k) => v - seen(list[i - 1], m)[k])),
+        need = who === 'everyone' ? 15 : 8;
+      if (d < need) bad.push(`${list[i - 1]} and ${list[i]} look alike to ${who} readers: ${d.toFixed(1)}, needs ${need}`);
+    }
+  console.log(bad.length ? bad.map(b => 'FAIL  ' + b).join('\n') : `PASS  ${list.length} chart colours, neighbours apart for all readers, 3:1 on ${on}`);
+  process.exit(bad.length ? 1 : 0);
+}
 const toLin = v => ((v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4),
   toByte = v => Math.round(255 * (v <= 0.0031308 ? 12.92 * v : 1.055 * v ** (1 / 2.4) - 0.055));
 function toLch(hex) {
@@ -78,7 +124,7 @@ const reach = (L, C, H, grounds, need, dir) => {
 
 const odd = args.find(a => a.startsWith('--') && !['tint', 'shadcn', 'check', 'like'].includes(a.slice(2)));
 if (odd) {
-  console.error(`There is no option ${odd}. There are: --tint, --shadcn, --check, --like`);
+  console.error(`There is no option ${odd}. There are: --tint, --shadcn, --check, --like, --series`);
   process.exit(2);
 }
 const li = args.indexOf('--like');
@@ -186,9 +232,9 @@ for (const dark of [false, true]) {
 }
 const CHART = [
   ['#1d5fa8', '#4f95e0'],
-  ['#d9762b', '#d9772f'],
+  ['#d2701f', '#d9772f'],
   ['#b04a8f', '#cc6bab'],
-  ['#b8920a', '#b89a20'],
+  ['#ab8607', '#b89a20'],
   ['#23896b', '#1f9a8a'],
 ]; // the same checked series as app.css
 if (args.includes('--shadcn')) {

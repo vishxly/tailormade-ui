@@ -61,6 +61,108 @@ A new brief (contract comparison software), built twice with identical copies of
 cleaner (8.6, 8.1) and better on a phone (8.4, 7.9). So the guide no longer hurts, as its first version did, but it has not
 shown an overall gain. The lines the judges' notes pointed to were changed afterwards and are untested.
 
+## Round six: eight skills and no skill at all
+
+23 December 2026, version 0.12. The fairest round so far, and not a good one for us. An agent that knew nothing of the skills wrote two briefs (`briefs/6-lost-property-app.md`,
+`briefs/6-goat-hire-website.md`) and ten hidden tasks for each. Nine builders made both pages with the same model and tools: the six most installed general UI skills,
+interface-design, ours, and one builder without any skill. Three judges per brief scored pictures under shuffled letters. Testers who did not know the makers did the hidden tasks with a real mouse and keyboard.
+
+| | Work tool, looks | Website, looks | Both | Tasks passed of 20 |
+|---|---|---|---|---|
+| ui-ux-pro-max | 7.9 | 8.5 | **8.2** | **19** |
+| no skill | 7.7 | **8.6** | 8.1 | 17 |
+| interface-design | 7.8 | 8.0 | 7.9 | 16 |
+| **tailormade-ui** | **8.3** | 7.4 | 7.9 | 17 |
+| impeccable | 7.5 | 8.2 | 7.8 | 18 |
+| emil-design-eng and its sister skills | 7.8 | 7.4 | 7.6 | 17 |
+| frontend-design | 7.2 | 7.9 | 7.6 | 17 |
+| hallmark | 6.7 | 7.1 | 6.9 | 16 |
+| taste-skill | 7.2 | 6.5 | 6.9 | 18 |
+
+- **First on the work tool, shared sixth on the website.** Over both, first of nine for character (8.8, level with interface-design) and first impression (8.3), but seventh for hierarchy and eighth for clean (7.0).
+- **Why the website lost.** `SKILL.md` told the agent to choose a picture drawn by code first. All three judges said that it looks like a toy. The best pages used one strong real photograph.
+- **A builder without a skill came second.** So no skill here, ours included, can claim from this test that it reliably makes better pages.
+- **Our builds took longer:** 38 and 39 minutes, the others 14 to 22. Our website was also the heaviest, 5.6 MB of page against 0.9 to 3.7.
+- **Limits:** one build per skill and brief; AI judges and testers; the judges themselves called most gaps small. impeccable was version 4.13.1, not the newest.
+
+## Round seven: after the first repairs, two builds each
+
+24 December 2026. The causes named in round six were repaired, the skill was frozen, and only then an outside agent wrote two new briefs (`briefs/7-ferry-loading-app.md`, `briefs/7-costume-hire-website.md`).
+Ours, ui-ux-pro-max and a builder without a skill made each page twice. Three judges and one tester per page, as before.
+
+| Average of two builds | Work tool, looks | Website, looks | Tasks passed of 40 |
+|---|---|---|---|
+| **tailormade-ui** | **7.4** (7.6, 7.2) | 6.6 (6.6, 6.5) | 37 |
+| no skill | 7.3 (7.9, 6.8) | 7.9 (8.2, 7.6) | 36 |
+| ui-ux-pro-max | 7.1 (7.7, 6.4) | **8.1** (8.4, 7.7) | 37 |
+
+- **Work tool: a tie.** The spread between two builds of the same entrant is larger than the gaps between entrants.
+- **Website: last, clearly.** The repaired guide had set limits on the first screen and asked for one strong photograph. The others showed the goods themselves, a row of real costumes from every decade, with the
+  form beside them. Ours showed a mood. It also made visitors send the finished message from their own mail, and repeated facts.
+- **The lesson is about guides, not about costumes:** the builder without a skill was better than the same builder with our rules. Limits that sound wise made an able designer ordinary.
+  `website.md` was rewritten once more: it no longer says what a page may contain, but what decides, and how to look at it a second time.
+
+## Round eight: twelve websites, then a look at our own guide
+
+24 December 2026, the same day, with the website guide rewritten after round seven. Two new briefs by an outside agent (`briefs/8-snooker-hall-website.md`, `briefs/8-phone-course-website.md`), two builds each.
+
+| Average of two builds | Snooker hall | Phone course | Both |
+|---|---|---|---|
+| no skill | 8.0 | 8.1 | **8.0** |
+| ui-ux-pro-max | 7.8 | 7.5 | 7.6 |
+| tailormade-ui | 7.5 | 6.8 | 7.1 |
+
+Highest for character (8.5) and lowest for clean and clear: the first screen was a clever tool that needed explaining. The best pages were a welcome.
+
+**Then an experiment on the same two briefs:** a shorter guide with five points to keep in mind, and a still shorter one that says nothing before the first version stands. Three judges saw both
+beside the pages of the others, under new letters. This is development, not proof: the guide had been changed after seeing these briefs.
+
+| Average of two builds | Snooker hall | Phone course | Both | Clean |
+|---|---|---|---|---|
+| no skill | 7.5 | 7.9 | 7.7 | 6.9 |
+| ours, nothing said beforehand | 7.6 | 7.8 | 7.7 | 7.9 |
+| ours, five points | 8.0 | 7.1 | 7.5 | 8.1 |
+
+- **Level with no skill now, no longer behind it,** and cleaner. One page of ours (8.8) was first with all three judges: its picture shows this one building, not the trade's usual symbol.
+- What the judges still faulted in ours was repaired afterwards: grain in rendered pictures, no button in the header, an empty column beside the form. **These repairs have not been judged yet.**
+
+## Round nine: the short guide
+
+24 December 2026. Two new briefs by an outside agent (`briefs/9-mine-tour-website.md`, `briefs/9-voting-tool-website.md`), the skill frozen before anyone here read them. Two builds each, three judges per site, a tester for every page.
+
+| | Mine tour, looks | Voting tool, looks | Both | Tasks passed of 40 |
+|---|---|---|---|---|
+| tailormade-ui | **7.9** (8.3, 7.4) | 7.4 (7.7, 7.1) | 7.6 | 36 |
+| no skill | 7.1 (8.2, 6.0) | **8.5** (8.6, 8.3) | 7.8 | 35 |
+
+- **A tie.** Ours won the site for a place and lost the site for a tool that is used on the page. There a rule of ours sent the form, which the brief wanted on the page at once, to the bottom.
+  That rule now makes the difference between the two kinds of site. **The change has not been tested.**
+- Ours were cleaner (8.0 against 7.2) and more even: the worst was 7.1, the worst without a skill 6.0.
+- One page of ours passed only 7 of 10 tasks, mostly because it said "thank you" and "nothing has been sent" in one breath. That wording came from our guide and is changed.
+- A shorter version of the guide was built once per site (6.9 and 7.7) and brought no gain. Its second pair of builds was stopped, because it could not have changed the decision.
+- ui-ux-pro-max did not take part in this round.
+
+**What can be said today:** on work tools the skill is level with the best we tested, on websites level with a good model that has no guide, with cleaner and more even pages. It cannot be said that it is the best in the world, and nobody
+should say it about any skill on the strength of such tests.
+
+## Round ten: studio mode
+
+24 December 2026. The owner asked for more than 9 out of 10 in every point. More rules had made pages worse, so this time the way of working was changed (`references/studio.md`): three versions, a blind choice, up to three rounds of
+repairs judged by fresh reviewers, a tester, last repairs. Two new briefs by an outside agent (`briefs/10-clear-ice-website.md`, `briefs/10-family-photos-website.md`). The rivals had one builder each and 90 minutes, with leave to start over; they
+used 23, 25, 48 and 69. Six judges per site, each entrant first equally often, and a tester for every page.
+
+| | Clear ice, looks | Family photos, looks | Both | Tasks passed of 20 |
+|---|---|---|---|---|
+| tailormade-ui, studio mode | 7.8 | **8.4** | 8.1 | **20** |
+| ui-ux-pro-max | **8.4** | 7.9 | 8.1 | 18 |
+| no skill | 7.9 | 8.1 | 8.0 | 16 |
+
+- **Looks: a tie.** First with five of six judges on one site, last by a little on the other. No page of anyone reached 9.
+- **Use: the best result of all rounds.** Both pages passed every hidden task. The tester inside the studio mode had found, among other things, a phone number that the builder had made up, and ten billion boxes that could be ordered.
+- **The repairs work.** Eight new reviewers compared the pages before and after them, half in one order, half in the other: eight of eight chose the repaired page (7.2 to 8.4 and 7.4 to 8.2).
+- **It is dear.** Written text about three to four times that of a rival, everything read, mostly pictures, about ten times. The time was the same, the effort was not: this is not a comparison of equals.
+- One page per entrant and site. Two sites. AI judges.
+
 ## Coverage: shadcn/ui, BoardUI, 21st.dev, Vibrant Design
 
 Not a judged round. On 22 December 2026 the parts these sites list were compared with ours. Missing and then built: AI chat, ten kinds of chart,

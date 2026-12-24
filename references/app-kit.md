@@ -22,7 +22,7 @@ const COLUMNS = [{ key: 'name', label: 'Customer' }, { key: 'ship', label: 'Ship
 <SidePanel open={!!order} title={order?.name ?? ''} behind={[list]} onClose={() => { setOpenId(null); table.current.focus(); }}>
   <OrderDetails order={order} />
 </SidePanel>
-<Board columns={STAGES} cards={cards} onChange={(next, { before }) => { setCards(next); toast('Moved', () => setCards(before)); }} />
+<Board columns={STAGES} cards={cards} onChange={(next, { before }) => { setCards(next); toast('Moved', { action: 'Undo', onAction: () => setCards(before) }); }} />
 ```
 
 The parent needs a height for the table (`display: flex` or a fixed height). Table cells and board cards are drawn by
@@ -64,6 +64,9 @@ In React, any of these: `<Part draw={root => sankey(root, { label, links })} dat
 
 Each function has its options in the comment above it. Complete screens: `examples/app/`.
 
+**Undo** takes back one action. Putting an old copy of everything back is only safe while nothing else has changed: a new message with Undo therefore replaces the one before.
+Messages stand at the lower left; if the next control is there, raise them with `--below`.
+
 ```js
 import { dataTable } from './assets/app/app.js';
 const table = dataTable(box, { label: 'Orders', noun: ['order', 'orders'], sort: { key: 'ship' },
@@ -90,22 +93,13 @@ node <skill>/scripts/app-check.mjs page.html --root . --states loading,empty,err
 node <skill>/scripts/app-check.mjs index.html --site          # a website: no states, long words only warn
 ```
 
-It opens the page on phone, tablet and desktop, light and dark, at 360 wide and on both sides of every breakpoint in its styles, and fails it for: low contrast, small
-targets, missing names or labels, sideways scrolling (also inside the main area), text over text, boxes that
-only a mouse can use, controls pushed out of their box, script errors, missing files, long text that breaks the layout, invisible or covered focus,
-keyboard traps, windows and menus with no role or name or that ignore Escape or lose focus, missing loading,
-empty or error states, motion that ignores reduced motion, and too many elements. It also asks (LOOK) about wide grey scrollbars, one action printed on every row,
-more than four colours, slow or `transition: all` controls, what jumps while the page loads on a slow line, texts cut
-to "…", sliced or cut off by their box, states that wipe the whole screen, and signs of a generic look. Treat those as faults
-unless you can say why not.
+It opens the page on phone, tablet and desktop, in light and dark, at 360 wide and at both sides of every breakpoint, and fails it for low contrast, small targets, missing names,
+sideways scrolling, text over text, boxes only a mouse can use, script errors, missing files, long names and one unbreakable word in texts and fields, invisible, covered or lost focus
+(also after Enter opens another view), keyboard traps, windows and menus that ignore Escape or lose focus, forms that do nothing, missing states, motion that ignores reduced motion.
+It asks (LOOK) about wide scrollbars, one word on every row, more than four colours, things that jump while loading, pages over 2.2 MB, cut texts, and measures craft: lines 1 to 3px off, uneven
+gaps, icons off the middle, faked bold. Treat a LOOK as a fault unless you can say why not.
 
-**It measures craft too** (LOOK `craft`), on every size: a line that starts 1 to 3px off the one above, one gap that differs by 2px, an icon off the middle of its button, an inner
-corner rounder than its box allows, bold or italic faked by the browser, tight or endless lines, thin small letters, and fields that make iPhones zoom. It also turns the
-phone on its side, sets letters wider, and walks through the widths of parts that follow their own container.
-
-It presses up to 16 different buttons once to find windows and menus, and sends up to three forms, first empty, then filled in. It fails a form that only
-loads the page again, does nothing, breaks, opens a blank frame or loads the site into its own frame, and it checks the result like any other screen.
-Requests that could change data are blocked while it does, so what your server answers is still yours to test.
+It presses up to 16 buttons and sends up to three forms, first empty, then filled in. Requests that could change data are blocked meanwhile, so what your server answers is still yours to test.
 
 **States:** show each one at `?state=loading`, `?state=empty` and `?state=error` in development builds. If a
 screen truly lacks one, pass the rest with `--states`, and say so. The check runs your page's code, so use
@@ -119,6 +113,6 @@ it on a local or test address, never on live data.
 3. If a FAIL is wrong for this screen, say which and why.
 4. Judge each LOOK by eye from the screenshots.
 5. A pass means nothing is broken. It does not mean the screen is good. A screen can pass and still be dull, cramped
-   and slow to read. Do the second look in SKILL.md section 6 every time.
+   and slow to read. Do the second look in SKILL.md section 4 every time.
 6. It does not drag, send twice or press Stop, and it writes only one plain sentence. Test those by hand; a real mouse finds bugs that scripted events miss.
 7. Changed the check itself? Run `node <skill>/scripts/app-check.test.mjs`, which breaks a good screen in over 60 ways.
