@@ -8,6 +8,8 @@
 - ui-ux-pro-max and frontend-design were not in round two. Other skills were not tested at all.
 - Several website rules were added after round two from the judges' notes, and have not been tested since.
 
+**In short, 25 December 2026.** A smaller model makes clearly better pages with this skill (round fourteen). The largest model designs as well or better without our advice; what it can use are the check, the tested parts and fresh eyes.
+
 ## How it was done
 
 Each skill built the same page from the same brief, with the same model, tools and time guide. Judges were separate
@@ -179,6 +181,7 @@ used 23, 25, 48 and 69. Six judges per site, each entrant first equally often, a
   search that breaks on a bracket, reported both and left them in. They also changed the looks least: the smallest text, the plainest first screen.
 - Nobody repaired four faults of the work tool: a form that empties itself, impossible heights, delete without undo, focus lost after delete.
 - One build per page and entrant. Two pages. AI judges and testers.
+- Found later: our phone pictures were taken without a touch screen, so pages that enlarge their buttons for fingers (ours and that of ui-ux-pro-max) looked worse than they are. Corrected since round thirteen.
 
 ## Round twelve: the same test after the repair, with two new pages
 
@@ -196,6 +199,46 @@ same places. It was frozen, and only then did we look at the two new pages (`bri
 - **Everybody repaired every fault.** These two lists were easier than those of round eleven, so the better number does not show that our guide finds more than the others.
 - The testers found one new fault in ours: a menu that stays at the top covered the field one was typing in. Both points were added to `refine.md` after the test and have not been tested.
 - One build per page and entrant. Two pages. AI judges and testers. Between rounds only our own skill was changed.
+
+## Round thirteen: harder faults, repair rounds, and another loss in looks
+
+25 December 2026. Three new pages (`briefs/13-meteorite-desk-improve/`, `briefs/13-falconry-sheet-improve/`, `briefs/13-piano-tuner-improve/`) with 14 hidden faults each, at least six of them visible only in a certain state or after a certain order of actions.
+Ours was judged twice: as built, and after two rounds of repairs (a fresh reviewer, a tester, a blind choice between old and new). The rivals had up to 40 minutes, our first build 12. Four judges per page.
+
+| Overall | Website | Record beside a list | Sheet filled in in place | Faults repaired of 42 | Kept of 30 |
+|---|---|---|---|---|---|
+| no skill | **8.5** | **8.2** | 7.0 | 38 | 28 |
+| ui-ux-pro-max | 8.0 | 7.8 | 7.3 | 40 | 26 |
+| tailormade-ui, after repairs | 8.0 | 7.3 | **7.6** | **41** | **29** |
+| tailormade-ui, as built | 7.5 | 7.4 | 6.5 | **41** | **29** |
+
+- **Looks: ours last on all three pages,** with and without repairs. On the morning of the test we had added a line to `refine.md`: "What was loud stays loud. Paler is not better." So our work tools kept the old beige ground, and nearly every judge wrote that they still look dated.
+- **Function: the most faults repaired and the most things kept.** On the sheet, no skill missed four faults, wrong numbers saved without a word among them.
+- **The repair rounds** brought half a point, nothing and one point. Useful, not a cure: on the website the reviewer asked for a more compact opening, and the best part of the page shrank.
+- `refine.md` was rewritten once more: first a new skin, designed as freely as a new page, then the lists of what to try and what must stay.
+
+## Round fourteen: who gains from the skill?
+
+25 December 2026. The question of a user: if a strong model makes good pages without a skill, what is the skill for? Two new pages (`briefs/14-wig-room-improve/`, `briefs/14-miniature-railway-improve/`), 14 hidden faults each. Two builds per page and way, one for ui-ux-pro-max,
+by a large model (Claude Opus 5.6) and by a smaller one (Claude Sonnet 5.6). Nobody got repair rounds. Four or five judges per page and line-up; they did not know that there were two models.
+
+| Average of both pages | Overall | Each build | Faults repaired |
+|---|---|---|---|
+| **Smaller model,** tailormade-ui | **7.8** | 6.9, 7.8, 8.5, 7.9 | **56 of 56** |
+| Smaller model, no skill | 6.8 | 7.0, 6.3, 6.6, 7.2 | 53 of 56 |
+| Smaller model, ui-ux-pro-max | 6.8 | 6.8, 6.7 | 26 of 28 |
+| **Large model,** no skill | **8.0** | 7.6, 8.0, 8.2, 8.2 | 55 of 56 |
+| Large model, tailormade-ui | 7.6 | 6.7, 7.8, 7.9, 8.1 | **56 of 56** |
+| Large model, tailormade-ui without its advice on looks | 7.5 | 7.2, 7.4, 7.3, 8.1 | 55 of 56 |
+| Large model, ui-ux-pro-max | 7.6 | 7.4, 7.7 | 28 of 28 |
+
+- **A smaller model gains a full point.** One of our four builds was first with all ten judges. A page of the smaller model with the skill comes near the large model without one; they were judged in different line-ups, so take that with care.
+- **The largest model loses by reading us,** even without our advice on looks. The builders' logs show why: with the skill they began to design after six to ten minutes instead of four, ran the check five to ten times, and finished later, with fewer looks at their own page for the time.
+- **What helps the largest model is the finish, afterwards.** The four pages it had made without a skill got one pass of ours: use the page wrongly, run the check once, repair, keep the look. It found 37 real faults, although three of the four pages had passed all 14 hidden points: very long
+  words that push a phone page to several times its width, a second click that hits the next person, fares counted wrongly for `1e3`, lost keyboard focus. Failures of our own check went from 51 to 0. Two reviewers per page compared before and after without knowing which was which: six of eight saw no difference that matters, two preferred the finished one, none the old.
+- **So the skill now says who should read what, and when** (`SKILL.md`, section 1).
+- In the table the scores of the large model come from two line-ups; the pages without a skill were in both and got 8.0 each time.
+- Two pages of one kind of job, improving what exists. AI judges and testers.
 
 ## Coverage: shadcn/ui, BoardUI, 21st.dev, Vibrant Design
 

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mews sheet</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<h1>MEWS SHEET - weights and food</h1>
+<div class="bar">
+  <button id="prev">&lt; Week before</button>
+  <b id="week"></b>
+  <button id="next">Next week &gt;</button>
+  <button id="carry">Carry over last week</button>
+  <button id="undo">Undo</button>
+  <button id="text">Text for the log book</button>
+  <a href="thawing.html">Thawing card</a>
+</div>
+<div class="bar">
+  <label>Find <input id="find" size="18"></label>
+  <label>Thaw per day (g) <input id="limit" size="6" inputmode="decimal"></label>
+  <span id="count"></span>
+</div>
+<p id="over" class="warn" role="status"></p>
+<div class="sheet">
+  <table class="big">
+    <thead id="head"></thead>
+    <tbody id="rows"></tbody>
+    <tfoot id="foot"></tfoot>
+  </table>
+</div>
+<p class="hint">Fly: <span class="sq ready"></span> ready to fly <span class="sq heavy"></span> too heavy <span class="sq light"></span> too light.
+Empty = not fed yet, 0 = fasting day.
+Enter or arrow down = next bird, arrow up = bird above, / = find, F2 = note, Alt+Z = undo.</p>
+<form id="add" class="bar">
+  <b>New bird</b>
+  <label>Name <input id="aName" size="20"></label>
+  <label>Species <input id="aSpecies" size="16"></label>
+  <label>Flying weight from <input id="aLo" size="5" inputmode="decimal"></label>
+  <label>to <input id="aHi" size="5" inputmode="decimal"></label>
+  <button>Add bird</button>
+</form>
+<textarea id="log" rows="11" readonly hidden aria-label="Text for the log book"></textarea>
+<div id="back" class="back" hidden>
+  <div class="box">
+    <b id="noteFor"></b>
+    <textarea id="note" rows="5" aria-label="Note"></textarea>
+    <button id="noteSave">Save note</button>
+    <button id="noteCancel">Cancel</button>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

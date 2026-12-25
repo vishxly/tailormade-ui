@@ -2,6 +2,17 @@
 
 The number is in `SKILL.md` under `metadata`. First digit: parts or commands work differently and old pages need changes. Second: something new. Third: repairs.
 
+## 0.14.0, 25 December 2026
+
+Four more blind rounds on seven new pages (`evals/results.md`, rounds thirteen and fourteen). A smaller model gains a full point with this skill. The largest model loses half a point by reading it before it designs, so the skill now says who reads what, and when.
+
+- **The largest models design first and alone,** then come back for one finishing pass (`SKILL.md`, section 1). On four finished pages it found 37 real faults and left the look as it was.
+- **`references/refine.md` once more:** a new skin first, drawn as freely as a new page, then what must stay, then a list of ways to use a page wrongly. The lines that asked for restraint are gone.
+- **`references/app.md`:** the table of limits is replaced by the ten places where work screens really lose their marks, collected from the judges' remarks on about forty of them.
+- **The check measures what reviewers name again and again:** words broken in the middle, tiny letters on phones, "Delete" beside another button, fields side by side at different heights, boxes that stick out or nearly end together, a page that is not in the middle, a column with five lines
+  beside one with room, words on the edge of their box, a fixed bar that hides what one jumps to. It no longer stops at a form field called `children`.
+- **Repair rounds and three drafts** in `references/studio.md`, for pages that matter. `studio.mjs --first` photographs only first screens; phones are photographed as touch screens, and a bar that sticks to the lower edge no longer lies across the picture.
+
 ## 0.13.1, 24 December 2026
 
 In a blind test of improving existing pages we came last, because `references/refine.md` held back too much (`evals/results.md`, rounds eleven and twelve). It is rewritten: a list of ways to use a page wrongly, a clear line between

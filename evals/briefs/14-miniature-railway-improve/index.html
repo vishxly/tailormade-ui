@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holm Lane Miniature Railway</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<header class="top">
+  <h1>Holm Lane Miniature Railway</h1>
+  <p>Real steam, seven and a quarter inches wide. Run by volunteers since 1974.</p>
+  <p>Telephone <a href="tel:01632960148">01632 960148</a></p>
+</header>
+<nav class="menu">
+  <a href="#welcome">Welcome</a> |
+  <a href="#days">When we run</a> |
+  <a href="#fares">Fares</a> |
+  <a href="#engines">Our engines</a> |
+  <a href="#birthdays">Birthday trains</a> |
+  <a href="#visit">Before you come</a> |
+  <a href="#find">Find us</a>
+</nav>
+<main>
+
+<section id="welcome" class="box">
+  <h2>Welcome aboard!!</h2>
+  <svg width="260" height="90" viewBox="0 0 260 90" role="img" aria-label="Drawing of a small steam engine with one carriage">
+    <rect x="20" y="30" width="60" height="35" fill="#8a1f2b"/><rect x="62" y="12" width="28" height="53" fill="#5c1019"/>
+    <rect x="30" y="14" width="9" height="16" fill="#222"/><rect x="110" y="32" width="110" height="33" fill="#d9a441"/>
+    <circle cx="35" cy="70" r="11" fill="#222"/><circle cx="68" cy="70" r="11" fill="#222"/>
+    <circle cx="130" cy="71" r="9" fill="#222"/><circle cx="200" cy="71" r="9" fill="#222"/>
+    <rect x="0" y="81" width="260" height="4" fill="#777"/>
+  </svg>
+  <p>Our little line goes twice round Holm Wood, over the brook and through the tunnel. The ride is 1,100 yards long and takes about nine minutes. You sit astride the carriages, so trousers are best.</p>
+  <p class="next">Next running day: <b id="next">see the list below</b></p>
+</section>
+
+<section id="days" class="box">
+  <h2>When we run</h2>
+  <p>Trains run from 11 am to 4 pm. The last train leaves at 3.45 pm. If it pours we stop.</p>
+  <p><label for="month">Show me</label>
+    <select id="month" name="month">
+      <option value="">All of 2027</option>
+      <option value="4">April</option>
+      <option value="5">May</option>
+      <option value="6">June</option>
+      <option value="7">July</option>
+      <option value="8">August</option>
+      <option value="9">September</option>
+      <option value="10">October</option>
+    </select></p>
+  <ul id="daylist">
+    <li data-month="4">Sunday 4 April</li>
+    <li data-month="4">Sunday 18 April</li>
+    <li data-month="5">Sunday 2 May</li>
+    <li data-month="5">Sunday 16 May</li>
+    <li data-month="5">Sunday 30 May</li>
+    <li data-month="6">Sunday 13 June</li>
+    <li data-month="6">Sunday 27 June</li>
+    <li data-month="7">Sunday 11 July</li>
+    <li data-month="7">Sunday 25 July</li>
+    <li data-month="9">Sunday 5 September</li>
+    <li data-month="9">Sunday 19 September</li>
+    <li data-month="10">Sunday 3 October</li>
+    <li data-month="10">Sunday 17 October</li>
+    <li data-month="10">Sunday 31 October</li>
+  </ul>
+  <p id="none" role="status">No trains this month. The boilers are being tested.</p>
+</section>
+
+<section id="fares" class="box">
+  <h2>Fares</h2>
+  <table class="prices">
+    <tr><th scope="row">Adult</th><td>£4.50</td></tr>
+    <tr><th scope="row">Child (2 to 15)</th><td>£3.00</td></tr>
+    <tr><th scope="row">Dog on a lead</th><td>£1.00</td></tr>
+  </table>
+  <p>Under 2s ride free on a lap. Parties of 10 or more people get 10% off everything. Cash or card.</p>
+  <h3>What will it cost us?</h3>
+  <form id="fareform">
+    <p><label for="adults">Adults</label> <input type="number" id="adults" name="adults" value="2"></p>
+    <p><label for="children">Children</label> <input type="number" id="children" name="children" value="2"></p>
+    <p><label for="dogs">Dogs</label> <input type="number" id="dogs" name="dogs" value="0"></p>
+    <p><button type="button" id="work">Work it out</button>
+    <button id="again">Start again</button></p>
+  </form>
+  <p id="total" role="status"></p>
+</section>
+
+<section id="engines" class="box">
+  <h2>Our engines</h2>
+  <p>Click on an engine to read about her.</p>
+  <div class="picks">
+    <div class="pick on">Little Nell</div>
+    <div class="pick">Black Tom</div>
+    <div class="pick">Duchess of Holm</div>
+  </div>
+  <div class="engine">
+    <h3>Little Nell</h3>
+    <p>Built in 1974 by our founder Walter Pask in his garage. Green once, now red. She pulls four carriages and never complains.</p>
+  </div>
+  <div class="engine" hidden>
+    <h3>Black Tom</h3>
+    <p>Came to us from a seaside pier in 1988. Loud whistle. Small children may like to cover their ears.</p>
+  </div>
+  <div class="engine" hidden>
+    <h3>Duchess of Holm</h3>
+    <p>The big one. She comes out on the last running day of each month.</p>
+    <table class="spec">
+      <tr><th>Built</th><th>Wheels</th><th>Weight</th><th>Boiler pressure</th><th>Pulls</th></tr>
+      <tr><td>1996 to 2003</td><td>4-6-2</td><td>610 kilograms</td><td>100 pounds per square inch</td><td>Eight carriages</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="birthdays" class="box">
+  <h2>Birthday trains</h2>
+  <p>Have the whole railway for one hour on a Saturday, with a flag, a whistle and a go in the signal box. £85 for up to 12 children. Bring your own cake.</p>
+  <form id="party" novalidate>
+    <p><label for="name">Your name</label> <input type="text" id="name" name="name" autocomplete="name"></p>
+    <p><label for="phone">Telephone</label> <input type="tel" id="phone" name="phone" autocomplete="tel"></p>
+    <p><label for="date">Which day</label> <input type="date" id="date" name="date"></p>
+    <p><label for="notes">Anything else</label> <textarea id="notes" name="notes" rows="3"></textarea></p>
+    <p><button type="submit">Ask for a train</button></p>
+  </form>
+  <p id="answer"></p>
+</section>
+
+<section id="visit" class="box">
+  <h2>Before you come</h2>
+  <ul>
+    <li>Keep your feet on the footboards and your hands in.</li>
+    <li>No flip flops on the trains please.</li>
+    <li>The tea hut takes cash only.</li>
+    <li>There is one step up to the platform. Ring us and we will put the ramp out.</li>
+  </ul>
+  <p>The full list is on the <a href="byelaws.html">Byelaws</a> page.</p>
+</section>
+
+<section id="find" class="box">
+  <h2>Find us</h2>
+  <p>The Old Goods Yard, Holm Lane, Netherby Holm, NH7 2QT</p>
+  <p>Turn off by the water tower and follow the smoke. Free parking for 30 cars. Bus 14 stops at the gate.</p>
+  <p>Ring Maureen on <a href="tel:01632960184">01632 960148</a>, any evening before 8 pm.</p>
+</section>
+
+</main>
+<footer class="foot">Holm Lane Miniature Railway Society. Website by Maureen's nephew.</footer>
+<script src="app.js"></script>
+</body>
+</html>

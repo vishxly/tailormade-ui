@@ -1,0 +1,27 @@
+body { margin: 8px; background: #d8d4c4; color: #000; font: 12px Verdana, Arial, sans-serif; }
+h1 { margin: 0 0 8px; padding: 3px 6px; background: #4a4a7a; color: #fff; font-size: 14px; }
+a { color: #0000cc; }
+.bar { margin-bottom: 6px; padding: 4px; background: #c4c0b0; border: 2px outset #eee; }
+.bar label { margin-right: 8px; }
+button { padding: 1px 6px; background: #d4d0c8; border: 2px outset #fff; font: 11px Verdana, Arial, sans-serif; }
+input, textarea { border: 2px inset #ccc; background: #fff; font: 12px Verdana, Arial, sans-serif; }
+table { border-collapse: collapse; background: #fff; }
+th, td { padding: 2px 4px; border: 1px solid #888; text-align: left; font-size: 12px; }
+th { background: #b8b4d0; }
+.warn { min-height: 15px; margin: 4px 0; color: #b00000; font-weight: bold; }
+.hint { color: #444; font-size: 11px; }
+.sheet { overflow: hidden; }
+.big { width: 1150px; }
+.big tbody th { width: 190px; background: #eceadc; font-weight: normal; }
+.big td input { width: 44px; text-align: right; }
+.big .num { text-align: right; }
+.big .o { display: block; color: #b00000; font-size: 10px; font-weight: bold; }
+.sq { display: inline-block; width: 12px; height: 12px; border: 1px solid #333; vertical-align: middle; }
+.ready { background: #3a9b3a; }
+.heavy { background: #c0392b; }
+.light { background: #3b78c2; }
+#log { width: 100%; box-sizing: border-box; }
+.back { position: fixed; inset: 0; background: rgba(0, 0, 0, .4); }
+.back[hidden] { display: none; }
+.box { width: 280px; margin: 120px auto; padding: 8px; background: #d4d0c8; border: 3px outset #fff; }
+.box textarea { display: block; width: 100%; box-sizing: border-box; margin: 6px 0; }

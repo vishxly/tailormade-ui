@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Photographs several versions of a page in the same way and puts them into folders A, B, C … in a random order, so that whoever chooses cannot know which is which. No dependencies.
-//   node studio.mjs shoot <round folder> <version> <version> [...] [--reviewers 3] [--also "index.html?item=7"]
+//   node studio.mjs shoot <round folder> <version> <version> [...] [--reviewers 3] [--also "index.html?item=7"] [--first]
 // Every reviewer gets a folder of their own, 1, 2, 3 …, and each version stands first equally often: people and models lean to what they see first.
 // A version is a folder with an index.html, or an address. Each letter gets: 1-first-screen, 2-page-1.. (1440 wide, top to bottom), 3-phone (390 wide, cut into columns), 4-also-1.. if asked for.
+// --first: only what one sees before scrolling, on a computer and on a phone. For choosing between quick drafts.
 //   node studio.mjs reveal <round folder> 2B     says which version was B for reviewer 2. Only after the choice.
 //   node studio.mjs keep <folder> <copy>         copies a version before it is changed, so that a repair that makes it worse can be taken back
 import fs from 'node:fs';
@@ -14,6 +15,8 @@ import { openBrowser } from './chrome.mjs';
 const [job, round, ...rest] = process.argv.slice(2),
   also = [];
 for (let i; (i = rest.indexOf('--also')) >= 0; ) also.push(rest.splice(i, 2)[1]);
+const fi = rest.indexOf('--first'),
+  only = fi >= 0 && !!rest.splice(fi, 1);
 const ri = rest.indexOf('--reviewers'),
   reviewers = ri < 0 ? 3 : +rest.splice(ri, 2)[1];
 const versions = rest,
@@ -66,7 +69,11 @@ const b = await openBrowser('studio');
 let failed = 0;
 try {
   for (const d of ['Page', 'Runtime']) await b.send(d + '.enable');
-  const size = (w, h) => b.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 600 }),
+  // A phone is a touch screen: pages that make their buttons larger for fingers must be seen that way
+  const size = async (w, h) => {
+      await b.send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: 1, mobile: w < 600 });
+      await b.send('Emulation.setTouchEmulationEnabled', { enabled: w < 600 });
+    },
     save = (file, clip) =>
       b
         .send('Page.captureScreenshot', { format: 'png', ...(clip ? { captureBeyondViewport: true, clip: { ...clip, scale: 1 } } : {}) })
@@ -82,6 +89,8 @@ try {
       b.run(
         `(async () => { const w = ms => new Promise(r => setTimeout(r, ms)), h = () => document.documentElement.scrollHeight;
           for (let y = 0; y < h() && y < 24000; y += 500) { scrollTo({ top: y, behavior: 'instant' }); await w(110); }
+          // a bar that sticks to the lower edge while one scrolls would lie across the middle of a picture of the whole page
+          for (const e of document.querySelectorAll('body *')) { const s = getComputedStyle(e); if (s.position === 'sticky' && s.top === 'auto' && s.bottom !== 'auto') e.style.setProperty('position', 'static', 'important'); }
           scrollTo({ top: 0, behavior: 'instant' }); await w(500); return Math.min(h(), 16000); })()`,
       );
   const shots = path.join(round, '.shots'),
@@ -95,7 +104,7 @@ try {
       await size(1440, 900);
       await go(base);
       await save(path.join(dir, '1-first-screen.png'));
-      const h = await tall();
+      const h = only ? 0 : await tall();
       for (let y = 0, k = 1; y < h; y += 1500, k++) if (h - y > 60) await save(path.join(dir, `2-page-${k}.png`), { x: 0, y, width: 1440, height: Math.min(1500, h - y) });
       for (const [k, a] of also.entries()) {
         await go(new URL(a, base).href);
@@ -107,6 +116,13 @@ try {
       }
       await size(390, 844);
       await go(base);
+      if (only) {
+        await save(path.join(dir, '3-phone.png'));
+        good.push(i);
+        console.log(`Version ${i + 1} of ${versions.length} photographed`);
+        server?.close();
+        continue;
+      }
       const ph = await tall(),
         cut = 1500,
         columns = [];

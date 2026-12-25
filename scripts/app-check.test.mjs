@@ -1,5 +1,5 @@
 // Proves the check still catches what it promises: breaks a good screen in one way at a time and expects that one finding.
-//   node scripts/app-check.test.mjs [name filter]      Takes about ten minutes, five browsers at a time. Needs what app-check.mjs needs.
+//   node scripts/app-check.test.mjs [name filter]      Takes about twelve minutes, five browsers at a time. Needs what app-check.mjs needs.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -325,6 +325,61 @@ const cases = [
     'LOOK',
   ],
   [
+    'a form with a field called children',
+    js(ask.replace('<textarea', '<input name="children" aria-label="Children" class="a-input" style="font-size:16px"><textarea'), 'ask.onsubmit = e => { e.preventDefault(); out.textContent = m.value ? "Thank you, we will write back" : "Please write a message"; if (!m.value) m.focus(); }'),
+    'no fail',
+  ],
+  [
+    'seen: a word broken in the middle',
+    js('<div style="flex:none;width:64px;overflow-wrap:anywhere;font-size:14px">Mountain Clothbound</div>'),
+    'craft', 'LOOK', 'none', /broken in the middle/,
+  ],
+  [
+    'seen: tiny letters on a phone',
+    js('<p style="flex:none;font-size:10px">69 days old</p>'),
+    'craft', 'LOOK', 'none', /under 12px on a phone/,
+  ],
+  [
+    'seen: delete beside another button on a phone',
+    js(`<div style="flex:none;display:flex;gap:6px"><button ${B.replace('display:block;', '')}>Urgent</button><button ${B.replace('display:block;', '')}>Delete</button></div>`),
+    'craft', 'LOOK', 'none', /a thumb slips/,
+  ],
+  [
+    'seen: two fields side by side, one lower',
+    js('<form style="flex:none;display:grid;grid-template-columns:120px 120px;gap:12px"><label>Miles from the race point to the loft<input class="a-input" style="display:block;width:100%"></label><label>Yards<input class="a-input" style="display:block;width:100%"></label></form>'),
+    'craft', 'LOOK', 'none', /stand \d+px apart in height/,
+  ],
+  [
+    'seen: a box that sticks out past the text above',
+    '<!doctype html><html lang="en"><title>Club</title><meta name="viewport" content="width=device-width"><body style="margin:0"><main style="padding:16px"><h1>Club</h1><div style="width:300px"><h2 style="margin:0 0 0 8px">Join us</h2><div style="border:1px solid;height:80px">Your name</div></div></main></body></html>',
+    'craft', 'LOOK', 'none', /sticks out 8px/,
+  ],
+  [
+    'seen: two boxes that nearly end together',
+    js('<div style="flex:none;width:340px"><div style="border:1px solid;height:60px;width:320px">One</div><div style="border:1px solid;height:60px;width:306px">Two</div></div>'),
+    'craft', 'LOOK', 'none', /end 14px apart/,
+  ],
+  [
+    'seen: a page that is not in the middle',
+    '<!doctype html><html lang="en"><title>Desk</title><meta name="viewport" content="width=device-width"><body style="margin:0"><main style="margin:0 64px 0 24px"><h1>Desk</h1><section style="border:1px solid;height:300px">Shelves</section></main></body></html>',
+    'craft', 'LOOK', 'none', /begins 24px from the left and ends 64px/,
+  ],
+  [
+    'seen: five lines beside a column with room',
+    js('<table style="flex:none;width:700px;table-layout:fixed;border-collapse:collapse"><tr><th style="width:400px">Place</th><th style="width:110px">Caller</th><th>Note</th></tr>' + ['Gutter', 'Pram', 'Chimney', 'Hedge'].map((p, i) => `<tr><td>${p}</td><td>${i ? 'Ann Lee' : 'The Ancient Society of Allotment Holders and Sweet Pea Growers of Upper Edge'}</td><td>none</td></tr>`).join('') + '</table>'),
+    'craft', 'LOOK', 'none', /to spare in every row/,
+  ],
+  [
+    'seen: words on the lower edge of their box',
+    js('<div style="flex:none;border:1px solid;width:120px;height:48px;padding-top:12px;box-sizing:border-box;line-height:18px">Black Pepper Tomme</div>'),
+    'craft', 'LOOK', 'none', /touch the lower edge/,
+  ],
+  [
+    'seen: a bar that hides what one jumps to',
+    '<!doctype html><html lang="en"><title>Club</title><meta name="viewport" content="width=device-width"><body style="margin:0"><header style="position:sticky;top:0;height:56px;background:#fff">Club</header><main><h1>Club</h1><div style="height:2000px"></div><label>Name <input style="font-size:16px;height:44px"></label></main></body></html>',
+    'craft', 'LOOK', 'none', /stays at the top and hides/,
+  ],
+  [
     'bars that fill a phone on its side',
     js('<div style="position:fixed;inset:auto 0 0;height:170px;background:Canvas">Basket</div>'),
     'fit-height',
@@ -492,7 +547,7 @@ const cases = [
   ],
 ].filter(c => !process.argv[2] || c[0].includes(process.argv[2]));
 
-const check = ([name, html, want, level = 'FAIL', states = 'none'], i) =>
+const check = ([name, html, want, level = 'FAIL', states = 'none', words = /./], i) =>
   new Promise(done => {
     const file = path.join(dir, `examples/app/t${i}.html`);
     fs.writeFileSync(file, html);
@@ -524,7 +579,7 @@ const check = ([name, html, want, level = 'FAIL', states = 'none'], i) =>
         want === 'no fail'
           ? !found.some(f => f.level === 'FAIL')
           : want
-            ? found.some(f => f.rule === want && f.level === level)
+            ? found.some(f => f.rule === want && f.level === level && words.test(f.text))
             : !found.length,
         name,
         `expected ${want || 'nothing'}, got\n      ${seen}`,

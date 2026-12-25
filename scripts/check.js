@@ -205,6 +205,9 @@
     }
   }
   for (const i of document.images) if (!i.hasAttribute('alt')) out.names.push(`<img> no alt: ${i.src.slice(-40)}`);
+  // A form with a field called "children" answers form.children with that field
+  const under = Object.getOwnPropertyDescriptor(Element.prototype, 'children').get,
+    inside = e => [...under.call(e)];
   const root = document.documentElement,
     all = [...document.body.querySelectorAll('*')].filter(shown),
     hasText = e =>
@@ -445,8 +448,8 @@
       t.length < 24 &&
       shown(e) &&
       (!cell ||
-        [...cell.parentElement.children].findIndex(c => c.innerText.trim()) <
-          [...cell.parentElement.children].indexOf(cell)) &&
+        inside(cell.parentElement).findIndex(c => c.innerText.trim()) <
+          inside(cell.parentElement).indexOf(cell)) &&
       !e.closest('nav,th,[role=rowheader],[role=tablist],[aria-hidden=true]')
     )
       (words[t] ??= []).push(e);
@@ -497,15 +500,15 @@
   if (eyebrows.length > 2) sign(`Small capitals above ${eyebrows.length} headings`, eyebrows[0]);
   for (const e of all)
     if (
-      e.children.length === 3 &&
-      [...e.children].every(
+      inside(e).length === 3 &&
+      inside(e).every(
         c =>
           c.querySelector('h2,h3,h4') &&
           c.querySelector('svg,img,i') &&
           c.querySelector('p') &&
           !c.querySelector('button,input'),
       ) &&
-      new Set([...e.children].map(c => Math.round(c.getBoundingClientRect().top))).size === 1
+      new Set(inside(e).map(c => Math.round(c.getBoundingClientRect().top))).size === 1
     )
       sign('Three equal icon cards', e);
 
@@ -542,7 +545,7 @@
     }
     if (+s.fontWeight < 400 && px < 18) fine(`Thin letters at ${px}px (weight ${s.fontWeight})`, e);
     const text = e.textContent.trim();
-    if (text.length < 120 || e.children.length > 6) continue;
+    if (text.length < 120 || inside(e).length > 6) continue;
     const r = document.createRange();
     r.selectNodeContents(e);
     const lines = new Set([...r.getClientRects()].map(b => Math.round(b.bottom / (px * 0.6)))).size;
@@ -588,7 +591,7 @@
       (/flex/.test(own.display) && /column/.test(own.flexDirection) && /center|end/.test(own.alignItems))
     )
       continue; // turned, centred or wrapped on purpose
-    const kids = [...box.children].filter(
+    const kids = inside(box).filter(
       k =>
         shown(k) &&
         !/absolute|fixed/.test(getComputedStyle(k).position) &&
@@ -648,6 +651,158 @@
       );
   }
 
+  // What reviewers of finished pages named again and again, and a ruler can find
+  const often = [],
+    seen = (t, e) => often.push(`${t}: ${id(e).replace(/\s+/g, ' ')}`),
+    wide = root.clientWidth,
+    small = wide < 600,
+    rect = e => e.getBoundingClientRect(),
+    still = e => !/absolute|fixed|sticky/.test(getComputedStyle(e).position),
+    called = e => (e.innerText || e.value || e.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 30),
+    // the lines of text one can see: what a box cuts off does not count
+    lines = e => {
+      const found = [],
+        w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+      for (let n; (n = w.nextNode());) {
+        if (!n.data.trim() || !shown(n.parentElement)) continue;
+        const r = document.createRange();
+        r.selectNodeContents(n);
+        let floor = Infinity;
+        for (let p = n.parentElement; p && p !== e.parentElement; p = p.parentElement)
+          if (getComputedStyle(p).overflowY !== 'visible') floor = Math.min(floor, rect(p).bottom);
+        found.push(...[...r.getClientRects()].filter(b => b.width > 1 && b.height > 1 && (b.top + b.bottom) / 2 < floor));
+      }
+      return found;
+    };
+  const tiny = [];
+  for (const e of all.filter(hasText)) {
+    if (e.closest('svg,[aria-hidden=true],sup,sub') || e.matches('option,textarea')) continue;
+    let out = e; // only for screen readers: a parent of one pixel
+    while (out && rect(out).width > 2 && rect(out).height > 2) out = out.parentElement;
+    if (out) continue;
+    const s = getComputedStyle(e),
+      px = parseFloat(s.fontSize);
+    if (small && px < 12) tiny.push([px, e]);
+    // a name broken in the middle: "Clothbou / nd"
+    if (rect(e).width > 260 || rect(e).width < px * 2) continue;
+    for (const n of e.childNodes) {
+      if (n.nodeType !== 3) continue;
+      for (const m of n.data.matchAll(/[\p{L}\p{N}]{5,20}/gu)) {
+        const r = document.createRange();
+        r.setStart(n, m.index);
+        r.setEnd(n, m.index + m[0].length);
+        let floor = Infinity;
+        for (let p = e, up = 0; p && up < 4; p = p.parentElement, up++) if (getComputedStyle(p).overflowY !== 'visible') floor = Math.min(floor, rect(p).bottom);
+        const tops = [...r.getClientRects()].filter(b => b.width > 1 && (b.top + b.bottom) / 2 < floor).map(b => b.top);
+        if (tops.length > 1 && Math.max(...tops) - Math.min(...tops) > px * 0.6) {
+          seen(`"${m[0]}" is broken in the middle of the word`, e);
+          break;
+        }
+      }
+    }
+  }
+  if (tiny.length) {
+    tiny.sort((x, y) => x[0] - y[0]);
+    seen(`${tiny.length} texts under 12px on a phone, the smallest ${tiny[0][0]}px. Aim for 14px`, tiny[0][1]);
+  }
+  const press = [...document.querySelectorAll('button,select,[role=button],input[type=submit],input[type=button]')].filter(e => shown(e) && !e.disabled);
+  if (small) {
+    for (const d of press) {
+      if (!/^(del|delete|remove|erase|löschen|entfernen)\b/i.test(called(d) || d.getAttribute('aria-label') || '')) continue;
+      const x = rect(d);
+      const near = press.find(o => {
+        const y = rect(o);
+        return o !== d && y.top < x.bottom && y.bottom > x.top && Math.max(x.left - y.right, y.left - x.right) < 14;
+      });
+      if (near) {
+        seen(`"${called(d)}" lies ${Math.max(0, Math.round(Math.max(x.left - rect(near).right, rect(near).left - x.right)))}px from "${called(near)}": a thumb slips. Move it away from the others`, d);
+        break;
+      }
+    }
+  }
+  // Fields side by side that do not start at one height, because one label takes two lines
+  const fields = [...document.querySelectorAll('input,select,textarea')].filter(e => shown(e) && !/^(checkbox|radio|range|color|file|submit|button|hidden)$/.test(e.type));
+  for (let i = 1; i < fields.length; i++) {
+    const x = rect(fields[i - 1]),
+      y = rect(fields[i]),
+      off = Math.abs(x.top - y.top);
+    if (fields[i].form === fields[i - 1].form && x.top < y.bottom && x.bottom > y.top && Math.abs(x.height - y.height) < 6 && off > 3 && y.left - x.right < 80 && y.left >= x.right)
+      seen(`Two fields side by side stand ${Math.round(off)}px apart in height. One label is longer: line them up at the bottom`, fields[i]);
+  }
+  // A box that sticks out past the text above it, or a stack of boxes whose right edges nearly meet
+  for (const box of all) {
+    if (box.closest('svg,[aria-hidden=true],table') || box.childElementCount < 2 || box.childElementCount > 40) continue;
+    const kids = inside(box).filter(k => shown(k) && still(k) && getComputedStyle(k).transform === 'none');
+    for (let i = 1; i < kids.length; i++) {
+      const [a, c] = [kids[i - 1], kids[i]],
+        [x, y] = [rect(a), rect(c)];
+      if (y.top < x.bottom - 1 || y.top - x.bottom > 120) continue;
+      const isBox = e => edged(getComputedStyle(e)) && rect(e).height > 24,
+        text = !isBox(a) && a.matches('h1,h2,h3,h4,p,header,div') && !/center/.test(getComputedStyle(a).textAlign) ? firstLine(a) : null;
+      if (text && isBox(c) && !c.matches('a,button') && y.left > 2 && text.left - y.left > 3.6 && text.left - y.left < 14 && y.width > wide * 0.5)
+        seen(`Box sticks out ${Math.round(text.left - y.left)}px past the text above it`, c);
+      if (isBox(a) && isBox(c) && Math.abs(x.left - y.left) < 1 && x.width > 280 && y.width > 280) {
+        const d = Math.abs(x.right - y.right);
+        if (d > 3 && d < 32) seen(`Two boxes one above the other end ${Math.round(d)}px apart at the right`, c);
+      }
+    }
+  }
+  if (!small) {
+    // Not in the middle: 24px on the left, 64px on the right
+    const boxes = all.filter(e => still(e) && !e.closest('svg,[aria-hidden=true]') && (edged(getComputedStyle(e)) || e.matches('img,video')) && rect(e).height > 24 && rect(e).width > 40 && rect(e).left > 2 && rect(e).right < wide - 2);
+    const main = boxes.filter(e => rect(e).width > wide * 0.45 && rect(e).left <= 80).sort((x, y) => rect(y).width * rect(y).height - rect(x).width * rect(x).height)[0];
+    if (main) {
+      const x = rect(main),
+        beside = all.some(e => rect(e).right <= x.left && rect(e).width > 30 && rect(e).bottom > x.top && rect(e).top < x.bottom),
+        end = Math.max(...boxes.filter(e => rect(e).top < x.bottom && rect(e).bottom > x.top).map(e => rect(e).right)),
+        gap = wide - end;
+      if (!beside && Math.abs(gap - x.left) > 8 && gap < 140)
+        seen(`The page begins ${Math.round(x.left)}px from the left and ends ${Math.round(gap)}px from the right`, main);
+    }
+  }
+  // One column runs to many lines while its neighbour has room to spare in every row
+  for (const t of document.querySelectorAll('table')) {
+    if (!shown(t) || t.rows.length < 4 || getComputedStyle(t.rows[1]).display !== 'table-row') continue;
+    const across = [...t.rows[1].cells].slice(1).map(c => rect(c).width);
+    if (Math.max(...across) - Math.min(...across) < 3) continue; // a plan: its columns are equal on purpose
+    const rows = [...t.rows].filter(r => shown(r) && r.cells.length === t.rows[1].cells.length && r.cells.length < 20).slice(0, 40),
+      need = [...rows[0]?.cells || []].map((_, i) =>
+        Math.min(...rows.map(r => {
+          const b = lines(r.cells[i]);
+          return b.length ? r.cells[i].clientWidth - (Math.max(...b.map(q => q.right)) - Math.min(...b.map(q => q.left))) : 1e4;
+        })),
+      );
+    for (const r of rows) {
+      const tall = [...r.cells].findIndex(c => new Set(lines(c).map(b => Math.round(b.top / 8))).size > 4);
+      if (tall < 0) continue;
+      const spare = need.findIndex((n, i) => i !== tall && n > 70 && n < 9e3);
+      if (spare >= 0) {
+        seen(`A text runs to ${new Set(lines(r.cells[tall]).map(b => Math.round(b.top / 8))).size} lines while "${called(rows[0].cells[spare])}" has ${Math.round(need[spare])}px to spare in every row`, r.cells[tall]);
+        break;
+      }
+    }
+  }
+  // Words pressed against the lower edge of their box
+  for (const e of all) {
+    const s = getComputedStyle(e),
+      x = rect(e);
+    if (!edged(s) || x.height < 28 || x.height > 220 || x.width < 40 || e.closest('svg,[aria-hidden=true],pre') || /auto|scroll/.test(s.overflowY) || e.matches('tr,td,th,tbody,thead')) continue;
+    const b = lines(e);
+    if (!b.length || [...e.querySelectorAll('*')].some(k => edged(getComputedStyle(k)) || k.matches('img,video,canvas,input'))) continue;
+    const over = Math.min(...b.map(q => q.top)) - x.top,
+      under = x.bottom - Math.max(...b.map(q => q.bottom));
+    if (under < 2 && over - under > 5) seen(`Words touch the lower edge of their box (${Math.round(over)}px above, ${Math.round(under)}px below)`, e);
+  }
+  // A bar that stays at the top hides the field or heading one jumps to
+  if (root.scrollHeight > innerHeight * 1.3) {
+    const bar = all.find(e => !e.matches('a,button') && /fixed|sticky/.test(getComputedStyle(e).position) && parseFloat(getComputedStyle(e).top) < 12 && rect(e).height > 30 && rect(e).height < innerHeight / 2 && rect(e).width > wide * 0.4 && !e.closest('dialog,[role=dialog]') && !(getComputedStyle(e).position === 'sticky' && getComputedStyle(e.parentElement).overflowY !== 'visible' && e.parentElement !== document.body));
+    const pad = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+    if (bar && pad < rect(bar).height - 2 && document.querySelector('main input,main select,main textarea,main button,main a[href],form'))
+      seen(`A bar of ${Math.round(rect(bar).height)}px stays at the top and hides what one jumps to. html { scroll-padding-top: ${Math.round(rect(bar).height) + 12}px }`, bar);
+  }
+
+  out.craft.unshift(...often); // first, because people see these before the rest
+
   const heads = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')]
     .filter(e => e.checkVisibility({ visibilityProperty: true }))
     .map(h => +h.tagName[1]);
@@ -670,7 +825,7 @@
   return Object.fromEntries(
     Object.entries(out).map(([k, v]) => {
       const u = [...new Set(v)];
-      return [k, { count: u.length, first: u.slice(0, 12) }];
+      return [k, { count: u.length, first: u.slice(0, k === 'craft' ? 20 : 12) }];
     }),
   );
 })();

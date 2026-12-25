@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wig room - tonight's chairs</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<div class="bar">
+  <h1>Wig room</h1>
+  <span>The Magic Flute, curtain 19:30</span>
+  <a href="labels.html">Box labels</a>
+</div>
+
+<div class="box tools">
+  <label for="q">Find</label> <input id="q" type="text" size="16">
+  <label for="chair">Chair</label>
+  <select id="chair">
+    <option value="">All chairs</option>
+    <option value="1">Chair 1</option>
+    <option value="2">Chair 2</option>
+    <option value="3">Chair 3</option>
+  </select>
+  <label><input id="hide" type="checkbox"> Hide done</label>
+  <button class="btn" id="add">Add singer</button>
+  <button class="btn" id="undo" disabled>Undo remove</button>
+  <span class="keys">Keys: n = add, / = find, u = undo</span>
+</div>
+
+<p id="sum"></p>
+<div id="msg" class="msg"></div>
+
+<div class="cols">
+  <div class="left">
+    <table class="grid">
+      <thead>
+        <tr>
+          <th scope="col">Time</th><th scope="col">Chair</th><th scope="col">Singer</th>
+          <th scope="col">Role</th><th scope="col">Min</th><th scope="col">State</th><th scope="col">Do</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <details>
+      <summary>List for the stage door</summary>
+      <pre id="door"></pre>
+    </details>
+  </div>
+  <div class="right box" id="panel"></div>
+</div>
+
+<dialog id="dlg" aria-labelledby="dlgh">
+  <form id="form">
+    <h2 id="dlgh">Add singer</h2>
+    <p id="err" class="err" role="alert"></p>
+    <p><label for="f-time">Time</label> <input id="f-time" type="text" required placeholder="17:35">
+       <label for="f-chair">Chair</label> <input id="f-chair" type="number" min="1" max="3" value="1" required></p>
+    <p><label for="f-singer">Singer</label> <input id="f-singer" type="text" size="40" required pattern=".*\S.*"></p>
+    <p><label for="f-role">Role</label> <input id="f-role" type="text" size="40"></p>
+    <p><label for="f-wig">Wig no.</label> <input id="f-wig" type="text">
+       <label for="f-min">Minutes</label> <input id="f-min" type="number" min="1" max="180"></p>
+    <p class="ends"><button class="btn" type="button" id="cancel">Cancel</button>
+       <button class="btn" type="submit">Put in the plan</button></p>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

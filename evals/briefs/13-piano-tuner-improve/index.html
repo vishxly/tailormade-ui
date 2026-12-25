@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Pargeter's Pianos - tuning, moving and second-hand pianos in Thornbeck</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+.prices { width: 720px; border-collapse: collapse; }
+.prices th, .prices td { border: 2px solid #6b2346; padding: 6px; text-align: left; }
+.prices th { background: #ffe9a8; }
+.small { font-size: 12px; color: #c4b09a; }
+.piano { display: inline-block; vertical-align: top; width: 245px; max-width: 100%; box-sizing: border-box; margin: 4px 2px; padding: 8px; border: 3px groove #a8557d; background: #ffffff; }
+.piano svg { display: block; }
+.cost { font-size: 20px; color: #6b2346; font-weight: bold; }
+#more { display: none; position: fixed; top: 20%; left: 50%; width: 300px; margin-left: -160px; padding: 10px; box-sizing: border-box; background: #ffffff; border: 6px ridge #6b2346; }
+.line { margin: 8px 0; }
+.line label, .line b { display: inline-block; width: 190px; font-weight: normal; }
+.q { margin-top: 6px; padding: 8px; background: #ffe9a8; border: 1px solid #6b2346; cursor: pointer; font-weight: bold; }
+.a { display: none; padding: 8px; border: 1px solid #6b2346; }
+textarea { width: 400px; height: 90px; }
+</style>
+</head>
+<body>
+<div id="page">
+  <div class="top">
+    <h1>Pargeter's Pianos</h1>
+    Tuning, moving and second-hand pianos since 1974<br>
+    Ring Dilys or Tom on <a href="tel:01632960417">01632 960417</a>
+  </div>
+  <div class="menu">
+    <a href="#welcome">Welcome</a> <a href="#prices">Prices</a> <a href="#sale">For sale</a> <a href="#moving">Moving</a>
+    <a href="#again">Tuning again</a> <a href="#questions">Questions</a> <a href="#ask">Ask us</a> <a href="#find">Find us</a>
+  </div>
+
+  <div class="part" id="welcome">
+    <h2>Welcome to our web site</h2>
+    <p>Dilys Pargeter has tuned the pianos of Thornbeck for over fifty years. Her son Tom does the lifting. We look after 340 pianos, two church halls and one very old pub.</p>
+    <p>New: read our page about <a href="care.html">looking after your piano</a>.</p>
+  </div>
+
+  <div class="part" id="prices">
+    <h2>What we do and what it costs</h2>
+    <table class="prices">
+      <tr><th>Job</th><th>How long</th><th>Price</th></tr>
+      <tr><td>Tuning</td><td>About 90 minutes</td><td>£68</td></tr>
+      <tr><td>Tuning a piano not tuned for 3 years or more</td><td>Half a day</td><td>£115</td></tr>
+      <tr><td>Sticking key or squeaky pedal</td><td>About 1 hour</td><td>£42</td></tr>
+      <tr><td>Looking at a piano before you buy it</td><td>About 45 minutes</td><td>£35</td></tr>
+    </table>
+    <p class="small">More than 15 miles from Thornbeck we add £10 to every visit. We take cash, cheque or card.</p>
+  </div>
+
+  <div class="part" id="sale">
+    <h2>Pianos for sale</h2>
+    <p>
+      <label for="kind">Show me</label>
+      <select id="kind" onchange="pickKind()">
+        <option value="">All pianos</option>
+        <option value="upright">Upright pianos</option>
+        <option value="grand">Grand pianos</option>
+        <option value="digital">Digital pianos</option>
+      </select>
+      <input type="checkbox" id="cheap" onclick="pickCheap()"> <label for="cheap">Only under £1,000</label>
+    </p>
+    <p id="count" aria-live="polite"></p>
+    <div id="list"></div>
+    <div id="more" role="dialog" aria-labelledby="moreName">
+      <h3 id="moreName"></h3>
+      <p id="moreText"></p>
+      <button type="button" id="moreClose" onclick="closeMore()">Close</button>
+    </div>
+  </div>
+
+  <div class="part" id="moving">
+    <h2>What will moving my piano cost?</h2>
+    <p>An upright is £95, a grand is £180 and a digital is £45. Each stair is £3. The first 10 miles are free, then it is £1.50 a mile.</p>
+    <form onsubmit="return movePrice()" oninput="document.getElementById('moveAnswer').innerHTML = ''">
+      <div class="line"><label for="moveKind">What is it?</label> <select id="moveKind" name="moveKind"><option value="95">Upright</option><option value="180">Grand</option><option value="45">Digital</option></select></div>
+      <div class="line"><label for="stairs">How many stairs?</label> <input type="number" id="stairs" name="stairs" min="0" value="0" required></div>
+      <div class="line"><label for="miles">How many miles?</label> <input type="number" id="miles" name="miles" min="0" step="any" required></div>
+      <button type="submit">Work it out</button>
+    </form>
+    <p class="answer" id="moveAnswer"></p>
+  </div>
+
+  <div class="part" id="again">
+    <h2>When should it be tuned again?</h2>
+    <p>We count in whole months to the same day of the month. If that month is too short, it is the last day of it.</p>
+    <form onsubmit="return tuneAgain()" oninput="document.getElementById('tuneAnswer').innerHTML = ''">
+      <div class="line"><label for="last">Last tuned on</label> <input type="date" id="last" name="last" required></div>
+      <div class="line"><label for="every">How is it used?</label> <select id="every" name="every"><option value="6">Every day (6 months)</option><option value="12">Now and then (12 months)</option></select></div>
+      <button type="submit">Tell me the date</button>
+    </form>
+    <p class="answer" id="tuneAnswer"></p>
+  </div>
+
+  <div class="part" id="questions">
+    <h2>Questions people ask</h2>
+    <div class="q" onclick="openAnswer('a1')">Do I have to be at home?</div>
+    <div class="a" id="a1">Somebody must let us in and keep the dog away. After that you can go out.</div>
+    <div class="q" onclick="openAnswer('a2')">Will you take my old piano away?</div>
+    <div class="a" id="a2">Yes, for £80 from the ground floor. We keep the good parts for other pianos.</div>
+    <div class="q" onclick="openAnswer('a3')">Can you tune it on a Sunday?</div>
+    <div class="a" id="a3">No. Dilys plays the organ at St Anne's on Sundays.</div>
+  </div>
+
+  <div class="part" id="ask">
+    <h2>Ask us</h2>
+    <p>Please fill in every line. We always ring back, we do not write.</p>
+    <form id="askForm" onsubmit="return sendAsk(this)">
+      <div class="line"><label for="yourname">Your name</label> <input type="text" id="yourname" name="yourname" autocomplete="name" required></div>
+      <div class="line"><label for="phone">Your phone number</label> <input type="text" id="phone" name="phone" inputmode="tel" autocomplete="tel" required></div>
+      <div class="line"><b>Your email</b> <input type="email" id="email" name="email" autocomplete="email" required></div>
+      <div class="line"><label for="about">What is it about?</label> <select id="about" name="about"><option>Tuning</option><option>Moving</option><option>Buying a piano</option><option>Selling a piano</option></select></div>
+      <div class="line"><label for="message">Your message</label><br><textarea id="message" name="message" required></textarea></div>
+      <button type="submit">Send to Pargeter's</button>
+    </form>
+    <p class="answer" id="askAnswer" role="alert"></p>
+  </div>
+
+  <div class="part" id="find">
+    <h2>Find us</h2>
+    <p>The Old Chapel, 3 Tanner's Row, Thornbeck TB4 2QT<br>Behind the chip shop, green door, ring the bell twice.</p>
+    <p>Monday to Friday 8.30am to 5pm<br>Saturday 9am to 12 noon<br>Closed on Sundays</p>
+    <p>Telephone <a href="tel:01632960471">01632 960417</a><br>Email <a href="mailto:dilys@pargeterpianos.example">dilys@pargeterpianos.example</a></p>
+  </div>
+  <div class="foot">Pargeter's Pianos. Web site made by cousin Gareth.</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

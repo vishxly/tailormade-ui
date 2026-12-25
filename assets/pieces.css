@@ -492,6 +492,10 @@
 
 /* ---------- Navigation ---------- */
 /* A bar that draws in once the page scrolls: <header class="p-bar"><div class="p-shrink">…</div></header> */
+/* What one jumps to must not end up under the bar */
+html:has(.p-bar) {
+  scroll-padding-top: 88px;
+}
 .p-bar {
   position: sticky;
   top: 0;

@@ -1,0 +1,17 @@
+/* used by index.html and care.html */
+body { margin: 0; background: #e9d9c3; font-family: "Comic Sans MS", Verdana, sans-serif; font-size: 15px; color: #2b1a22; }
+#page { max-width: 860px; margin: 0 auto; background: #fffaf0; border: 4px ridge #6b2346; }
+.top { background: #6b2346; color: #ffffff; text-align: center; padding: 12px; }
+.top h1 { margin: 4px 0; font-size: 30px; font-style: italic; text-shadow: 2px 2px 0 #000000; }
+.top a { color: #ffe9a8; }
+.menu { background: #ffe9a8; text-align: center; padding: 6px; border-bottom: 3px double #6b2346; }
+.menu a { display: inline-block; padding: 6px 7px; color: #6b2346; font-weight: bold; }
+.part { padding: 6px 14px 14px; border-bottom: 2px dashed #6b2346; }
+h2 { color: #6b2346; text-decoration: underline; font-size: 22px; }
+h3 { margin: 6px 0; font-size: 16px; }
+a { color: #6b2346; }
+button { background: #6b2346; color: #ffffff; border: 3px outset #a8557d; padding: 6px 12px; font: inherit; cursor: pointer; }
+input, select, textarea { font: inherit; border: 2px inset #8a7a70; padding: 4px; box-sizing: border-box; max-width: 100%; }
+.answer { background: #ffe9a8; border: 2px solid #6b2346; padding: 8px; font-weight: bold; }
+.answer:empty { display: none; }
+.foot { text-align: center; padding: 10px; font-size: 13px; }

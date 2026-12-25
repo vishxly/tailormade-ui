@@ -1,0 +1,68 @@
+body {
+  margin: 0;
+  background: #fff6dc;
+  color: #222;
+  font-family: "Comic Sans MS", Verdana, sans-serif;
+  font-size: 13px;
+}
+a { color: #00419c; }
+.top {
+  background: #8a1f2b;
+  color: #fff;
+  text-align: center;
+  padding: 6px;
+  border-bottom: 6px double #d9a441;
+}
+.top a { color: #fff; }
+.top h1 {
+  font-size: 27px;
+  margin: 4px;
+  text-shadow: 2px 2px 0 #000;
+}
+.top p { margin: 3px; }
+.menu {
+  text-align: center;
+  background: #f0d58c;
+  padding: 3px;
+  font-size: 12px;
+}
+main { max-width: 820px; margin: 0 auto; padding: 4px; }
+.box {
+  border: 3px ridge #8a1f2b;
+  background: #fffdf5;
+  margin: 8px 0;
+  padding: 5px;
+  text-align: center;
+}
+.box h2 {
+  background: #8a1f2b;
+  color: #fff;
+  font-size: 17px;
+  margin: 0 0 6px;
+  padding: 2px;
+}
+.box h3 { color: #8a1f2b; margin: 6px 0; font-size: 14px; }
+.box ul { display: inline-block; text-align: left; margin: 0; }
+.next { background: #f0d58c; padding: 4px; }
+#none { display: none; font-weight: bold; }
+.prices { margin: 0 auto; border: 2px solid #8a1f2b; }
+.prices th, .prices td { border: 1px solid #8a1f2b; padding: 2px 10px; }
+form label { display: inline-block; width: 100px; text-align: right; }
+form p { margin: 4px 0; }
+input, select, textarea { font-family: inherit; font-size: 12px; width: 150px; }
+#fareform input { width: 50px; }
+button { background: #d9a441; border: 3px outset #d9a441; font-family: inherit; font-size: 12px; color: #000; }
+#total { font-weight: bold; font-size: 15px; }
+.pick {
+  display: inline-block;
+  background: #f0d58c;
+  border: 2px outset #d9a441;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+.pick.on { background: #8a1f2b; color: #fff; }
+.spec { width: 640px; border-collapse: collapse; }
+.spec th, .spec td { border: 1px solid #8a1f2b; padding: 3px; white-space: nowrap; }
+.good { color: #14532d; font-weight: bold; }
+.bad { color: #eba06a; font-weight: bold; }
+.foot { text-align: center; font-size: 11px; padding: 8px; }

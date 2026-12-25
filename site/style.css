@@ -18,6 +18,7 @@
 }
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 72px;
 }
 body {
   margin: 0;
@@ -110,7 +111,7 @@ svg {
   outline-color: var(--tape);
 }
 [id] {
-  scroll-margin-top: 84px;
+  scroll-margin-top: 12px;
 }
 .mark {
   width: 30px;

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Meteorite post - finds sent in</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+#desk { width: 1180px; }
+#bar { padding: 6px 10px; border-bottom: 1px solid #b5b19c; }
+#bar label { margin-left: 12px; }
+#bar a { margin-left: 30px; }
+#left { float: left; width: 690px; height: 560px; overflow-y: scroll; background: #fff; border: 2px inset #fff; margin: 8px; }
+#left table { width: 100%; }
+#left th button { border: 0; padding: 0; font-weight: bold; text-decoration: underline; }
+#rows tr { cursor: pointer; }
+#rows tr.on { background: #ffe9a8; font-weight: bold; }
+.late { color: #b00000; }
+#right { float: left; width: 430px; margin-left: 0; }
+#right input, #right select { width: 260px; }
+#right input#note { width: 300px; }
+#notes { margin: 6px 0 0 0; padding: 0; list-style: none; height: 130px; overflow-y: auto; background: #fff; border: 1px solid #b5b19c; }
+#notes li { padding: 3px 5px; border-bottom: 1px dotted #b5b19c; }
+#msg { margin-left: 8px; }
+</style>
+</head>
+<body>
+<div id="desk">
+<h1>Meteorite post - finds sent in</h1>
+<div id="bar">
+  <label for="stage">Stage</label>
+  <select id="stage" onchange="draw()"><option value="">All stages</option></select>
+  <label for="q">Search</label>
+  <input id="q" type="text" oninput="draw()">
+  <a href="card.html" target="_blank">Card for the box</a>
+  <span id="sum" class="hint" style="margin-left:30px"></span>
+</div>
+
+<div id="left">
+<table>
+<thead><tr>
+  <th id="h-no"><button type="button" onclick="sortBy('no')">No.</button></th>
+  <th id="h-finder"><button type="button" onclick="sortBy('finder')">Finder</button></th>
+  <th>Found at</th>
+  <th id="h-grams"><button type="button" onclick="sortBy('grams')">Grams</button></th>
+  <th>Stage</th>
+  <th>Promised</th>
+</tr></thead>
+<tbody id="rows"></tbody>
+</table>
+</div>
+
+<div id="right" class="box">
+<h2 id="head"></h2>
+<table class="plain">
+<tr><td class="hint">Finder</td><td><input id="f-finder" type="text"></td></tr>
+<tr><td class="hint">Found at</td><td><input id="f-place" type="text"></td></tr>
+<tr><td class="hint">Found on</td><td><input id="f-found" type="date"></td></tr>
+<tr><td class="hint">Grams</td><td><input id="f-grams" type="text"></td></tr>
+<tr><td class="hint">Magnet</td><td><select id="f-magnet"><option>not tested</option><option>none</option><option>weak</option><option>strong</option></select></td></tr>
+<tr><td class="hint">Verdict</td><td><select id="f-verdict"><option>open</option><option>meteorite</option><option>slag</option><option>iron ore</option><option>basalt</option><option>other stone</option></select></td></tr>
+<tr><td class="hint">Promised back by</td><td><input id="f-promised" type="date"></td></tr>
+</table>
+<p><button type="button" onclick="save()">Save</button><span id="msg"></span></p>
+<p>Stage: <b id="now"></b> <button type="button" onclick="move()">Next stage &gt;</button></p>
+<form>
+<span class="hint">Note</span>
+<input id="note" type="text">
+<button type="button" onclick="addNote()">Add note</button>
+</form>
+<ul id="notes"></ul>
+</div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

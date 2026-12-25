@@ -36,8 +36,8 @@ And the other half, screens people work in all day:
 - **Complete examples:** eight websites, eight screens of one app that share a single theme file, and two galleries of parts. All pass the check.
 - **Little to read.** One short list for websites, one for work screens; the rest only when a question comes up. No hooks, no background tasks.
 
-In our last blind test of new pages, those made in studio mode passed all 20 hidden tasks (18 for the best rival, 16 without a skill) and were level with them in looks. Improving existing pages, we first came last; after
-rewriting that guide we came first on a website and level with the best on a work tool. All tests, with our losses and
+**Which model do you use?** In our blind test a smaller model (Claude Sonnet 5.6) made clearly better pages with this skill: 7.8 out of 10, against 6.8 without a skill and 6.8 with ui-ux-pro-max. The largest (Claude Opus 5.6) designs as well on its own.
+So the skill leaves it alone and comes in once, when the page is finished: on four such pages that found 37 real faults, and no reviewer liked a page less afterwards. All tests, with our losses and
 their limits, are in [`evals/results.md`](evals/results.md).
 
 ## Install

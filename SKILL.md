@@ -14,7 +14,7 @@ description: >-
   bugs that change nothing people see.
 license: MIT
 metadata:
-  version: "0.13.1"
+  version: "0.14.0"
 ---
 
 # Tailormade UI
@@ -25,7 +25,22 @@ tell you how things should look. It shows what decides, what is usually missed, 
 The user's words come first, then the project's own design system, then this skill. Only accessibility is above taste: if they conflict, say so
 and offer the closest accessible version.
 
-## 1. What is it? Read that one file
+## 1. How much of this do you need?
+
+Measured in blind tests (`evals/results.md` in the repository): **the largest models design better pages without our advice on looks; smaller ones design better pages with it.**
+
+- **Are you one of the largest** (Claude Opus or Fable, or their equal elsewhere)? Then **make the page first, as if there were no skill:** whole, free, with your own idea, looking at your own pictures again and again. Open none of our files on design; reading them cost such models half a point.
+  While you build, take only what you do not have: tested parts for tables, calendars, Gantt, charts and menus (`app-kit.md`), real light and material (`render.md`), free photographs (`scripts/photos.mjs`), and the project's own notes if there are any.
+  **Come back when it is finished, for one finishing pass.** The look is good: do not restyle, make nothing smaller, paler or more careful.
+  1. Keep a copy. Use the page wrongly: `refine.md`, sections 3 and 4, nothing else of it.
+  2. Run the check once: `node <skill>/scripts/app-check.mjs <page>`, for websites with `--site`; without anything that loads, `--states none`.
+  3. Repair the causes of what you found, of every FAIL and every `craft` line, in the page's own style. Run it once more.
+  4. Put old and new side by side at 1440 and 390 wide. What looks worse than before goes back.
+
+  On four finished pages this found 37 real faults that nobody had noticed, and no reviewer liked a page less afterwards. A link or picture to match, chat, charts and phone apps: their file in the table below.
+- **Any other model,** or you do not know: read on from here, and follow the one file for your job.
+
+## 2. What is it? Read that one file
 
 | The job | Read |
 |---|---|
@@ -37,12 +52,12 @@ and offer the closest accessible version.
 | Chart or report | `references/charts.md` |
 | AI chat, assistant, copilot | `references/chat.md` |
 | Phone app, React Native | `references/mobile.md` |
-| **"Studio mode", "as good as it gets"**, a page that really matters | `references/studio.md`: three versions, a blind choice, repairs until outsiders find nothing |
+| **"Studio mode", "as good as it gets"**, a page that really matters | `references/studio.md`: three versions, a blind choice, repairs until outsiders find nothing. For a page that already stands: its "Repair rounds" |
 
 A product's landing page is a website, even when the product is a dashboard. Inside an existing product find its theme file, its shared components and one good
 nearby screen first, and use them: a second button style does more harm than a plain screen. Read `DESIGN.md` if there is one.
 
-## 2. Say the direction, then build
+### Say the direction, then build
 
 Decide in a few lines who it is for, what they came to do, what is seen first, and the mood that was asked for. Then build the whole page the way you think best, look at it, and spend at
 least a third of the time on the second look.
@@ -91,7 +106,8 @@ All in `references/`. Use the stack that is there. Do not add a library, font or
 - **Open the real page** at 1440 and 390 wide, both themes if there are two. Code that looks right often is not.
 - **Look at the pictures as if someone else had made it.** What do I see in one second, and is it the right thing? At a quarter of the size, what leads? What repeats, what is
   left over, what looks like a toy or a template? Write down the three weakest things and repair them. Do it again. Three rounds are enough.
-- **Run the check** and repair every FAIL at its cause: `node <skill>/scripts/app-check.mjs <page or address>`, for websites with `--site`. A pass means that nothing is broken, not that it is good.
+- **Run the check** and repair every FAIL at its cause: `node <skill>/scripts/app-check.mjs <page or address>`, for websites with `--site`. A pass means that nothing is broken, not that it is good. Its `craft`
+  lines are flaws that reviewers of finished pages name again and again, found with a ruler: repair them too, or know why not.
   If it cannot run, say so.
 - **Use it:** the main job once by mouse and once by keyboard, a mistake and its undo, an 80-letter word, zero items, reduced motion.
 - **Report** in a few lines: the idea, what to replace (pictures, missing facts), what you did not test.

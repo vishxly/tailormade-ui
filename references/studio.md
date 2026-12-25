@@ -44,6 +44,29 @@ Repeat up to four times:
 A tester who has seen neither code nor talk writes ten tasks from the brief alone, before opening the page: the main job, the deciding facts, a mistake and its repair, empty and wrong input, keyboard only, the
 phone, an 80-letter word, honesty. Then does them with a real mouse and keyboard. Repair every failure. Last, `app-check.mjs` with `--site` for a website.
 
+## Three drafts, one chosen: the small studio
+
+For any page whose look matters, new or improved, when the whole studio would be too much. It guards against the weak day: the same model with the same brief was judged 6.7 once and 7.8 once, and cannot tell which of the two it is having.
+
+1. **Three drafts of only what one sees first,** on a computer and on a phone: the opening of a website, the main screen of a tool with its real rows. In `drafts/a`, `drafts/b`, `drafts/c`, each an `index.html`, each by a fresh helper who gets the user's words, the page as it is if there is one,
+   and nothing about the others. No finish below the first screen, no script beyond what shows. Without helpers make them one after the other: three ideas, not three shades of one.
+2. `node <skill>/scripts/studio.mjs shoot drafts/round drafts/a drafts/b drafts/c --reviewers 2 --first`
+3. **Two fresh reviewers,** each with their own folder and the user's words: "Which one would you have built, for these people? What is its best thing, which must survive, and its worst, which must go?" Then `reveal`. If they disagree, a third decides.
+4. **Build that one through.** The best thing stays as large and as strong as it was in the draft. Take nothing from the others, except one thing that both reviewers named. Everything below keeps the level of the first screen. Then section 4 of `SKILL.md`, and delete `drafts`.
+
+## Repair rounds, for a page that already stands
+
+Studio mode without the three versions, for a page you have just built or improved. It costs more than the page itself; say so, or do it when asked for the best. On three test pages it brought half a point, nothing and one point out of ten.
+
+1. `studio.mjs keep page page-1`, then `studio.mjs shoot rounds/1 page --reviewers 1`. When a page was improved, photograph the page before as well, into another folder.
+2. At the same time, both without your thoughts:
+   - **a fresh reviewer** gets the pictures, the user's words and this: "What is the best thing on this page? It must not become smaller or paler. What looks timid, boxed in or dated? And what keeps this page from being a 9 that one would show to others? Six to eight faults, worst first, at least three of them on the phone. For each: where, what a person thinks or
+     does because of it, the exact change. If a page before is there: what was lost that people steer by?"
+   - **a tester** uses the page wrongly, with a real mouse and keyboard: the list in `refine.md`, section 2, above all what shows only in a certain state, after a certain order of actions, or with certain entries.
+3. Repair the causes. What must stay, stays. `app-check.mjs` again.
+4. `studio.mjs shoot rounds/1b page-1 page --reviewers 2`: two fresh reviewers say which is better, not knowing which is new. If both prefer the old one, go back to it.
+5. A second round from 1 with a new reviewer. Stop when a round brings nothing, or after three.
+
 ## 6. The report
 
 In a few lines: what was chosen and why, the last scores point by point, what outsiders still find weak, what the user must supply. Give the scores as they are. Never ask a reviewer to be kind, never leave out a low one.
