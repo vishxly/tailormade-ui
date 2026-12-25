@@ -24,7 +24,7 @@ Unsure how to open? Make two rough first screens that differ in idea, look at bo
 - The owner's own photographs come first. Free ones: `node <skill>/scripts/photos.mjs "words" "more words"` lays candidates out on one numbered sheet (all searches in one call, up to a minute); Wikimedia Commons for anything
   old or made; Unsplash and Pexels by web search. `--look <address> …` shows any addresses side by side. Look at the chosen one large: right kind, right year, nothing shabby in it?
 - A dull or shabby photograph of another place costs more trust than none. Leave it out.
-- Living things drawn by code look like toys: animals, people, food, trees. Rooms, buildings and objects as a clean model, flat illustration in one light, maps and diagrams come out well (`render.md`). Look at them at full
+- Living things drawn by code look like toys: animals, people, food. Trees, grass, gravel, water and steam look natural enough for a wide scene with `assets/render/natural.glsl`, not yet like a photograph close up. Rooms, buildings and objects as a clean model, flat illustration in one light, maps and diagrams come out well (`render.md`). Look at them at full
   size: grain, stepped shadows and lumpy edges look cheap at once.
 - Pictures from many sources need one ground, scale and light, and clean edges.
 - One line in the footer says when pictures are not the owner's, with credits. First picture under 300 KB, the page under 2 MB.

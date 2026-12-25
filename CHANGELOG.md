@@ -11,6 +11,9 @@ Four more blind rounds on seven new pages (`evals/results.md`, rounds thirteen a
 - **`references/app.md`:** the table of limits is replaced by the ten places where work screens really lose their marks, collected from the judges' remarks on about forty of them.
 - **The check measures what reviewers name again and again:** words broken in the middle, tiny letters on phones, "Delete" beside another button, fields side by side at different heights, boxes that stick out or nearly end together, a page that is not in the middle, a column with five lines
   beside one with room, words on the edge of their box, a fixed bar that hides what one jumps to. It no longer stops at a form field called `children`.
+- **A memory for a project:** `scripts/design-notes.mjs` measures the screens that exist, writes `DESIGN.md` and names where a new screen departs from it (`references/memory.md`). In a very small test the screen made with the notes got 9 and the one without 8.5: not proven that it helps.
+- **Pictures drawn by code look more natural outdoors:** grass, leaves, trees, gravel, water, mist and steam in `assets/render/natural.glsl`, a time limit (`--seconds`), a much faster start on Windows. Two of two reviewers chose the new train in a wood; for varnished wood it was a tie. Not yet like a photograph.
+- **Table:** an action on chosen rows no longer touches rows that a filter hides, and the bar says how many are not shown. Found in a test of a large app, which ended level with and without our skill (`references/app-kit.md` says what the parts cannot do).
 - **Repair rounds and three drafts** in `references/studio.md`, for pages that matter. `studio.mjs --first` photographs only first screens; phones are photographed as touch screens, and a bar that sticks to the lower edge no longer lies across the picture.
 
 ## 0.13.1, 24 December 2026

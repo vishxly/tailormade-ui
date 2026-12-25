@@ -329,6 +329,30 @@
             },
             { wait: 150 },
           );
+        await t(
+          'dataTable, an action after choosing all and filtering',
+          d => {
+            d.style.height = '300px';
+            d.style.display = 'flex';
+            const got = [],
+              api = A.dataTable(d, { label: 'T', columns: cols, sort: { key: 'n' }, bulk: [{ label: 'Pack', run: r => got.push(r.length) }] });
+            api.set(Array.from({ length: 30 }, (_, i) => ({ id: i, name: 'N' + i, n: i })));
+            return { api, got };
+          },
+          {
+            wait: 150,
+            async check(d, { api, got }) {
+              d.querySelector('thead input[type=checkbox]').click();
+              await wait(60);
+              api.filter(r => r.n < 10);
+              await wait(60);
+              const says = d.textContent;
+              [...d.querySelectorAll('button')].find(b => b.textContent === 'Pack').click();
+              if (got[0] !== 10) return `changed ${got[0]} rows, 10 are shown`;
+              if (!/20 more not shown/.test(says)) return 'does not say that 20 chosen rows are hidden';
+            },
+          },
+        );
         await t('board, no columns', d => A.board(d, { columns: [], cards: [] }));
         await t('board, card in no column', d =>
           A.board(d, { columns: [{ id: 'a', name: X }], cards: [{ id: 1, col: 'zz', title: X }], onMove() {} }),

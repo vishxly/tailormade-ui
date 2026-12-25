@@ -75,6 +75,9 @@ const table = dataTable(box, { label: 'Orders', noun: ['order', 'orders'], sort:
 table.set(rows); // or table.status('error')
 ```
 
+**What these parts cannot do,** so that you find out now: the table does not edit in its cells and does not hide columns; an action on chosen rows touches only those that are shown. The Gantt counts in days and cannot refuse a move. The calendar's week has no row for each person, `timeline` has.
+Pages with modules need a server, not a double click on the file. In our one test of a large app a largest-class model wrote its own table, calendar and plan instead of taking these, and ended level: all 24 hidden tasks for both, one judge each. If the rules of the app are unusual, write the part yourself.
+
 ## Make it this product's
 
 `node <skill>/scripts/palette.mjs "#b4532a"` makes a light and dark set from one brand colour; add `--shadcn` for a shadcn/ui project's

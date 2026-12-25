@@ -126,6 +126,7 @@ need real pictures. Results vary with the model and the brief.
 | `references/website.md` | The one list for websites: picture, first screen, page, form, finish |
 | `references/website-parts.md` | Prices, booking, sections, kinds of site: open for one question |
 | `references/studio.md` | Studio mode for a page that matters: three versions, a blind choice, repairs until outsiders find nothing |
+| `references/memory.md` | A memory for a project, so that the screens of many sessions stay one product |
 | `references/app.md` | The one list for work screens: order, calm, decisions, behaviour, finish |
 | `references/app-parts.md` | Tables, dashboards, queues, settings: open for one question |
 | `references/app-kit.md` | The working app parts and the check |
@@ -151,7 +152,8 @@ need real pictures. Results vary with the model and the brief.
 | `scripts/check.js` | Quick check to paste into any page: contrast, targets, labels, overflow, overlaps, headings, generic look |
 | `scripts/studio.mjs` | Photographs several versions alike and shuffles them, so that whoever chooses cannot know which is which |
 | `scripts/photos.mjs` | Finds free photographs and lays them out on one numbered sheet, with licence and maker |
-| `scripts/render.mjs` | Draws a picture with real light from a small scene file. `assets/render/studio.glsl` is a ready photo studio for it |
+| `scripts/render.mjs` | Draws a picture with real light from a small scene file. `assets/render/studio.glsl` is a ready photo studio for it, `natural.glsl` brings grass, trees, stones, water, steam, wood and cloth |
+| `scripts/design-notes.mjs` | Measures the screens of a project, writes them down in its `DESIGN.md`, and names where a new screen departs from them |
 | `scripts/palette.mjs` | Makes a light and dark colour set from one brand colour, and checks chart colours for colour-blind readers |
 | `scripts/fonts.mjs` | Moves a site from Google Fonts to its own font files, licences included |
 | `scripts/app-check.test.mjs` | Proves the check still catches what it promises |

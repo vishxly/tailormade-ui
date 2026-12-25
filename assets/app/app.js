@@ -291,7 +291,7 @@ export function dataTable(
             type: 'button',
             className: b.danger ? 'danger' : '',
             textContent: b.label,
-            onclick: () => b.run(rows.filter(r => picked.has(r[id]))),
+            onclick: () => b.run(view.filter(r => picked.has(r[id]))), // never on rows that a filter hides
           }),
         ),
         el('button', {
@@ -304,10 +304,12 @@ export function dataTable(
           },
         }),
       );
+    const hit = view.reduce((n, r) => n + picked.has(r[id]), 0),
+      away = picked.size - hit;
     bar.firstChild.textContent =
-      picked.size === view.length && view.length > 1
-        ? `All ${picked.size.toLocaleString()} selected`
-        : `${picked.size.toLocaleString()} selected`;
+      (hit === view.length && hit > 1 ? `All ${hit.toLocaleString()} selected` : `${hit.toLocaleString()} selected`) +
+      (away ? `, ${away.toLocaleString()} more not shown` : '');
+    [...bar.querySelectorAll('button')].slice(0, -1).forEach(b => (b.disabled = !hit));
   }
   all.onchange = () => {
     view.forEach(r => picked[all.checked ? 'add' : 'delete'](r[id]));

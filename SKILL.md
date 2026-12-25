@@ -30,7 +30,7 @@ and offer the closest accessible version.
 Measured in blind tests (`evals/results.md` in the repository): **the largest models design better pages without our advice on looks; smaller ones design better pages with it.**
 
 - **Are you one of the largest** (Claude Opus or Fable, or their equal elsewhere)? Then **make the page first, as if there were no skill:** whole, free, with your own idea, looking at your own pictures again and again. Open none of our files on design; reading them cost such models half a point.
-  While you build, take only what you do not have: tested parts for tables, calendars, Gantt, charts and menus (`app-kit.md`), real light and material (`render.md`), free photographs (`scripts/photos.mjs`), and the project's own notes if there are any.
+  While you build, take only what you do not have: tested parts for tables, calendars, Gantt, charts and menus (`app-kit.md`), real light and material (`render.md`), free photographs (`scripts/photos.mjs`), and the project's own notes if there are any (`memory.md`).
   **Come back when it is finished, for one finishing pass.** The look is good: do not restyle, make nothing smaller, paler or more careful.
   1. Keep a copy. Use the page wrongly: `refine.md`, sections 3 and 4, nothing else of it.
   2. Run the check once: `node <skill>/scripts/app-check.mjs <page>`, for websites with `--site`; without anything that loads, `--states none`.
@@ -55,7 +55,7 @@ Measured in blind tests (`evals/results.md` in the repository): **the largest mo
 | **"Studio mode", "as good as it gets"**, a page that really matters | `references/studio.md`: three versions, a blind choice, repairs until outsiders find nothing. For a page that already stands: its "Repair rounds" |
 
 A product's landing page is a website, even when the product is a dashboard. Inside an existing product find its theme file, its shared components and one good
-nearby screen first, and use them: a second button style does more harm than a plain screen. Read `DESIGN.md` if there is one.
+nearby screen first, and use them: a second button style does more harm than a plain screen. Read `DESIGN.md` if there is one; `memory.md` says how to write one from the screens that exist, and how to compare a new screen with it.
 
 ### Say the direction, then build
 
