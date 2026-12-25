@@ -1292,7 +1292,9 @@ function compose(facts) {
     L.push(`- Page title: ${spot[0]}.${spot.length > 1 ? ` Also: ${spot.slice(1, 3).join('; ')}.` : ''}`);
   }
   const ends = most(facts.map(f => /^.+?( [·|–—-] .+)$/.exec(f.title)?.[1] || ''))[0];
-  if (ends && facts.filter(f => f.title.endsWith(ends)).length >= Math.max(1, facts.length * 0.6))
+  // From one page nobody can tell which part of the title stays
+  if (!many && facts[0].title) L.push(`- The browser tab of this page says "${facts[0].title.replace(/[|"]/g, '-')}".`);
+  else if (ends && facts.filter(f => f.title.endsWith(ends)).length >= facts.length * 0.6)
     L.push(`- Title of the browser tab: "Page${ends.replace('|', '\\|')}".`);
   const phones = facts.map(f => f.phone).filter(Boolean),
     tall = most(phones.flatMap(p => p.buttons.filter(b => !b.type.includes('icon')).map(b => b.height)));
@@ -1325,7 +1327,7 @@ function compose(facts) {
     return t && `${h}|${dark ? t.dark : ''}`;
   }
   const rows = colours.list().sort((a, b) => !!b.body - !!a.body),
-    keep = rows.slice(0, 22),
+    keep = rows.slice(0, 18),
     nameOf = k =>
       [...tokens.values()]
         .filter(t => t.colour === k[0] && (!dark || !k[1] || t.dark === k[1]))
@@ -1352,7 +1354,7 @@ function compose(facts) {
         .map(t => `\`${t.name}\` ${t.colour}${dark ? '/' + t.dark : ''}`)
         .join(', ')}.`,
     );
-  const seldom = rows.slice(22).map(o => o.key.replace(/\|$/, '').replace('|', '/'));
+  const seldom = rows.slice(18).map(o => o.key.replace(/\|$/, '').replace('|', '/'));
   if (seldom.length) L.push('', `Seldom, do not build on them: ${seldom.slice(0, 24).join(', ')}.`);
   L.push('', dark ? '- Light and dark both exist. A new screen needs both.' : '- One theme only.');
   const marks = tally();
@@ -1588,7 +1590,9 @@ function compose(facts) {
     L.push(
       `- Words on buttons and menus: ${[...isAct, ...other].slice(0, 36).map(q).join(', ')}. Same action, same word.`,
     );
-  return L.join('\n').replace(/\n{3,}/g, '\n\n');
+  return L.join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .replace(/^(## .*)\n\n/gm, '$1\n'); // short: the whole file stays near 120 lines
 }
 
 const NEW = `# Design notes

@@ -66,7 +66,7 @@ const notes = at('app', 'DESIGN.md'),
   w = await run('write', ...first);
 let text = fs.existsSync(notes) ? fs.readFileSync(notes, 'utf8') : '';
 ok('write makes DESIGN.md beside package.json', w.code === 0 && text, w.out);
-ok('at most 120 lines', text.split('\n').length <= 120, text.split('\n').length);
+ok('at most 120 lines, small as it is at most 100', text.split('\n').length <= 100, text.split('\n').length);
 for (const [name, find] of [
   ['the colour with its name and both themes', /\| #2f6b3a \| #8fd09b \| `--leaf` \| [^|]*main button/],
   ['the scale of sizes', /\| 24px \| 700 \| page title \|/],
