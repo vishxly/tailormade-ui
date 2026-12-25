@@ -23,6 +23,35 @@ State: version 0.14.0, 25 December 2026. Goal: 9 out of 10 or more in every judg
 7. **`scripts/design-notes.mjs`** misses dates with a weekday, a missing main button in a list, uneven gaps, and windows opened from a table row. It reads dates and words only in English.
 8. **`SKILL.md` has grown to about 1,750 words.** Largest models need only its first section: see whether that can stand alone.
 
+## Every case, and what we know about it
+
+"Judged" means blind, against others. The aim is the same everywhere: ahead of the same model without the skill, for a smaller and for the largest model.
+
+| Case | What we know | What to do |
+|---|---|---|
+| **Improve a page** | Judged in four rounds. Smaller model +1.0, largest +0.6 with three drafts | Confirm on new pages (first point above) |
+| **New website** | Judged in nine rounds: clearly first once, behind or level in the others, 8.1 and level in studio mode | Three drafts, both model sizes, two kinds of business |
+| **New work tool** | Judged in four rounds: first twice (8.5 and 8.3), third once, level once | Three drafts, both model sizes, a tool used all day |
+| **Large app, many screens** | One pair: level, our parts were not used | Repair the parts, then a smaller model, built over two sessions |
+| **Copy a link or a picture** | Not judged. By our own measure 100% of the parts in place at 1440 wide, 90% at 390 | Reviewers say which one is the copy, on a computer, a phone and in motion |
+| **One component, a form, checkout, login** | Never tested alone | Hidden tasks: wrong input, back button, autofill, password managers, a card that is refused |
+| **Charts and reports** | Judged once, as part of an app | Ask readers a question: do they get the right number, and how fast? |
+| **AI chat and assistants** | Judged once, as part of an app | Long answers, broken connection, stopping, sources, a wrong answer corrected |
+| **Dark theme** | Judged once: 7.6 | Judge every page in both themes |
+| **Launch page with movement** | The parts are tested, a whole page was never judged in motion | Let reviewers see a film, and the page with reduced motion |
+| **Phone layout of a page** | Judged in every round, 8.6 with three drafts. Only in a simulated phone | A real iPhone and Android phone, one hand, sunlight, slow network |
+| **Phone app, React Native** | A guide, never tested | Build one real screen and run it |
+| **A project with its own system:** React, Next.js, Vue, Tailwind, shadcn/ui | Parts work in React; never tried inside a grown project | Add a screen to an open-source project: does it use what is there, and does it fit? |
+| **Shop with many products, documentation, long article, e-mail, print** | Not tested | One page of each kind, starting with the shop |
+| **Other languages and scripts** | The check tries very long words. Right-to-left, Hindi, Arabic, Chinese never tested | The same page in German, Hindi and Arabic |
+| **Accessibility** | Contrast, names, keyboard and sizes are measured | A screen reader, 200% zoom, people who need it |
+| **Very much or very odd data, weak computers** | The table was tried with 50,000 rows, the parts with 223 odd cases | An old laptop, a slow phone, an hour of use |
+| **"Look at this and tell me what is wrong"** | Never measured | Easy to do: we have nine pages with hidden lists. How many of the 14 faults does a review name, how many does it invent? |
+| **Unclear wishes, and wishes that change half way** | Never tested | A client who says "make it nicer", then changes their mind twice |
+| **Which skill is called** | 24 everyday requests, once | Repeat with the new description and with more languages |
+
+**Order:** improve a page, new website and new work tool first, because people ask for these most. Then the review, because it is cheap to measure. Then a project with its own system, the large app, and copying a link. The rest after that.
+
 ## Rules for every test
 
 New pages by an outside agent, the skill frozen before anybody looks at them, neutral names, shuffled letters, two builds per maker, losses on record.
