@@ -2,6 +2,19 @@
 
 State: version 0.14.0, 25 December 2026. Goal: 9 out of 10 or more in every judged point, honestly measured. Best so far: 8.6 overall, 9.1 for looks (`evals/results.md`, round fourteen). The first point of each list matters most.
 
+## The rule above all others: never worse than without the skill
+
+However good a model gets on its own, with the skill it has to be better, and never worse. If it makes a 9.8 alone, the skill is there for the last 0.1 and may not cost anything. Asking for it is not enough; it has to be built in:
+
+1. **The plain version always takes part.** One of the drafts is made without any of our advice and tools. Fresh reviewers choose without knowing which it is. Ours goes on only when it wins; otherwise the plain one does.
+2. **Every later step has to win too.** After the finishing pass and after each repair, two fresh reviewers compare old and new. If the new one is not at least as good, it is taken back.
+3. **Faults can only become fewer.** The check runs before and after: nothing new may appear.
+4. **We measure how often it wins, not only the average.** Target: at least 9 of 10 pages better than the same model alone, none clearly worse, over 20 or more pages, for a smaller and for the largest model.
+
+Today: with three drafts better on 2 of 2 pages, with six of six judges. In the quick way, the largest model was worse with us. The quick way for it must therefore stay "design alone, finish with us".
+
+What nobody can promise is a 10: reviewers hardly ever give one, and two reviewers differ by a few tenths on the same page. The winning rate is the honest measure.
+
 ## To prove
 
 1. **Three drafts and a blind choice** rest on two pages, one build each, not tested against the hidden lists. Repeat on two or three new pages, two builds each, with testers. If it holds, it becomes the first advice for the largest models.
