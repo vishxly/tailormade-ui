@@ -21,7 +21,7 @@ const PLACES = [
 ];
 
 // Returns { send(method, params, most), on(event, handler), run(expression, most), quit() } for one tab, in a profile that is thrown away afterwards
-export async function openBrowser(name = 'page-check') {
+export async function openBrowser(name = 'page-check', flags = []) {
   if (process.env.CHROME_PATH && !fs.existsSync(process.env.CHROME_PATH))
     throw new Error(`CHROME_PATH points to ${process.env.CHROME_PATH}, which is not there.`);
   const bin = process.env.CHROME_PATH || PLACES.find(p => fs.existsSync(p));
@@ -36,6 +36,7 @@ export async function openBrowser(name = 'page-check') {
       '--no-first-run',
       '--no-default-browser-check',
       '--disable-extensions',
+      ...flags,
       'about:blank',
     ],
     { stdio: ['ignore', 'ignore', 'ignore', 'pipe', 'pipe'] },

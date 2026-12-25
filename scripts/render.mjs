@@ -58,7 +58,19 @@ const source = f =>
     return source(at);
   });
 
-const b = await openBrowser('render', ['--use-angle=gl']); // OpenGL starts a large scene in seconds, where Direct3D takes most of a minute
+// On Windows a large scene starts in seconds with OpenGL and in minutes with Direct3D, so OpenGL is tried first. Without it, or drawn by the processor alone, the browser's own choice is taken
+let b = await openBrowser('render', process.platform === 'win32' ? ['--use-angle=gl'] : []);
+if (process.platform === 'win32') {
+  const card = await b
+    .run(
+      `(() => { const g = document.createElement('canvas').getContext('webgl2'), e = g?.getExtension('WEBGL_debug_renderer_info'); return g?.getExtension('EXT_color_buffer_float') ? String(e ? g.getParameter(e.UNMASKED_RENDERER_WEBGL) : 'unnamed') : ''; })()`,
+    )
+    .catch(() => '');
+  if (!card || /swiftshader|llvmpipe|software|basic render/i.test(card)) {
+    await b.quit();
+    b = await openBrowser('render');
+  }
+}
 try {
   await b.send('Page.enable');
   const page = async (fs, W, H, N, q, type, clean, glare, seconds) => {

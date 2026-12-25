@@ -45,6 +45,7 @@ Both kits work the same way: you write what stands there (`map`), what it is mad
 | Painted metal, enamel, bare metal, brass | `paint()`, `metal()`, `brushed()`, `rust()` | one even colour |
 | Furniture, floors, tools | `wood()`: cut out of the solid, another offset for every board | stripes |
 | Curtain, cushion, upholstery | `cloth()`, `thin` for light that comes through | |
+| A product in soft studio light | `SUN` with `SUNSIZE` .3: a large lamp with hardly any grain; a second, small `soft()` in `env` for the shine | a small hard lamp in `env` |
 | Walls | `room()` and `plaster()`; a plane as wall or ceiling runs on outside and shuts out the sun | |
 
 **What makes it look taken, not made**

@@ -72,7 +72,7 @@ Mat brushed(vec3 col, float rough, vec3 p, vec3 across, inout vec3 n) { // drawn
   float l = dot(p, across), g = noise(vec2(l * 420., dot(p, across.yzx) * 5.)) - .5 + .6 * (noise(vec2(l * 1300., dot(p, across.zxy) * 9.)) - .5); n = normalize(n + across * g * .16);
   return Mat(col * (.90 + .2 * g), 1., rough, 0., vec3(0.));
 }
-Mat rust(vec3 p, inout vec3 n) { float a = layers(p * 9., 4); n = uneven(n, p * 60., 1, .10); return Mat(mix(vec3(.10, .035, .016), vec3(.34, .13, .045), a) * (.7 + .5 * noise(p * 90.)), 0., .85, .25, vec3(0.)); }
+Mat rust(vec3 p, inout vec3 n) { float a = layers(p * 9., 4); n = uneven(n, p * 60., 1, .10); return Mat(mix(vec3(.060, .026, .015), vec3(.20, .082, .034), a) * (.7 + .5 * noise(p * 90.)), 0., .85, .25, vec3(0.)); }
 // Wood out of the solid, p in decimetres. The grain runs along x; turn and move p for every board (add another whole vector each time), so no two are alike
 float rings(vec3 p) { vec3 q = p + vec3(0., 1.1 + .10 * p.x + .30 * noise(p.xxz * vec3(.5, .5, .4)), .5 * noise(p.xxx * .35)); return length(q.yz * vec2(1., .8)) + .030 * noise(p * vec3(.9, 4., 4.)) + .005 * noise(p * vec3(3., 30., 30.)); }
 Mat wood(vec3 light, vec3 dark, float shine, vec3 p, inout vec3 n) { // oak vec3(.46, .29, .15), vec3(.27, .15, .07); walnut vec3(.24, .13, .066), vec3(.075, .036, .018); pine vec3(.62, .42, .22), vec3(.42, .22, .09); mahogany vec3(.27, .088, .036), vec3(.10, .026, .011)
@@ -267,7 +267,7 @@ vec4 picture(vec2 p, vec2 size, vec3 eye, vec3 target, float lens, float focus, 
     // one ray. map() stands here once and nowhere else: the steps to the surface and the four looks around it share it, which keeps the start short
     float t = .001, near1 = first ? pix * .7 : .0012; int look4 = 0; vec2 h = vec2(0.); vec3 P = ro, N = vec3(0.); float e = .0006; bool hit = false; int most = first ? STEPS : STEPS * 2 / 3;
     for (int i = 0; i < STEPS + 4; i++) {
-      vec3 w = vec3(((look4 + 2) >> 1) & 1, (look4 >> 1) & 1, look4 & 1) * 2. - 1.; if (look4 > 0) w = look4 == 1 ? vec3(1, -1, -1) : look4 == 2 ? vec3(-1, -1, 1) : look4 == 3 ? vec3(-1, 1, -1) : vec3(1);
+      vec3 w = look4 == 1 ? vec3(1, -1, -1) : look4 == 2 ? vec3(-1, -1, 1) : look4 == 3 ? vec3(-1, 1, -1) : vec3(1);
       vec2 g = map(look4 == 0 ? ro + rd * t : P + w * e);
       if (look4 > 0) { N += w * g.x; if (++look4 > 4) break; continue; }
       if (g.x < near1 * t + .0002) { hit = true; h = g; P = ro + rd * t; e = max(.0004, t * pix); if (shadow) break; look4 = 1; continue; }
