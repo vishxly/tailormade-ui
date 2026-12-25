@@ -37,7 +37,8 @@ And the other half, screens people work in all day:
 - **Little to read.** One short list for websites, one for work screens; the rest only when a question comes up. No hooks, no background tasks.
 
 **Which model do you use?** In our blind test a smaller model (Claude Sonnet 5.6) made clearly better pages with this skill: 7.8 out of 10, against 6.8 without a skill and 6.8 with ui-ux-pro-max. The largest (Claude Opus 5.6) designs as well on its own.
-So the skill leaves it alone and comes in once, when the page is finished: on four such pages that found 37 real faults, and no reviewer liked a page less afterwards. All tests, with our losses and
+For it the skill has two other things. Three drafts, a blind choice and a render tool for real light: 8.6 against 8.0 without a skill, first with all six judges, on two pages. And one pass when a page is finished: on four pages that
+found 37 real faults, and no reviewer liked a page less afterwards. All tests, with our losses and
 their limits, are in [`evals/results.md`](evals/results.md).
 
 ## Install

@@ -7,6 +7,7 @@ The number is in `SKILL.md` under `metadata`. First digit: parts or commands wor
 Four more blind rounds on seven new pages (`evals/results.md`, rounds thirteen and fourteen). A smaller model gains a full point with this skill. The largest model loses half a point by reading it before it designs, so the skill now says who reads what, and when.
 
 - **The largest models design first and alone,** then come back for one finishing pass (`SKILL.md`, section 1). On four finished pages it found 37 real faults and left the look as it was.
+- **Three drafts, one chosen** (`references/studio.md`): for the largest models too, 8.6 against 8.0 without a skill, first with all six judges, looks 9.1. Two pages, eight helpers instead of one.
 - **`references/refine.md` once more:** a new skin first, drawn as freely as a new page, then what must stay, then a list of ways to use a page wrongly. The lines that asked for restraint are gone.
 - **`references/app.md`:** the table of limits is replaced by the ten places where work screens really lose their marks, collected from the judges' remarks on about forty of them.
 - **The check measures what reviewers name again and again:** words broken in the middle, tiny letters on phones, "Delete" beside another button, fields side by side at different heights, boxes that stick out or nearly end together, a page that is not in the middle, a column with five lines
@@ -14,7 +15,7 @@ Four more blind rounds on seven new pages (`evals/results.md`, rounds thirteen a
 - **A memory for a project:** `scripts/design-notes.mjs` measures the screens that exist, writes `DESIGN.md` and names where a new screen departs from it (`references/memory.md`). In a very small test the screen made with the notes got 9 and the one without 8.5: not proven that it helps.
 - **Pictures drawn by code look more natural outdoors:** grass, leaves, trees, gravel, water, mist and steam in `assets/render/natural.glsl`, a time limit (`--seconds`), a much faster start on Windows. Two of two reviewers chose the new train in a wood; for varnished wood it was a tie. Not yet like a photograph.
 - **Table:** an action on chosen rows no longer touches rows that a filter hides, and the bar says how many are not shown. Found in a test of a large app, which ended level with and without our skill (`references/app-kit.md` says what the parts cannot do).
-- **Repair rounds and three drafts** in `references/studio.md`, for pages that matter. `studio.mjs --first` photographs only first screens; phones are photographed as touch screens, and a bar that sticks to the lower edge no longer lies across the picture.
+- **Repair rounds** in `references/studio.md`, for pages that matter. `studio.mjs --first` photographs only first screens; phones are photographed as touch screens, and a bar that sticks to the lower edge no longer lies across the picture.
 
 ## 0.13.1, 24 December 2026
 

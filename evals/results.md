@@ -8,7 +8,7 @@
 - ui-ux-pro-max and frontend-design were not in round two. Other skills were not tested at all.
 - Several website rules were added after round two from the judges' notes, and have not been tested since.
 
-**In short, 25 December 2026.** A smaller model makes clearly better pages with this skill (round fourteen). The largest model designs as well or better without our advice; what it can use are the check, the tested parts and fresh eyes.
+**In short, 25 December 2026.** A smaller model makes clearly better pages with this skill (round fourteen). The largest model designs as well or better without our advice; three drafts with a blind choice and our render tool put it ahead of itself, and our check finds the faults it overlooked.
 
 ## How it was done
 
@@ -236,6 +236,17 @@ by a large model (Claude Opus 5.6) and by a smaller one (Claude Sonnet 5.6). Nob
 - **The largest model loses by reading us,** even without our advice on looks. The builders' logs show why: with the skill they began to design after six to ten minutes instead of four, ran the check five to ten times, and finished later, with fewer looks at their own page for the time.
 - **What helps the largest model is the finish, afterwards.** The four pages it had made without a skill got one pass of ours: use the page wrongly, run the check once, repair, keep the look. It found 37 real faults, although three of the four pages had passed all 14 hidden points: very long
   words that push a phone page to several times its width, a second click that hits the next person, fares counted wrongly for `1e3`, lost keyboard focus. Failures of our own check went from 51 to 0. Two reviewers per page compared before and after without knowing which was which: six of eight saw no difference that matters, two preferred the finished one, none the old.
+- **What also helps it: three drafts and a blind choice** (`references/studio.md`). Three helpers made only the first screen, with our render tool at hand; three fresh reviewers chose; one builder built that draft through and finished it with our check. One such page per job was judged with the two pages without a skill
+  and the two made without our advice on looks. First with all six judges:
+
+| | Wig room, overall | Railway, overall | Looks, both |
+|---|---|---|---|
+| Large model, three drafts and our tools | **8.5** | **8.6** | **9.1** |
+| Large model, no skill (two builds each) | 8.0, 7.7 | 8.1, 8.3 | 7.7 |
+| Large model, our skill without advice on looks (two builds each) | 7.3, 7.0 | 7.7, 7.3 | 7.2 |
+
+  Limits: one page per job; eight helpers instead of one; these two pages were not tested against the hidden lists; they moved furthest from the old look ("still the same page": 7.7, no skill 8.9). A restart of the computer program blanked the reviewers' pictures for the railway, so that draft was chosen by one real vote, and the wig room's builder found
+  some work of its interrupted first run. The gap to the pages without a skill is larger than any we measured before for this model, but it rests on two pages.
 - **So the skill now says who should read what, and when** (`SKILL.md`, section 1).
 - In the table the scores of the large model come from two line-ups; the pages without a skill were in both and got 8.0 each time.
 - Two pages of one kind of job, improving what exists. AI judges and testers.

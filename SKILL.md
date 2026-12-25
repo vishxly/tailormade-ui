@@ -31,6 +31,7 @@ Measured in blind tests (`evals/results.md` in the repository): **the largest mo
 
 - **Are you one of the largest** (Claude Opus or Fable, or their equal elsewhere)? Then **make the page first, as if there were no skill:** whole, free, with your own idea, looking at your own pictures again and again. Open none of our files on design; reading them cost such models half a point.
   While you build, take only what you do not have: tested parts for tables, calendars, Gantt, charts and menus (`app-kit.md`), real light and material (`render.md`), free photographs (`scripts/photos.mjs`), and the project's own notes if there are any (`memory.md`).
+  **When the look matters, begin with three drafts** of only the first screen and let fresh eyes choose (`studio.md`, "Three drafts, one chosen"): 8.6 instead of 8.0 in our test, first with all six judges.
   **Come back when it is finished, for one finishing pass.** The look is good: do not restyle, make nothing smaller, paler or more careful.
   1. Keep a copy. Use the page wrongly: `refine.md`, sections 3 and 4, nothing else of it.
   2. Run the check once: `node <skill>/scripts/app-check.mjs <page>`, for websites with `--site`; without anything that loads, `--states none`.
