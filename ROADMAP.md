@@ -15,6 +15,21 @@ Today: with three drafts better on 2 of 2 pages, with six of six judges. In the 
 
 What nobody can promise is a 10: reviewers hardly ever give one, and two reviewers differ by a few tenths on the same page. The winning rate is the honest measure.
 
+## From 8 to 9.8: we will try
+
+The owner's aim: a model that makes an 8 alone should make a 9.8 with the skill. Measured so far: 8.0 to 8.6. The highest overall mark any single judge gave one of our pages is 8.8, and no maker has reached 9 on average. So this is a direction, not a promise. One step at a time, each only after the one before is proven:
+
+| Step | Overall | What it needs |
+|---|---|---|
+| 1 | 8.6, every time | The result with three drafts holds on new pages, and the rule above is built in |
+| 2 | 9.0 | Repair what the judges still marked down at 8.6: the page moves too far from the old one, the menu ends up under a tall picture, smaller pictures are weak (signal levers that look like pens), long names are squeezed in rows |
+| 3 | 9.3 | Every picture on the page as good as the first one. Every section gets drafts and a choice, not only the opening. Three rounds of repairs with new reviewers |
+| 4 | 9.5 and more | People as judges, a designer's eye for the last pass, real photographs and facts from the owner. Unknown whether AI judges give such marks at all: first show them pages that professionals admire, and see what those get |
+
+Step 4 comes with a question to settle early: **where is the top of the scale?** If famous, admired pages get 9.0 from our judges, then 9.0 is the ceiling of this measure, and 9.8 has to be measured in another way: how often people prefer ours.
+
+Two things can reach the full mark now, because they are counted and not judged: hidden faults repaired (56 of 56 once) and failures of the check (0).
+
 ## To prove
 
 1. **Three drafts and a blind choice** rest on two pages, one build each, not tested against the hidden lists. Repeat on two or three new pages, two builds each, with testers. If it holds, it becomes the first advice for the largest models.
