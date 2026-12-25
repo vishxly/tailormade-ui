@@ -1,8 +1,9 @@
 // Proves design-notes.mjs: a screen like the others departs in nothing, each kind of departure is named with its number and nothing beside it,
 // what people wrote survives to the letter, and the notes stay short.
-//   node scripts/design-notes.test.mjs      Takes about half a minute, with at most two browsers at a time.
+//   node scripts/design-notes.test.mjs      Takes about 45 seconds, with at most two browsers at a time.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
+import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -211,6 +212,17 @@ ok(
 );
 ok('line ends stay as they were', !/[^\r]\n/.test(joined));
 
+// A running app, whose buttons delete, pay and leave the page. Writes nothing, and still reaches the last button
+const log = [],
+  live = http.createServer((q, r) => {
+    log.push(`${q.method} ${q.url}`);
+    r.writeHead(200, { 'content-type': 'text/html' }).end(
+      `<!doctype html><html lang="en"><title>Live</title><body><h1>Orders</h1><button onclick="fetch('/delete', { method: 'POST' })">Delete order</button><button onclick="document.forms[0].submit()">Pay now</button>
+<button onclick="document.body.insertAdjacentHTML('beforeend', '<div role=status style=&quot;position:fixed;bottom:9px;left:9px;padding:9px;background:#222;color:#fff&quot;>Copied</div>')">Copy link</button><form method="post" action="/pay"></form></html>`,
+    );
+  });
+await new Promise(r => live.listen(0, '127.0.0.1', r));
+
 // These stop before a browser is opened
 const inner = put('tiny/inner.md', after.replace('## Colours', '## Colours\n\nGold is only for prizes.'));
 const spaced = put('tiny/spaced.md', after.replaceAll('| --- |', '|---|').replaceAll('- ', '-   '));
@@ -227,7 +239,8 @@ for (const [name, file, say] of [
     r.out,
   );
 }
-const [tidy, none, noPage, odd] = await Promise.all([
+const [running, tidy, none, noPage, odd] = await Promise.all([
+  run('write', `http://127.0.0.1:${live.address().port}/orders`, '--notes', at('live.md')),
   run('write', tiny, '--notes', spaced),
   run('check', tiny, '--notes', at('nothing.md')),
   run('write', at('gone.html')),
@@ -237,6 +250,16 @@ ok('a formatter that only moves spaces is no hand', tidy.code === 0, tidy.out);
 ok('check without notes says what to do', none.code === 2 && /Make them first/.test(none.out), none.out);
 ok('a page that is not there', noPage.code === 2 && /No such page/.test(noPage.out), noPage.out);
 ok('an option that does not exist', odd.code === 2 && /no option --fast/.test(odd.out), odd.out);
+
+live.close();
+live.closeAllConnections();
+ok('a running app by its address', running.code === 0 && fs.existsSync(at('live.md')), running.out);
+ok('no request that could change data', log.length > 2 && !log.some(l => /^POST/.test(l)), log.join(', '));
+ok(
+  'a button that leaves the page does not end the round',
+  /Messages: bottom left[^\n]*"Copy link": "Copied"/.test(fs.readFileSync(at('live.md'), 'utf8')),
+  fs.readFileSync(at('live.md'), 'utf8').slice(-900),
+);
 
 fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
 console.log(bad ? `\n${bad} of ${count} wrong` : `all ${count} hold`);

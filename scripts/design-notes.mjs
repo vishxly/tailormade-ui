@@ -678,8 +678,9 @@ function inPage() {
     [...document.querySelectorAll('body *')].filter(
       e => !e.closest('svg') && (e.matches(OPEN) || css(e).position === 'fixed') && shown(e) && clean(e.innerText),
     );
-  const press = async done => {
-    const b = [...document.querySelectorAll('button,[role=button]')].find(
+  let ready = null;
+  const next = done => {
+    ready = [...document.querySelectorAll('button,[role=button]')].find(
       e =>
         shown(e) &&
         !e.disabled &&
@@ -687,8 +688,11 @@ function inPage() {
         !e.closest('td,li,[role=grid]') &&
         !/log ?out|sign ?out/i.test(label(e)),
     );
-    if (!b) return null;
-    const was = new Map(opened().map(e => [e, e.innerText])),
+    return ready ? label(ready) : null;
+  };
+  const press = async () => {
+    const b = ready,
+      was = new Map(opened().map(e => [e, e.innerText])),
       name = label(b);
     b.click();
     await wait(450);
@@ -808,6 +812,7 @@ function inPage() {
     tokensNow,
     darken,
     where,
+    next,
     press,
     state,
   };
@@ -1064,15 +1069,15 @@ async function measure(b, page, pressed) {
       for (let i = 0; i < 10 && buttons; i++) {
         if (!fresh) await visit(url, 400);
         fresh = true;
-        const r = await run(`__notes.press(${JSON.stringify(pressed)})`).catch(() => ({ lost: true }));
-        if (!r) break;
-        if (r.lost) {
+        const name = await run(`__notes.next(${JSON.stringify(pressed)})`);
+        if (!name) break;
+        pressed.push(name);
+        const r = await run('__notes.press()').catch(() => null); // null: the button led to another page
+        if (!r) {
+          await wait(400);
           fresh = false;
-          const left = await run('document.title').catch(() => '');
-          pressed.push(left); // never the same way twice
-          break;
+          continue;
         }
-        pressed.push(r.name);
         if (r.layer) {
           f.layers.push(r);
           fresh = false;
