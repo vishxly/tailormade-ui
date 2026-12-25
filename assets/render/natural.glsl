@@ -75,7 +75,7 @@ Mat brushed(vec3 col, float rough, vec3 p, vec3 across, inout vec3 n) { // drawn
 Mat rust(vec3 p, inout vec3 n) { float a = layers(p * 9., 4); n = uneven(n, p * 60., 1, .10); return Mat(mix(vec3(.060, .026, .015), vec3(.20, .082, .034), a) * (.7 + .5 * noise(p * 90.)), 0., .85, .25, vec3(0.)); }
 // Wood out of the solid, p in decimetres. The grain runs along x; turn and move p for every board (add another whole vector each time), so no two are alike
 float rings(vec3 p) { vec3 q = p + vec3(0., 1.1 + .10 * p.x + .30 * noise(p.xxz * vec3(.5, .5, .4)), .5 * noise(p.xxx * .35)); return length(q.yz * vec2(1., .8)) + .030 * noise(p * vec3(.9, 4., 4.)) + .005 * noise(p * vec3(3., 30., 30.)); }
-Mat wood(vec3 light, vec3 dark, float shine, vec3 p, inout vec3 n) { // oak vec3(.46, .29, .15), vec3(.27, .15, .07); walnut vec3(.24, .13, .066), vec3(.075, .036, .018); pine vec3(.62, .42, .22), vec3(.42, .22, .09); mahogany vec3(.27, .088, .036), vec3(.10, .026, .011)
+Mat wood(vec3 light, vec3 dark, float shine, vec3 p, inout vec3 n) { // oak vec3(.46, .29, .15), vec3(.27, .15, .07); walnut vec3(.24, .13, .066), vec3(.075, .036, .018); pine vec3(.62, .42, .22), vec3(.42, .22, .09); mahogany vec3(.115, .026, .011), vec3(.055, .012, .006) with y and z of p times 3
   float r = rings(p) * 24., f = fract(r), y = four(hash(uint(floor(r)) + 5u)).x, late = smoothstep(.15, .90, f) * smoothstep(1., .94, f);
   float fibre = noise(p * vec3(5., 150., 150.)), pore = smoothstep(.62, .78, noise(p * vec3(8., 190., 190.))) * (1. - .7 * late), broad = layers(p * vec3(.6, 2.2, 2.2), 3), stripe = noise(p * vec3(.35, 9., 9.));
   vec3 col = mix(light, dark, clamp(late * (.35 + .65 * y) + .30 * (fibre - .5) + .9 * (broad - .5) + .45 * (stripe - .5), 0., 1.)); col *= 1. - .50 * pore;

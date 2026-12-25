@@ -40,10 +40,10 @@ Both kits work the same way: you write what stands there (`map`), what it is mad
 | Bare earth | `soil()` | flat brown |
 | Trees, hedges, twigs in a jug | `FOLIAGE` and `crown()`, clumps with `leafage()`; stems in `map` with `bark()` | balls and cones |
 | Pond, lake | `water()`: it needs something to mirror | blue paint |
-| Steam, smoke, a hot drink | `STEAM` and `steam()` with `puff()` | a white smear drawn over the picture |
+| Steam, smoke, a hot drink | `STEAM` and `steam()` with `puff()` | a white smear drawn over the picture, or a solid lump: thin it out towards the end |
 | Depth, early morning | `MIST` .005 to .03, thinner than you think | paint that gets paler |
 | Painted metal, enamel, bare metal, brass | `paint()`, `metal()`, `brushed()`, `rust()` | one even colour |
-| Furniture, floors, tools | `wood()`: cut out of the solid, another offset for every board | stripes |
+| Furniture, floors, tools | `wood()`: cut out of the solid, another offset for every board | stripes. Large loops read as pine: for fine woods y and z of `p` times 2 to 3 |
 | Curtain, cushion, upholstery | `cloth()`, `thin` for light that comes through | |
 | A product in soft studio light | `SUN` with `SUNSIZE` .3: a large lamp with hardly any grain; a second, small `soft()` in `env` for the shine | a small hard lamp in `env` |
 | Walls | `room()` and `plaster()`; a plane as wall or ceiling runs on outside and shuts out the sun | |
@@ -53,6 +53,7 @@ Both kits work the same way: you write what stands there (`map`), what it is mad
   Trees shut the sun out like real ones: keep them away from where it stands. Indoors one window (`WINDOW_C`), the sun through it no more than about three times as bright as the sky.
 - **Camera like a person's.** Eye height for the size of the thing: a model railway from 30 cm, a table from 1.3 m. `lens` 1.2 for a room, 2 for a thing, 3 for a portrait. Sharp on the subject
   (`focus` = distance to it), everything behind softly blurred: `blur` about 1 % of that distance, 2 % for small things. The blur also hides what is simple.
+- **Things have been used.** Clean, even paint in a real wood was the fault both reviewers named in our best picture: a little soot, dust or wear where hands and weather reach.
 - **Nothing is even.** Grass in patches, leaves gathered at edges, boards of different years, dust on level tops. Round every edge. Two sizes of detail are not enough, three are.
 - **Leave out** what the pieces cannot do: people, animals, faces, hands, food, lettering, bare winter trees close up, whole streets. Leave out half of the things you first thought of.
 - Muted colours: nothing painted is above .8 or below .02, grass is a dark olive. The one strong colour belongs to the subject.
