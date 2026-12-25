@@ -98,7 +98,7 @@ Mat bark(float kind, float moss, vec3 p, vec3 q, inout vec3 n) { // q: the place
   float h = kind < .5 ? furrow(p) : beech(p), tone = layers(q * 2.3, 3), lichen = smoothstep(.60, .70, layers(q * 5., 3)); vec3 col;
   if (kind < .5) { float e = .012; n = normalize(n - .035 * vec3(-n.z, 0., n.x) * (furrow(p + vec3(e, 0., 0.)) - h) / e - vec3(0., .02, 0.) * (furrow(p + vec3(0., e, 0.)) - h) / e); col = mix(vec3(.028, .021, .016), vec3(.185, .145, .110), h) * (.65 + .7 * tone); }
   else { n = normalize(n - .010 * vec3(0., 1., 0.) * (beech(p + vec3(0., .01, 0.)) - h) / .01); col = mix(vec3(.105, .098, .082), vec3(.245, .235, .205), h * .6 + tone * .5); }
-  col = mix(col, vec3(.20, .22, .165), lichen * .45); float green = moss * smoothstep(.35, .62, layers(q * 4., 3) + .25 * moss); col = mix(col, mix(vec3(.030, .046, .010), vec3(.085, .125, .026), noise(q * 60.)), green); fuzz = green * .6;
+  col *= .72 + .56 * noise(q * 55.); col = mix(col, vec3(.20, .22, .165), lichen * .45); float green = smoothstep(.0, .22, moss * .85 - layers(q * 3., 4)) * smoothstep(.2, .6, noise(q * 21.) + .3 * moss); vec3 tuft = mix(vec3(.022, .027, .009), vec3(.115, .118, .036), smoothstep(.28, .74, .6 * noise(q * 34.) + .4 * noise(q * 80.) + .5 * (tone - .5))); col = mix(col, tuft, .88 * green); n = uneven(n, q * 45., 2, .16 * green); fuzz = green * .6;
   return Mat(col, 0., .8, .15 * (1. - green), vec3(0.));
 }
 // Water: a level face at map id of your choice. wind .02 a pond, .25 a lake with ripples. deep is what the eye sees where it looks straight down
@@ -328,9 +328,10 @@ vec4 picture(vec2 p, vec2 size, vec3 eye, vec3 target, float lens, float focus, 
     }
     if (!hit) { vec3 E = env(rd);
 #ifdef WINDOW_C
-      if (soft1) E = vec3(0.); // that light was counted by aiming at the window
-      else if (turns > 0) { vec3 wn = cross(WINDOW_U, WINDOW_V), W = WINDOW_C - ro; float d = dot(W, wn) / dot(rd, wn); vec3 at = rd * d - W; vec2 uv = vec2(dot(at, WINDOW_U) / dot(WINDOW_U, WINDOW_U), dot(at, WINDOW_V) / dot(WINDOW_V, WINDOW_V));
-        if (d > 0. && max(abs(uv.x), abs(uv.y)) < 1.) { float aim = d * d / (4. * abs(dot(rd, wn)));
+      if (turns > 0) { vec3 wn = cross(WINDOW_U, WINDOW_V), W = WINDOW_C - ro; float d = dot(W, wn) / dot(rd, wn); vec3 at = rd * d - W; vec2 uv = vec2(dot(at, WINDOW_U) / dot(WINDOW_U, WINDOW_U), dot(at, WINDOW_V) / dot(WINDOW_V, WINDOW_V));
+        if (d < 0. || max(abs(uv.x), abs(uv.y)) > 1.) E *= .03; // no walls there: a faint light, as from the rest of a room
+        else if (soft1) E = vec3(0.); // that light was counted by aiming at the window
+        else { float aim = d * d / (4. * abs(dot(rd, wn)));
 #ifdef SUN
           aim *= .5;
 #endif

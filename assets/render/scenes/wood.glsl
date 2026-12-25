@@ -1,5 +1,5 @@
 // A mug of tea on a stump beside a gravel path, early in a beech wood. One unit is half a metre
-#define SUN vec3(-.80, .55, .34)
+#define SUN vec3(-.86, .46, -.24)
 #define SUNLIGHT vec3(7.5, 6.1, 4.3)
 #define SUNSIZE .02
 #define GRASS .15
@@ -7,7 +7,7 @@
 #define STONES .055
 #define FOLIAGE .13
 #define PLAN vec4(-11., -5., 11., 20.)
-#define MIST .022
+#define MIST .012
 #define MIST_TOP 3.
 #define STEAM 9.
 #define STEAM_LO vec3(-1.35, 1.12, -.75)
@@ -25,7 +25,7 @@ vec4 stem(vec2 k) { vec4 a = four(cell(ivec3(k, 3))); vec2 o = (k + .5 + .6 * (a
 vec3 onStem(vec3 p, vec4 t) { return vec3(p.x - t.x - (t.w - .5) * .12 * p.y - .05 * sin(p.y * .9 + t.w * 20.), p.y, p.z - t.y); }
 vec2 which;
 float stems(vec3 p) { vec2 g = floor(vec2(p.x, p.z - 3.2) / 2.6 - .5); float d = .9; for (int k = 0; k < 4; k++) { vec2 c = g + vec2(k & 1, k >> 1); vec4 t = stem(c); if (t.z == 0.) continue; vec3 q = onStem(p, t); float a = atan(q.z, q.x), e = length(q.xz) - t.z * (1. - .02 * p.y) * (1. + (.5 + .3 * sin(a * 5. + t.w * 30.)) * exp(-max(p.y - .2, 0.) * 3.5)); if (e < d) { d = e; which = c; } } return d * .85; }
-float crown(vec3 p) { if (p.z < 4.) return max(4.4 - p.z, .3) * .6; float low = p.y - .3 - 1.7 * smoothstep(.56, .80, noise(p.xz * .42 + 7.)), high = 3.7 - p.y - 1.6 * noise(p.xz * .4); return (max(min(low, high), p.z - 19.) + 2.2 * (noise(p * .9) - .34)) * .55; }
+float crown(vec3 p) { if (p.z < 4.) return max(4.4 - p.z, .3) * .6; float low = p.y - .3 - 1.7 * smoothstep(.56, .80, noise(p.xz * .42 + 7.)), high = 3.7 - p.y - 1.6 * noise(p.xz * .4); return (max(min(low, high), p.z - 17.) + 2.2 * (noise(p * .9) - .40)) * .55; }
 float steam(vec3 p) { return puff(p - CUP - vec3(0., .20, 0.), vec3(0.), vec3(.12, .95, .02), .055, .17, 0.) * .55; }
 float mug(vec3 p) { float r = length(p.xz), cup = max(abs(r - .105) - .006, abs(p.y - .11) - .11); cup = min(cup, max(r - .105, abs(p.y - .008) - .008)); vec3 h = p - vec3(.115, .115, -.03); h.xz *= rot(-.35); return min(cup, max(length(vec2(length(h.xy * vec2(1.15, 1.)) - .062, h.z)) - .011, .098 - r)) - .003; }
 vec2 map(vec3 p) {
@@ -41,5 +41,5 @@ Mat look(float id, vec3 p, inout vec3 n) {
   if (id < 3.5) { float edge = smoothstep(.212, .218, p.y - CUP.y); Mat m = paint(mix(vec3(.62, .60, .54), vec3(.03, .05, .12), edge), .9, p * 6., n); return m; }
   return Mat(vec3(.12, .035, .010), 0., .04, 1., vec3(0.));
 }
-vec3 env(vec3 d) { return treeline(sky(d, SUN, .7) * 1.3, d, .22, vec3(.10, .14, .06)); }
-vec4 shade(vec2 p, vec2 size, inout uint s) { return picture(p, size, vec3(.25, 1.62, -4.1), vec3(.18, 1.02, .4), 2.0, length(CUP - vec3(.25, 1.62, -4.1)), .045, .85, s); }
+vec3 env(vec3 d) { return treeline(sky(d, SUN, .7) * 1.3, d, .22, vec3(.16, .21, .09)); }
+vec4 shade(vec2 p, vec2 size, inout uint s) { return picture(p, size, vec3(.25, 1.62, -4.1), vec3(.18, 1.02, .4), 2.0, length(CUP - vec3(.25, 1.62, -4.1)), .045, .80, s); }

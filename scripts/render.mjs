@@ -122,13 +122,13 @@ try {
     gl.getExtension('EXT_float_blend');
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE);
-    const half = new Float32Array(T * T * 4),
+    const full = () => new Float32Array(W * H * 4),
       sum = new Float32Array(T * T * 4),
-      tone = new Float32Array(T * T * 4),
-      face = new Float32Array(T * T * 4),
-      look = new Float32Array(W * H * 4),
-      tint = new Float32Array(W * H * 4),
-      side = new Float32Array(W * H * 4),
+      parts = [full(), full()], // the light of every other round, to see how far they still disagree
+      took = [0, 0],
+      look = full(),
+      tint = full(),
+      side = full(),
       noise = new Float32Array(W * H),
       tiles = [];
     for (let y = 0; y < H; y += T) for (let x = 0; x < W; x += T) tiles.push([x, y]);
@@ -138,63 +138,59 @@ try {
     const near = v => (v / (v + 0.6)) ** (1 / 2.2),
       back = v => (0.6 * v ** 2.2) / Math.max(1e-4, 1 - v ** 2.2);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
-    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.FLOAT, half);
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.FLOAT, sum);
     window.ready = performance.now(); // the first point is there: the program is built
-    if (seconds) {
-      // time two samples of every few tiles, all over the picture, and see how many fit; evening out and writing take some of the time too
-      const some = tiles.filter((_, i) => i % Math.ceil(tiles.length / 12) === 0),
-        from = performance.now();
-      for (const [x, y] of some) {
-        gl.uniform2f(at('uOff'), x, y);
-        for (let i = 0; i < 2; i++) gl.drawArrays(gl.TRIANGLES, 0, 3);
-        gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.FLOAT, half);
-      }
-      const each = ((performance.now() - from) / some.length / 2) * tiles.length,
-        left = seconds * 1000 - performance.now() - (W * H) / 300;
-      N = Math.max(4, Math.min(N, Math.floor(left / each)));
-    }
-    window.samples = N;
-    const begun = performance.now(),
-      end = seconds * 1000 - (W * H) / 300;
-    for (const [n, [tx, ty]] of tiles.entries()) {
-      const now = performance.now(),
-        need = ((now - begun) / n) * (tiles.length - n);
-      if (seconds && n > 3 && need > (end - now) * 1.1) window.samples = N = Math.max(4, Math.floor((N * Math.max(0, end - now)) / need)); // slower than it looked at first
-      const N1 = Math.max(1, N >> 1);
-      gl.clearColor(0, 0, 0, 0);
-      gl.clear(gl.COLOR_BUFFER_BIT);
-      gl.uniform2f(at('uOff'), tx, ty);
-      for (let i = 0; i < N; i++) {
-        gl.uniform1i(at('uFrame'), i);
-        gl.drawArrays(gl.TRIANGLES, 0, 3);
-        if (i % 8 === 7) gl.finish();
-        if (i === N1 - 1) gl.readPixels(0, 0, T, T, gl.RGBA, gl.FLOAT, half);
-      }
-      [sum, tone, face].forEach((to, i) => {
-        gl.readBuffer(sheets[i]);
-        gl.readPixels(0, 0, T, T, gl.RGBA, gl.FLOAT, to);
-      });
-      gl.readBuffer(sheets[0]);
-      if (gl.isContextLost()) throw new Error('The graphics card gave up in the middle. Close other programs that draw, or make the scene lighter: fewer STEPS, fewer RAYS');
-      for (let y = 0; y < T && ty + y < H; y++)
-        for (let k = 0; k < T && tx + k < W; k++) {
-          const i = (y * T + k) * 4,
-            px = (ty + y) * W + tx + k,
-            a = sum[i + 3] / N || 1e-6,
-            a1 = half[i + 3] / N1 || 1e-6,
-            a2 = (sum[i + 3] - half[i + 3]) / Math.max(1, N - N1) || 1e-6;
-          let d = 0;
-          for (let n = 0; n < 3; n++) {
-            const own = tone[i + n] / N + 0.02;
-            tint[px * 4 + n] = own;
-            side[px * 4 + n] = face[i + n] / N;
-            look[px * 4 + n] = near(sum[i + n] / N / a / own);
-            d += (near(half[i + n] / N1 / a1 / own) - near((sum[i + n] - half[i + n]) / Math.max(1, N - N1) / a2 / own)) ** 2 / 12; // how far two halves of the samples disagree is how much grain is left
-          }
-          look[px * 4 + 3] = a;
-          noise[px] = N > 1 ? d : 0;
+    // the whole picture in rounds of a few samples, so that every part gets the same number and --seconds can stop after any round
+    const end = seconds * 1000 - (W * H) / 300; // evening out and writing take some of the time too
+    let n = 0,
+      batch = seconds ? 2 : Math.ceil(N / 2);
+    for (let round = 0; n < N; round++) {
+      const begun = performance.now(),
+        k = Math.min(batch, N - n),
+        part = parts[round % 2];
+      for (const [tx, ty] of tiles) {
+        gl.clearColor(0, 0, 0, 0);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(at('uOff'), tx, ty);
+        for (let i = 0; i < k; i++) {
+          gl.uniform1i(at('uFrame'), n + i);
+          gl.drawArrays(gl.TRIANGLES, 0, 3);
+          if (i % 8 === 7) gl.finish();
         }
-      await new Promise(r => setTimeout(r));
+        for (const [i, to] of [part, tint, side].entries()) {
+          gl.readBuffer(sheets[i]);
+          gl.readPixels(0, 0, T, T, gl.RGBA, gl.FLOAT, sum);
+          for (let y = 0; y < T && ty + y < H; y++)
+            for (let x = 0, a = y * T * 4, b = ((ty + y) * W + tx) * 4; x < Math.min(T, W - tx) * 4; x++) to[b + x] += sum[a + x];
+        }
+        gl.readBuffer(sheets[0]);
+        if (gl.isContextLost()) throw new Error('The graphics card gave up in the middle. Close other programs that draw, or make the scene lighter: fewer STEPS, fewer RAYS');
+        await new Promise(r => setTimeout(r));
+      }
+      n += k;
+      took[round % 2] += k;
+      const now = performance.now(),
+        each = (now - begun) / k; // for one sample of everything
+      if (seconds && round > 0 && now + each > end) break;
+      if (seconds) batch = Math.max(1, Math.min(Math.floor((end - now) / each), round ? Math.max(2, Math.round((end - now) / each / 4)) : 2));
+    }
+    window.samples = n;
+    for (let px = 0; px < W * H; px++) {
+      const i = px * 4,
+        [p1, p2] = parts,
+        a = (p1[i + 3] + p2[i + 3]) / n || 1e-6,
+        a1 = p1[i + 3] / took[0] || 1e-6,
+        a2 = p2[i + 3] / (took[1] || 1) || 1e-6;
+      let d = 0;
+      for (let c = i; c < i + 3; c++) {
+        const own = tint[c] / n + 0.02;
+        tint[c] = own;
+        side[c] /= n;
+        look[c] = near((p1[c] + p2[c]) / n / a / own);
+        d += (near(p1[c] / took[0] / a1 / own) - near(p2[c] / (took[1] || 1) / a2 / own)) ** 2 / 12; // how far the two halves disagree is how much grain is left
+      }
+      look[i + 3] = a;
+      noise[px] = took[1] ? d : 0;
     }
     // mean of 2 r + 1 neighbours along a line
     const line = (src, step, len, n, gap, r = 3) => {
@@ -248,7 +244,7 @@ try {
                 d += (dot(k, k) / 3. - (a + min(a, b))) / (1e-7 + .25 * (a + b));
               }
               vec3 turn = texelFetch(S, clamp(q, ivec2(0), size - 1), 0).rgb - texelFetch(S, clamp(p, ivec2(0), size - 1), 0).rgb;
-              float w = exp(-max(0., d / 9.) - 12. * dot(turn, turn)); s += w * c(q); n += w;
+              float w = exp(-max(0., d / 9.) - 45. * dot(turn, turn)); s += w * c(q); n += w;
             }
             o = s / n;
           }`,
@@ -342,6 +338,14 @@ try {
         im.data[o + 3] = done[i + 3] * 255;
       }
     x.putImageData(im, 0, 0);
+    const light = [...new Uint32Array(256)];
+    for (let i = 0; i < im.data.length; i += 4) if (im.data[i + 3] > 127) light[Math.round(im.data[i] * 0.21 + im.data[i + 1] * 0.72 + im.data[i + 2] * 0.07)]++;
+    const all = light.reduce((n, v) => n + v, 0) || 1,
+      share = (a, b) => Math.round((light.slice(a, b).reduce((n, v) => n + v, 0) / all) * 100);
+    let half1 = 0,
+      seen = 0;
+    while (seen < all / 2) seen += light[half1++];
+    window.light = `middle brightness ${half1} of 255, ${share(0, 12)} % black, ${share(250, 256)} % burnt out`;
     window.grainy = grainy;
     const blob = await new Promise(r => out.toBlob(r, type, q)),
       f = new FileReader();
@@ -369,7 +373,7 @@ try {
     data = Buffer.from(await b.run('window.picture'), 'base64');
   fs.writeFileSync(out, data);
   console.log(
-    `${out}: ${w} x ${h}, ${Math.round(data.length / 1024)} KB, ${await b.run('window.samples')} samples, ${((performance.now() - start) / 1000).toFixed(1)} s (${built.toFixed(1)} s of it to start)${grain > 0.35 ? `, grain ${grain.toFixed(1)} of 255 ${args.includes('--raw') ? 'left in' : 'evened out'}${grain > 6 ? '. That is much: use more samples, or fine detail gets soft' : ''}` : ''}`,
+    `${out}: ${w} x ${h}, ${Math.round(data.length / 1024)} KB, ${await b.run('window.samples')} samples, ${((performance.now() - start) / 1000).toFixed(1)} s (${built.toFixed(1)} s of it to start)${grain > 0.35 ? `, grain ${grain.toFixed(1)} of 255 ${args.includes('--raw') ? 'left in' : 'evened out'}${grain > 6 ? '. That is much: use more samples, or fine detail gets soft' : ''}` : ''}\n  ${await b.run('window.light')}`,
   );
 } catch (e) {
   console.error('Could not render: ' + (e.message || e).replace(/^Error: /, ''));
