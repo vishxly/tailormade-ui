@@ -91,7 +91,12 @@ function inPage() {
     ownText = e => [...e.childNodes].some(n => n.nodeType === 3 && n.data.trim()),
     label = e => {
       let t =
-        e.getAttribute?.('aria-label') || (e.innerText || '').trim().split('\n')[0] || e.value || e.placeholder || '';
+        [(e.innerText || '').trim().split('\n')[0]].find(x => /[\p{L}\p{N}]{2}/u.test(x)) ||
+        e.getAttribute?.('aria-label') ||
+        e.innerText ||
+        e.value ||
+        e.placeholder ||
+        '';
       for (const k of e.querySelectorAll?.('kbd,[class*=kbd]') || []) t = t.replace(k.innerText, '');
       return clean(t).slice(0, 48);
     };
@@ -428,7 +433,8 @@ function inPage() {
         if (
           /^\p{L}/u.test(t) &&
           t.length > 1 &&
-          !e.closest('nav,[role=listbox],[role=grid] td,td,li,th,[role=columnheader]') &&
+          !e.closest('nav,[role=listbox],th,[role=columnheader]') &&
+          (b || !e.closest('td,li')) &&
           !e.matches('[role=tab],[role=option]')
         )
           out.actions.push([t, note(e)]);
@@ -1434,7 +1440,9 @@ function compose(facts) {
   // Space and shape
   L.push('', '## Space, corners, heights', '');
   const gaps = tally();
-  for (const f of facts) for (const [v, at] of Object.entries(f.gaps)) gaps.add(+v, f.page, '', at.length);
+  for (const f of facts)
+    for (const l of [f, ...(f.layers || []).map(l => l.facts)])
+      for (const [v, at] of Object.entries(l.gaps)) gaps.add(+v, f.page, '', at.length);
   const g = gaps.list(),
     four = Math.round(
       (g.filter(x => x.key % 4 === 0).reduce((a, x) => a + x.n, 0) /
