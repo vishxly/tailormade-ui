@@ -1,12 +1,12 @@
-# tailormade-ui
+# tailormade-ui: a UI design skill for Claude Code
 
 **Interfaces made to measure.** See it working: [vishxly.github.io/tailormade-ui](https://vishxly.github.io/tailormade-ui/)
 
-A design skill for Claude Code and other coding agents. It designs and builds **app screens** (dashboards, tables, boards,
+Tailormade UI is a free UI design skill for Claude Code and other coding agents. It designs and builds **app screens** (dashboards, tables, boards,
 schedules, forms, reports, AI chat) that work with a keyboard, on a phone, with no data and with far too much, and **websites**
 that look made for their subject.
 
-> **Beta, version 0.12.** Tested in Chrome and Edge. Not yet tested in Safari, in Firefox, on real phones or with a screen
+> **Beta, version 0.13.** Tested in Chrome and Edge. Not yet tested in Safari, in Firefox, on real phones or with a screen
 > reader. Found a fault? Please open an issue with the page and a picture.
 
 | [![Halo, a speaker you can see through](site/pictures/show-halo.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/halo.html) | [![Northwire, payments](site/pictures/show-northwire.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/northwire.html) |
