@@ -944,8 +944,10 @@ for (const g of given) {
     stop('No .html pages in ' + f + '. Give the address of a running app instead, one for each screen.');
   pages.push(...found);
 }
-if (pages.length > MOST) console.log(`${pages.length} pages given. Measuring the first ${MOST}.`);
-pages.length = Math.min(pages.length, MOST);
+if (task === 'write' && pages.length > MOST) {
+  console.log(`${pages.length} pages given. Measuring the first ${MOST}.`);
+  pages.length = MOST;
+}
 const start = web(pages[0]) ? process.cwd() : path.dirname(pages[0]),
   mark = up(start, ['package.json', '.git', 'DESIGN.md']),
   project = path.resolve(opt('root') || (mark ? path.dirname(mark) : start)),
@@ -1040,50 +1042,54 @@ async function measure(b, page, pressed) {
   f.tokens.filter(t => t.colour).forEach((t, i) => (t.dark = tokens[i]));
   f.places = {};
   f.ask = async (n, prop) => (f.places[n + prop] ||= await run(`__notes.where(${n}, ${JSON.stringify(prop || '')})`));
+  const press = async (seen, fresh = false) => {
+    if (!(await run("document.querySelectorAll('button,[role=button]').length"))) return void (f.layers = []);
+    f.layers = [];
+    await theme('light');
+    const reading = p =>
+      send(/^(GET|HEAD|OPTIONS)$/.test(p.request.method) ? 'Fetch.continueRequest' : 'Fetch.failRequest', {
+        requestId: p.requestId,
+        ...(/^(GET|HEAD|OPTIONS)$/.test(p.request.method) ? {} : { errorReason: 'BlockedByClient' }),
+      }).catch(() => {});
+    b.on('Fetch.requestPaused', reading);
+    await send('Fetch.enable');
+    for (let i = 0; i < 10; i++) {
+      if (!fresh) await visit(url, 400);
+      fresh = true;
+      const name = await run(`__notes.next(${JSON.stringify(pressed)})`);
+      if (!name) break;
+      pressed.push(name);
+      const r = await run('__notes.press()').catch(() => null); // null: the button led to another page
+      if (!r) {
+        await wait(400);
+        fresh = false;
+        continue;
+      }
+      if (r.layer) {
+        await seen?.(r);
+        f.layers.push(r);
+        fresh = false;
+      }
+    }
+    await send('Fetch.disable');
+  };
   return {
     f,
+    // Presses each button once. seen gets what opened, while it is still open
+    press,
     rest: async () => {
+      await theme('light');
       const normal = JSON.stringify(f.texts.map(t => t[0]));
       f.states = {};
-      // Without a script there are no states, and without a button nothing opens
-      const [scripts, buttons] = await run(
-        `[document.scripts.length, document.querySelectorAll('button,[role=button]').length]`,
-      );
-      if (scripts && (!web(page) || !new URL(page).search))
+      // Without a script there are no states
+      if ((await run('document.scripts.length')) && (!web(page) || !new URL(page).search))
         for (const s of ['empty', 'error']) {
-          await theme('light');
           await visit(url + '?state=' + s);
           f.states[s] = await run(`__notes.state(${normal})`);
         }
       // A page that knows no ?state= but moves by itself looks "different" both times
       if (f.states.empty?.text === f.states.error?.text) f.states = {};
-      f.layers = [];
-      const reading = p =>
-        send(/^(GET|HEAD|OPTIONS)$/.test(p.request.method) ? 'Fetch.continueRequest' : 'Fetch.failRequest', {
-          requestId: p.requestId,
-          ...(/^(GET|HEAD|OPTIONS)$/.test(p.request.method) ? {} : { errorReason: 'BlockedByClient' }),
-        }).catch(() => {});
-      b.on('Fetch.requestPaused', reading);
-      await send('Fetch.enable');
-      let fresh = false;
-      for (let i = 0; i < 10 && buttons; i++) {
-        if (!fresh) await visit(url, 400);
-        fresh = true;
-        const name = await run(`__notes.next(${JSON.stringify(pressed)})`);
-        if (!name) break;
-        pressed.push(name);
-        const r = await run('__notes.press()').catch(() => null); // null: the button led to another page
-        if (!r) {
-          await wait(400);
-          fresh = false;
-          continue;
-        }
-        if (r.layer) {
-          f.layers.push(r);
-          fresh = false;
-        }
-      }
-      await send('Fetch.disable');
+      await press();
       await size(390, 844);
       await visit(url);
       f.phone = await run('__notes.look()');
@@ -1729,18 +1735,16 @@ function recall(text) {
     timesLine: line('Times'),
     money: line('Money'),
     words: quoted(line('Words on buttons and menus')),
-    message: /^([\w ]+), ground (#\w+)/.exec(line('Messages')),
+    layers: Object.fromEntries(
+      ['Messages', 'Windows', 'Side panels', 'Menus']
+        .map(n => [n.toLowerCase().slice(0, -1), line(n).split(',')[0]])
+        .filter(x => x[1] && x[0] !== 'menu'),
+    ),
   };
 }
 
-async function compare(f, k) {
-  const out = [],
-    add = async (rule, text, at, prop, n = 1) => {
-      const w = at == null ? { place: '' } : await f.ask(at, prop);
-      out.push({ rule, text, where: w.place, from: w.from || '', times: n });
-    },
-    some = list => [...new Set(list)].slice(0, 9).join(', ');
-  // Frame
+// Files, navigation, titles
+async function frame(f, k, add, some) {
   const mine = [...f.files.css, ...f.files.js].map(u => decodeURIComponent(new URL(u).pathname));
   const css = k.files.filter(x => /\.css$/.test(x) && !/^https?:/.test(x)),
     lost = css.filter(x => !mine.some(m => m.endsWith('/' + x) || m.split('/').pop() === x.split('/').pop()));
@@ -1775,6 +1779,26 @@ async function compare(f, k) {
   }
   if (k.ends && !f.title.endsWith(k.ends))
     await add('tab-title', `browser tab says "${f.title}", notes: ends with "${k.ends.trim()}"`);
+}
+
+// open: what a button opened, a message or a window. It has no frame of its own and is read in one theme
+async function compare(f, k, open) {
+  const out = [],
+    add = async (rule, text, at, prop, n = 1) => {
+      const w = at == null ? { place: '' } : await f.ask(at, prop);
+      out.push({ rule, text, where: w.place, from: w.from || '', times: n });
+    },
+    some = list => [...new Set(list)].slice(0, 9).join(', ');
+  if (open) {
+    const kinds = Object.keys(k.layers),
+      know = k.layers[open.kind];
+    if (know && know !== open.spot) await add('opens', `${open.kind} ${open.spot}, notes: ${know}`);
+    // Forms and questions open in one way. Menus and messages are something else
+    const big = ['window', 'side panel'],
+      theirs = kinds.filter(x => big.includes(x));
+    if (!know && big.includes(open.kind) && theirs.length)
+      await add('opens', `opens a ${open.kind}, notes: a ${theirs.join(' or ')}`);
+  } else await frame(f, k, add, some);
   // Type
   const total = Object.values(f.families).reduce((a, b) => a + b, 0);
   for (const [n, c] of Object.entries(f.families))
@@ -1806,7 +1830,7 @@ async function compare(f, k) {
   if (caps.length && !k.capitals)
     await add('capitals', 'text in capitals, notes: none', caps[0].at, 'textTransform', caps.length);
   // Colour. A mixed or see-through colour counts by what is seen
-  if (k.dark && !f.dark) await add('theme', 'no dark theme, notes: light and dark both exist');
+  if (k.dark && !f.dark && !open) await add('theme', 'no dark theme, notes: light and dark both exist');
   const strange = (c, i) => {
     const list = k.pairs.map(p => p[i]).filter(Boolean),
       see = i ? c.dark : c.seen;
@@ -2019,8 +2043,18 @@ try {
     );
   } else {
     const all = await each(async (b, p) => {
-      const { f } = await measure(b, p, []);
-      return { page: f.page, departures: await compare(f, notes) };
+      const { f, press } = await measure(b, p, []),
+        departures = await compare(f, notes),
+        told = new Set(departures.map(d => d.rule + d.text));
+      await press(async ({ name, layer, facts }) => {
+        facts.ask = (n, prop) => b.run(`__notes.where(${n}, ${JSON.stringify(prop || '')})`);
+        for (const d of await compare(facts, notes, layer))
+          if (!told.has(d.rule + d.text)) {
+            told.add(d.rule + d.text);
+            departures.push({ ...d, after: name });
+          }
+      }, true); // the page is still as it was opened
+      return { page: f.page, departures };
     });
     code = all.some(a => a.departures.length) ? 1 : 0;
     if (args.includes('--json')) console.log(JSON.stringify(all, null, 1));
@@ -2032,6 +2066,7 @@ try {
         );
         for (const d of a.departures) {
           console.log(`  ${d.rule}: ${d.text}${d.times > 1 ? ` (${d.times} times)` : ''}`);
+          if (d.after) console.log(`      after pressing "${d.after}"`);
           if (d.where) console.log(`      at ${d.where}${d.from ? `, set in ${d.from}` : ''}`);
         }
       }

@@ -1,7 +1,7 @@
 # A memory for the project
 
 A product is built over months, in many sessions that know nothing of each other. What keeps its screens alike is written down in the project: `DESIGN.md`,
-measured from the screens that exist, plus what people decided. Two scripts keep it true, both need only Node and an installed Chrome or Edge.
+measured from the screens that exist, plus what people decided. `scripts/design-notes.mjs` writes it and compares with it. It needs only Node and an installed Chrome or Edge.
 
 ## What comes first
 
@@ -20,7 +20,8 @@ measured from the screens that exist, plus what people decided. Two scripts keep
 4. When the screen stands: `node <skill>/scripts/design-notes.mjs check <new page>`. It names each departure with its number and place. Each one is an accident, and you repair it, or it is
    meant, and you say so in the report in one line. Do not bend a good screen to silence the check.
 
-The check sees numbers, colours, words and formats. It does not see whether the new screen thinks like the others: what leads, how full it is, what a click opens. Lay a
+The check reads the page as it opens and what its buttons open: numbers, colours, words, formats. It misses what opens from a row of a table or only after typing, and words in another
+language than English. It does not see whether the new screen thinks like the others: what leads, how full it is, what a click opens. Lay a
 picture of the old screen beside the new one and look.
 
 ## When to write the notes

@@ -45,13 +45,22 @@ main { padding: 32px } h1 { margin: 0 0 16px; font-size: 24px; line-height: 32px
 .field { display: grid; gap: 4px; max-width: 320px; margin-bottom: 16px } .field input { height: 36px; padding: 0 12px; border: 1px solid var(--quiet); border-radius: var(--round); background: var(--sheet); color: var(--ink); font: 14px Arial }
 table { width: 100%; border-collapse: collapse; background: var(--sheet) } td, th { height: 44px; padding: 0 12px; border-bottom: 1px solid var(--line); text-align: left } th { font-size: 12px; color: var(--quiet) }
 .tag { display: inline-block; padding: 2px 8px; border-radius: 12px; background: var(--late); color: var(--late-ink); font-size: 12px }
-.hint { color: var(--quiet); font-size: 12px }`,
+.hint { color: var(--quiet); font-size: 12px }
+.note { position: fixed; left: 24px; bottom: 24px; padding: 12px 16px; border-radius: var(--round); background: var(--ink); color: var(--page) }
+dialog { width: 360px; padding: 24px; border: 1px solid var(--line); border-radius: 12px; background: var(--sheet); color: var(--ink) }`,
+);
+put(
+  'app/look.js',
+  `document.addEventListener('click', e => {
+  if (/^Save/.test(e.target.textContent)) document.body.insertAdjacentHTML('beforeend', '<div class="note" role="status">Saved</div>');
+  if (/^(Delete|Remove)/.test(e.target.textContent)) { document.body.insertAdjacentHTML('beforeend', '<dialog aria-label="Delete"><h2>Delete it?</h2><p>This cannot be undone.</p><button class="btn">Cancel</button></dialog>'); document.querySelector('dialog').showModal(); }
+});`,
 );
 const screen = (name, main, more = '') =>
   put(
     `app/${name}.html`,
     `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${name} · Fern</title><link rel="stylesheet" href="look.css">${more}
-<nav><a href="beds.html">Beds</a><a href="tasks.html">Tasks</a><a href="seeds.html">Seeds</a></nav><main>${main}</main></html>`,
+<nav><a href="beds.html">Beds</a><a href="tasks.html">Tasks</a><a href="seeds.html">Seeds</a></nav><main>${main}</main>${/^(beds|tasks|same|message|window|side-panel)$/.test(name) ? '<script src="look.js"></script>' : ''}</html>`,
   );
 const beds = `<h1>Beds</h1><p>Planted 4 Mar 2026, next look at 14:30. Seeds cost £12.50.</p>
 <table><tr><th>Bed<th>Plant<th>State</tr><tr><td>North<td>Beans<td><span class="tag">Dry</span></tr><tr><td>South<td>Peas<td><span class="tag">Dry</span></tr></table>
@@ -128,6 +137,18 @@ const style = s => [same, `<style>${s}</style>`],
       style('.field { grid-template-columns: 80px 1fr; align-items: center }'),
       'form',
       /label beside the field, notes: above/,
+    ],
+    message: [
+      style('.note { left: auto; right: 24px; bottom: auto; top: 24px }'),
+      'opens',
+      /message top right, notes: bottom left/,
+    ],
+    window: [style('dialog h2 { font-size: 21px }'), 'text-size', /21px text, notes: 18 and 24px/],
+    'side-panel': [
+      style('dialog { height: 100vh; max-height: none; margin: 0 0 0 auto; border-radius: 0 }'),
+      'opens',
+      /opens a side panel, notes: a window/,
+      ['corner'],
     ],
     status: [
       style('.tag { background: light-dark(#ddd5c6, #3b352b) }'),
