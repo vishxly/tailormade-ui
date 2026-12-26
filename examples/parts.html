@@ -83,5 +83,6 @@ $('notes').append(...[['Priya', 'The new oars are in the shed'], ['Tom', 'Lock c
 hold($('hold'), () => { $('held').textContent = 'Deleted'; setTimeout(() => { $('held').textContent = ''; }, 2500); });
 segments($('view')); $('view').onclick = e => { const b = e.target.closest('button'); if (b) for (const x of $('view').querySelectorAll('button')) x.setAttribute('aria-pressed', x === b); };
 </script>
+<script type="module" src="../site/count.js"></script>
 </body>
 </html>

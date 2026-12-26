@@ -111,5 +111,6 @@ S.pixels($('dither'), img, { cell: 3 }); S.pixels($('letters'), img, { mode: 'le
 document.querySelectorAll('[data-stop]').forEach(b => { const s = scenes[b.dataset.stop]; if (!s || matchMedia('(prefers-reduced-motion: reduce)').matches) return b.remove(); b.onclick = () => { s.paused ? s.play() : s.pause(); b.textContent = s.paused ? 'Play' : 'Pause'; }; });
 document.documentElement.dataset.ready = '';
 </script>
+<script type="module" src="../site/count.js"></script>
 </body>
 </html>
