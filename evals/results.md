@@ -327,7 +327,20 @@ First with four of four judges. It became clearly more beautiful and a little le
 | Linear | 8.3 | 8.3 | 7.9 | 8.0 | 8.7 |
 | The same model alone | 8.0 | 7.9 | 8.8 | 8.3 | 7.8 |
 
-The first page of ours above 9 in every point. The marks of different line-ups cannot be compared, the distances can: 0.2 ahead of Stripe after three rounds, 0.45 after four, 1.2 ahead of the same model alone. **What this is not:** one page, one try, four judges who are AI agents and saw still pictures. Stripe's page lives from movement, serves millions
+**Two more rounds with references from the internet.** One agent studied seven pages of other makers, six of them with awards, wrote down what they do and what ours lacked; nothing was copied. Round five won 2 to 1, round six 3 to 0. Four new judges then saw the page beside three of those pages, chosen by the agent because they are close to the job and photograph well:
+
+| | Overall | Looks | Clear | Phone | Craft | Award |
+|---|---|---|---|---|---|---|
+| **Honey house after six rounds** | **9.3** (9.3 four times) | **9.4** | **9.3** | **9.2** | **9.2** | |
+| Stripe | 8.9 | 9.0 | 8.6 | 8.7 | 9.0 | |
+| Honey house after four rounds | 8.8 | 8.9 | 9.0 | 8.7 | 8.6 | |
+| House of Honey (an interior designer) | 8.6 | 9.1 | 8.0 | 8.5 | 8.4 | Awwwards Site of the Day, July 2026, jury 7.33 |
+| De Luxbury Sea Farm | 8.1 | 8.6 | 7.4 | 7.9 | 8.5 | nominee |
+| Farm Minerals | 7.4 | 8.3 | 7.1 | 6.8 | 7.1 | Awwwards Site of the Day, February 2026, jury 7.42 |
+
+First with four of four judges. **Two things to know.** Juries of professionals give much lower marks than our AI judges: the Site of the Day winners read for this got 7.27 to 7.44 of 10, so our 9.3 is no jury mark. And those pages live from movement and film, which still pictures do not show; Farm Minerals has empty stretches in a picture that are full on the screen.
+
+The first page of ours above 9 in every point. The marks of different line-ups cannot be compared, the distances can: 0.2 ahead of Stripe after three rounds, 0.45 after four and after six, 1.2 ahead of the same model alone. **What this is not:** one page, one try, four judges who are AI agents and saw still pictures. Stripe's page lives from movement, serves millions
 and has a far harder job. The people drawn on our page are invented; a real client would have to replace or approve them.
 
 ## Coverage: shadcn/ui, BoardUI, 21st.dev, Vibrant Design

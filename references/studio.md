@@ -72,7 +72,9 @@ When a good page stands and the user wants the best there is. In our test one pa
    what the client asked for stay. And its best thing, which must stay at least as strong." One looks at pictures, drama, rhythm and one unforgettable moment, the other at craft, type, order, use, and at sections that are merely correct.
 3. **One builder** chooses the two or three steps that change most and does them completely, at the level of the best thing on the page. What would make the page fuller without making it better is left out. `app-check.mjs` at the end.
 4. **Three fresh reviewers** choose between old and new without knowing which is which. With two of three votes the new one stays, otherwise go back.
-5. Again from 1, up to three rounds. The last one goes through "What reviewers mark down most" in `refine.md` instead: boldness costs a little clearness (9.3 to 8.9 in our test), and this brings it back.
+5. **With references,** once the page is good (round five and six in our test, half a point): one helper finds five to seven pages that won awards or are widely admired and are close to the job, looks at the real pages, and writes down what they *do*: sizes, air, pace, how one screen hands over to the next, the one moment nobody forgets, how the useful part is reached.
+   Then: which of these does ours lack, and how would each look here, in our own material? The builder and the reviewers get the principles. Nothing is taken over, neither text nor picture, code or layout.
+6. Again from 1, three to six rounds. The last one goes through "What reviewers mark down most" in `refine.md` instead: boldness costs a little clearness (9.3 to 8.9 in our test), and this brings it back.
 
 What the climb adds is drawn or told by you: people, scenes, a machine. Say in the report what the client has to check or replace.
 
