@@ -32,17 +32,77 @@ export function state(box, { title, text, action, onAction }) {
   return box;
 }
 
+// fold: the plain form in which a search compares: small letters, no accents, ß as ss
+const PLAIN = { ß: 'ss', æ: 'ae', œ: 'oe', ø: 'o', ł: 'l', đ: 'd', ı: 'i', ς: 'σ' };
+const fold = s =>
+  s
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[ßæœøłđıς]/g, c => PLAIN[c]);
+// found: a range over every find below a node, at the letters as they are written: "strasse" gives "Straße"
+const found = (node, finds) => {
+  const out = [],
+    walk = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
+  while (walk.nextNode()) {
+    const t = walk.currentNode,
+      at = []; // for each letter of the plain form, where its letter stands in the text
+    let plain = '',
+      i = 0;
+    for (const ch of t.data) {
+      const f = fold(ch);
+      for (let k = 0; k < f.length; k++) at.push(i);
+      plain += f;
+      i += ch.length;
+    }
+    at.push(i);
+    for (const w of finds)
+      for (let a = plain.indexOf(w); a >= 0; a = plain.indexOf(w, a + w.length)) {
+        let b = a + w.length;
+        while (at[b] === at[b - 1]) b++; // never half of a letter
+        const r = document.createRange();
+        r.setStart(t, at[a]);
+        r.setEnd(t, at[b]);
+        out.push(r);
+      }
+  }
+  return out;
+};
+let lit; // the finds of all tables, painted by ::highlight(a-found), so what `render` returned is not touched
+
+// One comparer for all rows: making a new one for every pair is what makes sorting text slow
+const byText = new Intl.Collator(undefined, { numeric: true });
+
 // dataTable: sorts, filters, selects and draws only the rows on screen. One row is in the tab order; arrows move it.
 // sub(row): a second line under the name on phones, for what the hidden columns would have said
 // columns: { key, label, type: 'text'|'number', width, hide: 'phone'|'tablet', format(value,row), render(value,row), sortBy(row) }
+// picker: true adds a button "Columns" under the table; onColumns(keys) tells what was chosen there. Keep it and give it back with columns(keys)
 export function dataTable(
   root,
-  { columns, id = 'id', label, sub, noun = ['row', 'rows'], sort, bulk = [], onOpen, empty, error, onClear },
+  {
+    columns,
+    id = 'id',
+    label,
+    sub,
+    noun = ['row', 'rows'],
+    sort,
+    bulk = [],
+    picker,
+    onColumns,
+    onOpen,
+    empty,
+    error,
+    onClear,
+  },
 ) {
   let rows = [],
+    order = null,
     view = [],
+    shown = columns,
     status = 'loading',
     query = '',
+    finds = [],
+    marks = [],
     test = null,
     active = 0,
     anchor = null,
@@ -66,6 +126,7 @@ export function dataTable(
         onclick: () => {
           dir = by === c.key ? -dir : 1;
           by = c.key;
+          order = null;
           update();
           announce(`Sorted by ${c.label}, ${dir > 0 ? 'ascending' : 'descending'}`);
         },
@@ -93,6 +154,23 @@ export function dataTable(
   box.append(note);
   root.classList.add('a-data');
   root.replaceChildren(box, foot, bar);
+  if (picker) {
+    const b = el('button', { type: 'button', className: 'a-btn plain', textContent: 'Columns' }),
+      fits = c => !c.hide || !matchMedia(`(max-width: ${c.hide === 'phone' ? 800 : 1000}px)`).matches; // as in app.css
+    box.after(el('div', { className: 'a-under' }, foot, b));
+    menu(b, () =>
+      columns.filter(fits).map(c => ({
+        label: c.label,
+        checked: shown.includes(c),
+        stay: true,
+        disabled: c === columns[0],
+        run: on => {
+          choose(columns.filter(x => (x === c ? on : shown.includes(x))).map(x => x.key));
+          onColumns?.(shown.map(x => x.key));
+        },
+      })),
+    );
+  }
   const val = (r, k) => {
     const c = columns.find(x => x.key === k);
     return c.sortBy ? c.sortBy(r) : r[k];
@@ -100,33 +178,39 @@ export function dataTable(
 
   const text = r => {
     if (!words.has(r))
-      words.set(
-        r,
-        columns
-          .map(c => (c.format ? c.format(r[c.key], r) : r[c.key]))
-          .join('\n')
-          .toLowerCase(),
-      );
+      words.set(r, fold(columns.map(c => (c.format ? c.format(r[c.key], r) : r[c.key])).join('\n')));
     return words.get(r);
   }; // remembered, so typing stays quick
 
   function update() {
-    const q = query.trim().toLowerCase();
-    view = rows.filter(r => (!test || test(r)) && (!q || text(r).includes(q)));
-    view.sort((a, b) => {
+    finds = fold(query).split(/\s+/).filter(Boolean); // every word must be found, each in any column
+    order ??= [...rows].sort((a, b) => {
       const x = val(a, by),
         y = val(b, by);
       return (
         (x == null) - (y == null) ||
-        (typeof x === 'number' ? x - y : String(x).localeCompare(String(y), undefined, { numeric: true })) * dir
+        (typeof x === 'number' ? x - y : byText.compare(String(x), String(y))) * dir
       );
-    });
+    }); // remembered too: a search only leaves rows out
+    view = order.filter(r => (!test || test(r)) && finds.every(w => text(r).includes(w)));
     active = Math.min(active, Math.max(0, view.length - 1));
     heads.forEach((th, i) =>
       columns[i].key === by
         ? th.setAttribute('aria-sort', dir > 0 ? 'ascending' : 'descending')
         : th.removeAttribute('aria-sort'),
     );
+    draw(true);
+  }
+  function choose(keys) {
+    const head = table.tHead.rows[0],
+      f = document.activeElement,
+      had = head.contains(f);
+    shown = columns.filter((c, i) => !i || !keys || keys.includes(c.key)); // the first names the row, so it always stays
+    head.replaceChildren(head.firstChild, ...heads.filter((_, i) => shown.includes(columns[i])));
+    // one column without a width takes the room that is left; without it the boxes would grow
+    const room = shown.length < columns.length && shown.every(c => c.width || c.hide);
+    heads[0].style.width = room ? '' : columns[0].width || '';
+    if (had) (f.isConnected ? f : heads[0].firstChild).focus({ preventScroll: true });
     draw(true);
   }
   function draw(force) {
@@ -142,7 +226,7 @@ export function dataTable(
             'tr',
             { 'aria-hidden': 'true' },
             el('td', { className: 'pick' }),
-            ...columns.map((c, k) => {
+            ...shown.map((c, k) => {
               const s = el('span', { className: 'u-skeleton' });
               s.style.setProperty('--w', 38 + ((i * 17 + k * 29) % 45) + '%');
               return el('td', { className: cls(c) }, s);
@@ -204,10 +288,16 @@ export function dataTable(
       ...view.slice(from, to).map((r, k) => row(r, from + k)),
       gap((view.length - to) * rowH),
     );
-    if (keep)
-      (body.querySelector(`tr[data-id="${CSS.escape(keep[0])}"] .${keep[1].split(' ')[0]}`) || box).focus({
-        preventScroll: true,
-      });
+    if (keep) {
+      const tr = body.querySelector(`tr[data-id="${CSS.escape(keep[0])}"]`);
+      const same = keep[1] && tr?.querySelector('.' + CSS.escape(keep[1].split(' ')[0]));
+      (same || tr?.querySelector('.open') || box).focus({ preventScroll: true });
+    }
+    if (!window.Highlight) return;
+    if (!lit) CSS.highlights.set('a-found', (lit = new Highlight()));
+    marks.forEach(r => lit.delete(r));
+    marks = finds.length ? found(body, finds) : [];
+    marks.forEach(r => lit.add(r));
   }
   function row(r, i) {
     const tab = i === active ? 0 : -1,
@@ -258,7 +348,7 @@ export function dataTable(
           sub ? el('span', { className: 'sub' }, sub(r)) : null,
         ),
       ),
-      ...columns.slice(1).map(c => {
+      ...shown.slice(1).map(c => {
         const v = r[c.key],
           out = c.render ? c.render(v, r) : c.format ? c.format(v, r) : (v ?? '–');
         return el('td', { className: cls(c), title: out instanceof Node ? null : String(out) }, out);
@@ -344,6 +434,7 @@ export function dataTable(
   return {
     set(next) {
       rows = next;
+      order = null;
       status = 'ready';
       words.clear();
       update();
@@ -353,6 +444,7 @@ export function dataTable(
       draw(true);
     },
     refresh() {
+      order = null;
       words.clear();
       update();
     },
@@ -368,6 +460,7 @@ export function dataTable(
       active = 0;
       update();
     },
+    columns: choose,
     clearSelection() {
       picked.clear();
       draw(true);
@@ -485,6 +578,7 @@ export const place = (pop, at) => {
 };
 
 // menu(button, items | () => items): { label, run, danger, disabled, hint } or '-' for a divider
+// { checked, stay: true }: a checkbox. The menu stays open and run(on) gets the new value
 // { context: true }: opens at the pointer on right-click, Shift + F10 or the menu key instead. Never the only way to an action: give it a button too
 export function menu(button, items, { signal, context = false } = {}) {
   const pop = el('div', { className: 'a-menu u-pop', popover: 'auto', role: 'menu', id: uid('menu') });
@@ -514,14 +608,19 @@ export function menu(button, items, { signal, context = false } = {}) {
               'button',
               {
                 type: 'button',
-                role: i.checked == null ? 'menuitem' : 'menuitemradio', // { checked: true or false } for a choice: the present one gets a tick
+                role: i.checked == null ? 'menuitem' : i.stay ? 'menuitemcheckbox' : 'menuitemradio', // { checked: true or false } for a choice: the present one gets a tick
                 'aria-checked': i.checked == null ? null : String(i.checked),
                 tabIndex: -1,
                 className: i.danger ? 'danger' : '',
                 disabled: i.disabled,
-                onclick: () => {
-                  pop.hidePopover();
-                  i.run();
+                onclick: e => {
+                  if (!i.stay) {
+                    pop.hidePopover();
+                    return i.run();
+                  }
+                  i.checked = !i.checked;
+                  e.currentTarget.setAttribute('aria-checked', i.checked);
+                  i.run(i.checked);
                 },
               },
               i.label,
@@ -537,7 +636,7 @@ export function menu(button, items, { signal, context = false } = {}) {
     );
     pop.showPopover();
     place(pop, at);
-    (pop.querySelector('[aria-checked=true]') || live().at(last ? -1 : 0))?.focus();
+    (pop.querySelector('[role=menuitemradio][aria-checked=true]') || live().at(last ? -1 : 0))?.focus();
   };
   if (context)
     button.addEventListener(

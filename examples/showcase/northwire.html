@@ -37,7 +37,8 @@ pre i { font-style: normal; color: #ffb27d; } pre b { font-weight: 400; color: v
 .parts { padding: 140px 0 40px; }
 .parts > h2 { max-width: 11em; margin-bottom: 52px; }
 .tile { box-shadow: inset 0 0 0 1px #ffffff12; }
-.fee output { display: block; margin-top: auto; font-size: clamp(56px, 7vw, 96px); line-height: 1; font-weight: 600; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+.fee output { display: block; margin-top: auto; font-size: min(12.2vw, 176px); line-height: 0.9; font-weight: 600; letter-spacing: -0.065em; font-variant-numeric: tabular-nums; }
+.fee label > span { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 24px; }
 .fee label { display: grid; gap: 8px; margin-top: 26px; color: var(--grey); }
 .fee input { width: 100%; height: 44px; margin: 0; appearance: none; background: none; cursor: pointer; }
 .fee input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, #3d8bff, var(--blue) var(--v), #ffffff24 var(--v)); }
@@ -45,10 +46,8 @@ pre i { font-style: normal; color: #ffb27d; } pre b { font-weight: 400; color: v
 .fee input::-moz-range-track { height: 8px; border-radius: 4px; background: #ffffff24; }
 .fee input::-moz-range-progress { height: 8px; border-radius: 4px; background: var(--blue); }
 .fee input::-moz-range-thumb { width: 32px; height: 32px; border: 0; border-radius: 50%; background: #fff; }
-.bars { display: grid; grid-template-columns: repeat(45, minmax(0, 1fr)); gap: 3px; margin-top: auto; height: 120px; align-items: end; }
-.bars i { height: 100%; border-radius: 3px; background: linear-gradient(#6cc4ff, #2f6bff); }
-.bars .bad { height: 62%; background: #ff9a5c; }
-.under { display: flex; justify-content: space-between; margin-top: 12px; color: var(--grey); font-size: 16px; }
+.bars { flex: 1; width: 100%; height: 120px; margin-top: 34px; }
+.tile .under { max-width: none; display: flex; justify-content: space-between; margin-top: 12px; color: var(--grey); font-size: 16px; }
 .world { min-height: 520px; justify-content: end; }
 .world img { position: absolute; right: -24%; top: -26%; width: 134%; max-width: none; mask: linear-gradient(#000 45%, #0000 78%); }
 .world > div { position: relative; }
@@ -68,8 +67,13 @@ pre i { font-style: normal; color: #ffb27d; } pre b { font-weight: 400; color: v
   .parts { padding: 88px 0 20px; }
   .parts > h2 { margin-bottom: 30px; }
   .world img { width: 170%; right: -40%; top: -6%; }
-  .bars { gap: 2px; }
+  .fee output { font-size: min(19vw, 176px); }
   .end { padding: 110px 0 84px; }
+}
+@media (min-width: 600px) and (max-width: 860px) {
+  .world img { width: 134%; right: -24%; top: -26%; }
+  pre { padding: 26px 30px; font-size: 18px; }
+  .feed ul { display: grid; grid-template-columns: 1fr 1fr; gap: 0 40px; } .feed li:nth-child(2) { border: 0; }
 }
 </style>
 </head>
@@ -86,9 +90,9 @@ pre i { font-style: normal; color: #ffb27d; } pre b { font-weight: 400; color: v
 </section>
 <section class="parts wrap" id="parts"><h2>One call. No surprises after.</h2>
   <div class="tiles">
-    <article class="tile fee w7"><h3>You keep</h3><p>1.4% and 20p. The same for every card.</p><output id="keep" for="amount">£98.40</output><label><span>of a payment of <span id="paid">£100</span></span><input type="range" id="amount" min="10" max="1000" step="10" value="100" aria-label="Payment in pounds"></label></article>
+    <article class="tile fee w7"><h3>You keep</h3><p>1.4% and 20p. The same for every card.</p><output id="keep" for="amount">£98.40</output><label><span><span>of a payment of <span id="paid">£100</span></span><span>our fee <span id="cut">£1.60</span></span></span><input type="range" id="amount" min="10" max="1000" step="10" value="100" aria-label="Payment in pounds"></label></article>
     <article class="tile w5"><h3>If your server sleeps, we wait</h3><p>Every event is sent again until you answer.</p><ul class="steps"><li>First try <span>no answer</span></li><li>1 minute later <span>no answer</span></li><li class="ok">5 minutes later <span>received</span></li></ul></article>
-    <article class="tile w5"><h3>Up when it counts</h3><p>The last 45 days, with the bad one left in.</p><div class="bars" id="bars" role="img" aria-label="44 of the last 45 days without trouble"></div><p class="under"><span>45 days ago</span><span>Today</span></p></article>
+    <article class="tile w5"><h3>Up when it counts</h3><p>The last 45 days, with the bad one left in.</p><svg class="bars" role="img" aria-label="44 of the last 45 days without trouble"><defs><linearGradient id="up" x2="0" y2="1"><stop stop-color="#6cc4ff"/><stop offset="1" stop-color="#2f6bff"/></linearGradient></defs><g id="bars"></g></svg><p class="under"><span>45 days ago</span><span>Today</span></p></article>
     <article class="tile world w7"><img src="pictures/northwire.webp" width="2400" height="1500" alt="" loading="lazy"><div><h3>Local, everywhere</h3><p>Your customer in Osaka pays in yen. You get pounds, at the rate you saw when they paid.</p></div></article>
   </div></section>
 <section class="end wrap" id="start"><h2>Your first payment, today</h2><div class="acts"><a class="btn" href="#top">Get a key</a></div></section>
@@ -104,7 +108,7 @@ $('copy').onclick = async () => { try { await navigator.clipboard.writeText($('s
 const PAY = [['¥4,900', 'Osaka, card'], ['€32.00', 'Porto, bank transfer'], ['R$180', 'Recife, wallet'], ['$64.50', 'Denver, card'], ['kr 420', 'Malmö, card'], ['₹2,150', 'Kochi, wallet'], ['£18.00', 'Leeds, card'], ['A$95', 'Perth, card']]; let at = 4;
 const row = ([a, w], fresh) => { const li = document.createElement('li'); li.className = fresh ? 'new' : ''; li.append(a, Object.assign(document.createElement('span'), { textContent: 'paid' }), Object.assign(document.createElement('small'), { textContent: w })); return li; };
 $('feed').append(...PAY.slice(0, 4).map(p => row(p))); if (!still) setInterval(() => { if (document.hidden) return; $('feed').prepend(row(PAY[at++ % PAY.length], true)); $('feed').lastChild.remove(); }, 3200);
-const gbp = (n, d = 2) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d }), fee = () => { const a = +$('amount').value; $('keep').textContent = gbp(a - (a * 0.014 + 0.2)); $('paid').textContent = gbp(a, 0); $('amount').style.setProperty('--v', `${(a - 10) / 9.9}%`); }; $('amount').oninput = fee; fee();
-$('bars').append(...Array.from({ length: 45 }, (_, i) => Object.assign(document.createElement('i'), { className: i === 28 ? 'bad' : '' })));
+const gbp = (n, d = 2) => '£' + n.toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d }), fee = () => { const a = +$('amount').value; $('keep').textContent = gbp(a - (a * 0.014 + 0.2)); $('paid').textContent = gbp(a, 0); $('cut').textContent = gbp(a * 0.014 + 0.2); $('amount').style.setProperty('--v', `${(a - 10) / 9.9}%`); }; $('amount').oninput = fee; fee();
+$('bars').innerHTML = Array.from({ length: 45 }, (_, i) => `<rect x="${i * 2.2375}%" width="1.55%" rx="3" ${i === 28 ? 'y="38%" height="62%" fill="#ff9a5c"' : 'height="100%" fill="url(#up)"'}/>`).join('');
 </script>
 </body></html>

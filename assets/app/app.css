@@ -591,6 +591,36 @@ textarea.a-input {
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
+.a-under {
+  display: flex;
+  align-items: center;
+  padding-inline-end: 16px;
+  border-top: 1px solid var(--border);
+}
+.a-under .a-count {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+}
+.a-under .a-btn {
+  min-height: max(30px, var(--ctl) - 8px);
+  padding: 0 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.a-under [aria-expanded='true'] {
+  color: var(--text);
+}
+@media (max-width: 800px), (pointer: coarse) {
+  .a-under .a-btn {
+    min-height: 44px;
+  }
+}
+/* What a search found. Painted on the letters, so nothing in a cell moves */
+::highlight(a-found) {
+  background-color: light-dark(#ffe08a, #6b5310);
+  color: light-dark(#1a1f1d, #fff);
+}
 .a-bulk {
   position: absolute;
   left: 50%;
@@ -769,6 +799,33 @@ textarea.a-input {
   border: solid var(--accent);
   border-width: 0 0 2px 2px;
   rotate: -45deg;
+}
+.a-menu [role='menuitemcheckbox'] {
+  justify-content: flex-start;
+  gap: 10px;
+}
+.a-menu [role='menuitemcheckbox']::before {
+  content: '';
+  order: -2;
+  flex: none;
+  width: 15px;
+  height: 15px;
+  border: 1.5px solid var(--control);
+  border-radius: 5px;
+}
+.a-menu [role='menuitemcheckbox'][aria-checked='true']::before {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+.a-menu [role='menuitemcheckbox'][aria-checked='true']::after {
+  order: -1;
+  width: 10px;
+  height: 5px;
+  margin: -3px 3px 0 -25px;
+  border-color: var(--on-accent);
+}
+.a-menu [role='menuitemcheckbox']:disabled:is(::before, ::after) {
+  opacity: 0.55;
 }
 .a-menu .danger {
   color: var(--danger);
@@ -1631,6 +1688,10 @@ fieldset.a-field {
   }
   .a-table tr.current td {
     border-block: 2px solid Highlight;
+  }
+  ::highlight(a-found) {
+    background-color: Mark;
+    color: MarkText;
   }
   .a-input {
     border-color: CanvasText;

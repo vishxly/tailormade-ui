@@ -31,13 +31,16 @@ h1 { font-size: clamp(50px, 8.2vw, 124px); line-height: 0.94; font-weight: 640; 
 .knocks:has(:focus-visible) { outline: 3px solid var(--gold); outline-offset: 8px; border-radius: 10px; }
 .parts { padding: 130px 0 40px; }
 .parts h2 { max-width: 10em; margin-bottom: 52px; }
-pre { margin: auto 0 0; padding: 24px; overflow-x: auto; border-radius: 22px; background: #0b1240; font: 15.5px/1.75 var(--mono); color: #dbe1ff; }
+.both { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 10px; flex: 1; margin-top: 28px; }
+.both figure { display: flex; flex-direction: column; min-width: 0; border-radius: 22px; background: #0b1240; }
+.both figcaption { padding: 20px 24px 0; font-weight: 600; }
+pre { margin: auto 0 0; padding: 20px 24px 24px; overflow-x: auto; font: clamp(14.5px, 1.3vw, 16.5px)/1.85 var(--mono); color: #dbe1ff; }
 pre i { font-style: normal; color: var(--gold); }
 .gold { background: var(--gold); color: #241600; } .gold p { color: #573a00; }
 .tile .fig { margin-top: auto; font-size: clamp(80px, 10vw, 150px); line-height: 0.84; font-weight: 640; letter-spacing: -0.07em; }
-.log { display: grid; gap: 10px; margin-top: auto; }
-.log li { display: grid; grid-template-columns: 74px 1fr auto; gap: 12px; padding: 13px 18px; border-radius: 18px; background: #ffffff12; font-variant-numeric: tabular-nums; }
-.log span:last-child { color: var(--grey); } .log .ok { background: var(--gold); color: #241600; font-weight: 600; } .log .ok span:last-child { color: #573a00; }
+.log { display: grid; gap: 8px; margin-top: auto; padding-top: 30px; }
+.log li { display: grid; grid-template-columns: 74px 1fr 1fr 7.5em; gap: 12px; padding: 13px 18px; border-radius: 18px; background: #ffffff12; font-variant-numeric: tabular-nums; }
+.log li > :last-child { color: var(--grey); text-align: end; } .log .ok { background: var(--gold); color: #241600; font-weight: 600; } .log .ok > :last-child { color: #573a00; }
 .end { padding: 160px 0 130px; text-align: center; }
 .end h2 { font-size: clamp(48px, 8vw, 118px); }
 .end .btn { margin-top: 34px; background: var(--gold); color: #241600; }
@@ -51,10 +54,14 @@ pre i { font-style: normal; color: var(--gold); }
   .knocks li { font-size: 14px; }
   .knocks li:not(.here) span { visibility: hidden; }
   .knocks li span { white-space: nowrap; }
-  .log li { grid-template-columns: 62px 1fr; } .log span:last-child { grid-column: 2; }
+  .log li { grid-template-columns: 50px 1fr auto; padding: 13px 16px; } .log li > .far { display: none; }
   .parts { padding: 84px 0 20px; } .parts h2 { margin-bottom: 30px; }
+  pre { font-size: 16px; }
+  .tile .fig { font-size: min(24vw, 190px); }
   .end { padding: 100px 0 84px; }
 }
+@media (min-width: 600px) and (max-width: 860px) { .parts h2 { max-width: none; font-size: 6vw; } }
+@media (max-width: 599px) { .log .far { display: none; } }
 </style>
 </head>
 <body>
@@ -65,13 +72,24 @@ pre i { font-style: normal; color: var(--gold); }
   <div class="line wrap" id="line"><p class="say"><b id="when">Attempt 7, after 19 hours</b><span id="what">Their server is back. Delivered.</span></p><div class="knocks"><ol id="doors"></ol><input type="range" id="try" min="1" max="10" value="7" aria-label="Attempt"></div></div>
 </section>
 <section class="parts wrap" id="parts"><h2>Fire it once. Forget about it.</h2><div class="tiles">
-  <article class="tile w7"><h3>One call from you</h3><p>We sign it, send it, and keep the proof.</p><pre tabindex="0" aria-label="Example"><code>await sendwell.send({
+  <article class="tile w7"><h3>One call from you</h3><p>We sign it, send it, and keep the proof.</p><div class="both"><figure><figcaption>You send</figcaption><pre tabindex="0" aria-label="The call"><code>await sendwell.send({
   to: <i>'customer_812'</i>,
   event: <i>'order.paid'</i>,
   data: order,
-});</code></pre></article>
+});</code></pre></figure><figure><figcaption>The proof we keep</figcaption><pre tabindex="0" aria-label="The proof"><code>{
+  status: <i>'delivered'</i>,
+  attempt: <i>7</i>,
+  answer: <i>200</i>,
+}</code></pre></figure></div></article>
   <article class="tile gold w5"><h3>Free for small shops</h3><p>Events a month, with every feature.</p><p class="fig" style="color:inherit">10,000</p></article>
-  <article class="tile w12"><h3>Every knock is written down</h3><p>So “we never got it” is a short conversation.</p><ul class="log"><li><span>21:13</span><span>order.paid to customer_812</span><span>503, no answer</span></li><li><span>21:18</span><span>order.paid to customer_812</span><span>503, no answer</span></li><li class="ok"><span>16:20</span><span>order.paid to customer_812</span><span>200 in 76 ms</span></li></ul></article></div></section>
+  <article class="tile w12"><h3>Every knock is written down</h3><p>So “we never got it” is a short conversation.</p><ul class="log">
+    <li><span>21:13</span><span>Attempt 1<span class="far">, at once</span></span><span class="far">order.paid to customer_812</span><span>503, no answer</span></li>
+    <li><span>21:13</span><span>Attempt 2<span class="far">, after 5 seconds</span></span><span class="far">order.paid to customer_812</span><span>503, no answer</span></li>
+    <li><span>21:14</span><span>Attempt 3<span class="far">, after 1 minute</span></span><span class="far">order.paid to customer_812</span><span>503, no answer</span></li>
+    <li><span>21:23</span><span>Attempt 4<span class="far">, after 10 minutes</span></span><span class="far">order.paid to customer_812</span><span>503, no answer</span></li>
+    <li><span>22:13</span><span>Attempt 5<span class="far">, after 1 hour</span></span><span class="far">order.paid to customer_812</span><span>503, no answer</span></li>
+    <li><span>04:13</span><span>Attempt 6<span class="far">, after 7 hours</span></span><span class="far">order.paid to customer_812</span><span>503, no answer</span></li>
+    <li class="ok"><span>16:13</span><span>Attempt 7<span class="far">, after 19 hours</span></span><span class="far">order.paid to customer_812</span><span>200 in 76 ms</span></li></ul></article></div></section>
 <section class="end wrap" id="start"><h2>Never lose an event again</h2><a class="btn" href="#top">Start free</a></section>
 </main>
 <footer class="foot wrap"><p>Sendwell is a made-up product.</p><a href="../../index.html#samples">Made with tailormade-ui</a></footer>

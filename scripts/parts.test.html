@@ -353,6 +353,176 @@
             },
           },
         );
+        const people = [
+          { id: 1, name: 'Zoé Novotná', place: 'Straße 5', status: 'Open', n: 3 },
+          { id: 2, name: 'Fern & Co', place: 'Łódź (north)', status: 'Late', n: 1 },
+          { id: 3, name: 'Fern Hill', place: 'O\u0308land', status: 'Open', n: 2 },
+        ];
+        const table = (name, check, o = {}, rows = people) =>
+          t(
+            'dataTable, ' + name,
+            d => {
+              d.style.cssText += 'height:300px;display:flex';
+              const api = A.dataTable(d, {
+                label: 'T',
+                sort: { key: 'n' },
+                columns: [
+                  { key: 'name', label: 'Name', width: '30%' },
+                  { key: 'place', label: 'Place' },
+                  { key: 'status', label: 'Status', width: '80px' },
+                  { key: 'n', label: 'N', type: 'number', width: '60px' },
+                ],
+                ...o,
+              });
+              api.set(rows);
+              return api;
+            },
+            { wait: 150, w: 600, check: (d, api) => check(api, d) },
+          );
+        const ids = api => api.view.map(r => r.id).join(),
+          marked = d =>
+            [...(CSS.highlights.get('a-found') || [])].filter(r => d.contains(r.startContainer)).map(r => String(r)),
+          names = d => [...d.querySelectorAll('th button')].map(b => b.textContent).join();
+        for (const [q, want, marks] of [
+          ['zoe', '1', 'Zoé'],
+          ['ZOÉ', '1', 'Zoé'],
+          ['novotna', '1', 'Novotná'],
+          ['strasse', '1', 'Straße'],
+          ['stras', '1', 'Straß'],
+          ['lodz', '2', 'Łódź'],
+          ['oland', '3', 'O\u0308land'],
+          ['fern late', '2', 'Fern|Late'],
+          ['  late   fern ', '2', 'Fern|Late'],
+          ['fern fe', '2,3', 'Fern|Fe|Fern|Fe'],
+          ['fern zoe', '', ''],
+          ['(', '2', '('],
+          ['.* [', '', ''],
+          ['&', '2', '&'],
+          ['\\', '', ''],
+          ['', '2,3,1', ''],
+          ['   ', '2,3,1', ''],
+          ['\u0301', '2,3,1', ''],
+        ])
+          await table(`search “${q}”`, async (api, d) => {
+            api.query('fern');
+            api.query(q);
+            if (ids(api) !== want) return `finds ${ids(api)}, not ${want}`;
+            if (want && marked(d).join('|') !== marks) return `marks ${marked(d).join('|')}, not ${marks}`;
+          });
+        await table(
+          'search leaves what render returned as it is',
+          (api, d) => {
+            api.query('a');
+            const was = d.querySelector('tbody b').outerHTML;
+            api.query('late');
+            if (d.querySelector('tbody b').outerHTML !== was) return 'the cell was changed';
+            if (marked(d).join() !== 'Late') return 'marks ' + marked(d).join();
+          },
+          {
+            columns: [
+              { key: 'name', label: 'Name' },
+              { key: 'status', label: 'Status', render: v => A.el('b', {}, v) },
+            ],
+          },
+          [people[1]],
+        );
+        let drawn = 0;
+        await table(
+          'search in 50,000 rows',
+          async (api, d) => {
+            const time = q => {
+              const from = performance.now();
+              api.query(q);
+              return Math.round(performance.now() - from);
+            };
+            const first = time('zoe');
+            drawn = 0;
+            const next = ['zoe 4', 'zoe 49', 'zoe 499 late', '', 'fern'].map(time);
+            if (drawn > 1000) return `made ${drawn} plain forms again`;
+            if (Math.max(first, ...next) > 300) return `took ${first} ms, then ${next} ms`;
+            api.query('zoe 49999');
+            if (ids(api) !== '49999') return 'finds ' + ids(api);
+          },
+          {
+            sort: { key: 'name' },
+            columns: [
+              { key: 'name', label: 'Name' },
+              { key: 'place', label: 'Place' },
+              { key: 'status', label: 'Status' },
+              { key: 'n', label: 'N', type: 'number', format: v => (drawn++, 'No ' + v) },
+            ],
+          },
+          Array.from({ length: 50000 }, (_, i) => ({
+            ...people[i % 3],
+            id: i,
+            name: (i % 2 ? 'Zoé ' : 'Fern ') + i,
+            n: i,
+          })),
+        );
+        await table('hide columns', async (api, d) => {
+          const wide = () => d.querySelector('th.pick').offsetWidth,
+            was = wide();
+          api.columns(['n', 'zz', 'status']);
+          if (names(d) !== 'Name,Status,N') return 'shows ' + names(d);
+          if (d.querySelector('tbody tr[data-id]').cells.length !== 4) return 'cells and heads do not agree';
+          if (wide() !== was) return `the boxes are ${wide()}px wide, they were ${was}`;
+          if (d.querySelectorAll('th')[3].offsetWidth !== 60) return 'a column lost its width';
+          api.columns([]);
+          if (names(d) !== 'Name') return 'without keys it shows ' + names(d);
+          if (wide() !== was) return 'the boxes changed width beside one column';
+          api.columns();
+          if (names(d) !== 'Name,Place,Status,N') return 'does not come back: ' + names(d);
+          if (d.querySelectorAll('th')[1].style.width !== '30%') return 'the first column lost its width';
+        });
+        await table('hide the sorted column', async (api, d) => {
+          d.querySelectorAll('tbody .u-check')[1].click();
+          api.current(3);
+          const b = [...d.querySelectorAll('th button')].at(-1);
+          b.focus();
+          b.click();
+          if (ids(api) !== '1,3,2') return 'sorts ' + ids(api);
+          api.columns(['place']);
+          if (ids(api) !== '1,3,2') return 'the order changed to ' + ids(api);
+          if (document.activeElement.textContent !== 'Name') return 'focus went to ' + document.activeElement.tagName;
+          if (d.querySelector('tr.on.current')?.dataset.id !== '3') return 'the choice is gone';
+          api.query('late');
+          if (ids(api) !== '2') return 'a hidden column is not searched';
+          api.query('');
+          api.focus();
+          api.columns(['n']);
+          if (!document.activeElement.matches('.open')) return 'focus left the row';
+          if (!d.querySelector('th[aria-sort=descending]')) return 'the arrow is not back';
+        });
+        const chose = [];
+        await table(
+          'column picker',
+          async (api, d) => {
+            const b = [...d.querySelectorAll('button')].find(x => x.textContent === 'Columns'),
+              key = k =>
+                document.activeElement.dispatchEvent(
+                  new KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true }),
+                );
+            b.focus();
+            key('ArrowDown');
+            const pop = document.querySelector('.a-menu:popover-open'),
+              at = () => document.activeElement.textContent;
+            if (!pop.firstChild.disabled) return 'the first column can be hidden';
+            if (at() !== 'Place') return 'starts at ' + at();
+            document.activeElement.click();
+            key('ArrowDown');
+            if (at() !== 'Status') return 'the arrow goes to ' + at();
+            document.activeElement.click();
+            document.activeElement.click();
+            if (chose.join(' ') !== 'name,status,n name,n name,status,n') return 'tells ' + chose.join(' ');
+            if (names(d) !== 'Name,Status,N') return 'shows ' + names(d);
+            const ticks = [...pop.children].map(x => x.getAttribute('aria-checked')).join();
+            if (ticks !== 'true,false,true,true') return 'ticks ' + ticks;
+            pop.hidePopover();
+            await wait(60);
+            if (document.activeElement !== b) return 'focus does not return';
+          },
+          { picker: true, onColumns: keys => chose.push(keys.join()) },
+        );
         await t('board, no columns', d => A.board(d, { columns: [], cards: [] }));
         await t('board, card in no column', d =>
           A.board(d, { columns: [{ id: 'a', name: X }], cards: [{ id: 1, col: 'zz', title: X }], onMove() {} }),

@@ -71,11 +71,14 @@ Messages stand at the lower left; if the next control is there, raise them with 
 import { dataTable } from './assets/app/app.js';
 const table = dataTable(box, { label: 'Orders', noun: ['order', 'orders'], sort: { key: 'ship' },
   columns: [{ key: 'name', label: 'Customer', width: '28%' }, { key: 'ship', label: 'Ship by', type: 'number', format: date, width: '88px' }],
-  sub: row => row.status, bulk: [{ label: 'Mark packed', run: rows => {} }], onOpen: row => {}, error: { onAction: load } });
+  sub: row => row.status, bulk: [{ label: 'Mark packed', run: rows => {} }], onOpen: row => {}, error: { onAction: load },
+  picker: true, onColumns: keys => save(keys) }); // the button "Columns"; the part itself stores nothing
 table.set(rows); // or table.status('error')
+table.query('zoe late'); // finds "Zoé" with status "Late": every word, in any column, without accents
+table.columns(saved); // the keys to show; null shows all, the first always stays
 ```
 
-**What these parts cannot do,** so that you find out now: the table does not edit in its cells and does not hide columns; an action on chosen rows touches only those that are shown. The Gantt counts in days and cannot refuse a move. The calendar's week has no row for each person, `timeline` has.
+**What these parts cannot do,** so that you find out now: the table does not edit in its cells, and nobody can drag its columns to another place or width; a search also finds what stands in a hidden column; an action on chosen rows touches only those that are shown. The Gantt counts in days and cannot refuse a move. The calendar's week has no row for each person, `timeline` has.
 Pages with modules need a server, not a double click on the file. In our one test of a large app a largest-class model wrote its own table, calendar and plan instead of taking these, and ended level: all 24 hidden tasks for both, one judge each. If the rules of the app are unusual, write the part yourself.
 
 ## Make it this product's

@@ -17,13 +17,15 @@ const useNewest = value => {
 const names = (...c) => c.filter(Boolean).join(' '),
   copy = list => list.map(x => ({ ...x }));
 
-// <DataTable rows columns label noun sort bulk sub onOpen empty error onClear status query filter current api />
+// <DataTable rows columns label noun sort bulk sub onOpen empty error onClear status query filter current picker shown onColumns api />
+// shown: the keys of the columns to show; without it, all
 export function DataTable({
   rows,
   status = rows ? 'ready' : 'loading',
   query = '',
   filter,
   current = null,
+  shown,
   api,
   className,
   ...rest
@@ -40,6 +42,7 @@ export function DataTable({
       empty: retry('empty'),
       error: retry('error'),
       onOpen: r => now.current.onOpen?.(r),
+      onColumns: keys => now.current.onColumns?.(keys),
       onClear: () => {
         table.current.filter(test);
         now.current.onClear?.();
@@ -62,6 +65,9 @@ export function DataTable({
   useEffect(() => {
     table.current.current(current);
   }, [current]);
+  useEffect(() => {
+    table.current.columns(shown);
+  }, [shown?.join()]);
   return h('div', { ref: box, className: names('a-data', className) });
 }
 

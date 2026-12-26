@@ -17,6 +17,7 @@ export interface TableApi<T> {
   focus(): void;
   step(n: number): T | null;
   clearSelection(): void;
+  columns(keys?: string[] | null): void;
   flash(ids: string[]): void;
   refresh(): void;
   readonly view: T[];
@@ -38,6 +39,9 @@ export function DataTable<T extends object>(props: {
   query?: string;
   filter?(row: T): boolean;
   current?: string | null;
+  picker?: boolean;
+  shown?: string[];
+  onColumns?(keys: string[]): void;
   api?: { current: TableApi<T> | null };
   className?: string;
 }): ReactElement;

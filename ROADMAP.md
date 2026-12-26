@@ -43,10 +43,10 @@ Two things can reach the full mark now, because they are counted and not judged:
 ## To build or repair
 
 1. **Improved pages still move furthest from the old look** when a draft wins: swatches in a dosing sheet that push the names aside. Reviewers of the first screen should be asked what people who know the page would miss.
-2. **Six of our own samples have holes** the check now finds (`empty-area`): Hush, Kerbside, Kerf, Northwire, Sendwell and the gallery of pieces. Of the ten things reviewers mark down most (`references/refine.md`) the check measures five; next: an opening that fills the screen, a phone page that is too long, neighbours of unequal height.
+2. **Of the ten things reviewers mark down most** (`references/refine.md`) the check measures five; next: an opening that fills the screen, a phone page that is too long, neighbours of unequal height.
 2. **Forms:** a result still stands beside a missing name on the honey page after two passes. The check should fill a form half and look for a price or a thank-you.
-3. **The check** reports its longest invented word in fixed labels and buttons as a fault; several builders lost time on it. It should count only where people's own words can stand. It also cannot open an address with a part after `#`.
-4. **Table:** edit in the cells, hide columns, find "Zoé" when somebody types "zoe", find two words from two columns.
+3. **The check** cannot open an address with a part after `#`.
+4. **Table:** edit in the cells.
 5. **Gantt and calendar:** refuse a move that breaks a rule, count in hours, one row for each person in the week.
 6. **Rendered pictures:** steam looks like a hard lump, painted metal like plastic. Interiors were never compared. Mac and Linux are untested.
 7. **`scripts/design-notes.mjs`** misses dates with a weekday, a missing main button in a list, uneven gaps, and windows opened from a table row. It reads dates and words only in English.

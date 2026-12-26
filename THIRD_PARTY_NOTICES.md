@@ -64,3 +64,5 @@ SOFTWARE.
 
 Archivo, Barlow Condensed, Besley, Geist, Geist Mono, Hanken Grotesk and Instrument Sans are under the SIL Open Font License 1.1.
 Each family's copyright line and licence are in `<family>-OFL.txt` beside the fonts. Keep them with the fonts.
+
+Cabin and Hammersmith One in `examples/showcase/honey/fonts/` are under the same licence, with their own files beside them.

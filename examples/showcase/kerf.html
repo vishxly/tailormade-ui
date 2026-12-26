@@ -46,6 +46,14 @@ h1 { max-width: 6.2em; font-size: clamp(54px, 7.1vw, 118px); line-height: 0.9; f
 .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 74% 40%; }
 .photo > div { position: relative; margin-top: auto; }
 .photo p { color: #d3d6df; }
+.close img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: none; object-position: 56% 81%; mask: linear-gradient(#0000 25%, #000 48% 66%, #0000 87%); }
+.close > :not(img) { position: relative; }
+.tile b + h3:has(+ .days) { margin-top: 22px; }
+.days { display: grid; margin: auto 0 0; padding: 28px 0 0; list-style: none; }
+.days li { position: relative; display: flex; justify-content: space-between; padding: 11px 0 11px 30px; font-weight: 550; }
+.days span { color: var(--grey); font-weight: 400; }
+.days li::before { content: ''; position: absolute; left: 1px; top: 19px; width: 11px; height: 11px; border-radius: 50%; background: var(--hot); box-shadow: 0 0 18px var(--hot); }
+.days li:not(:last-child)::after { content: ''; position: absolute; left: 5px; top: 30px; bottom: -19px; width: 3px; background: linear-gradient(var(--hot), #ff7a2e80); }
 .drop { align-items: center; justify-content: center; text-align: center; border: 2px dashed #ffffff40; box-shadow: none; background: #0c0e14; }
 .drop h3 { margin: 0; } .drop .btn { margin-top: 24px; }
 .drop input { position: absolute; width: 1px; height: 1px; opacity: 0; }
@@ -63,8 +71,10 @@ h1 { max-width: 6.2em; font-size: clamp(54px, 7.1vw, 118px); line-height: 0.9; f
   .quote { gap: 14px 18px; padding: 20px; border-radius: 28px; }
   .quote .btn { padding: 0 18px; }
   .how { padding: 80px 0 20px; } .how h2 { margin-bottom: 30px; }
+  .tile b { font-size: 104px; }
   .end { padding: 100px 0 80px; }
 }
+@media (min-width: 640px) and (max-width: 860px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } .tiles > .w8 { grid-column: span 2; } }
 </style>
 </head>
 <body>
@@ -77,8 +87,8 @@ h1 { max-width: 6.2em; font-size: clamp(54px, 7.1vw, 118px); line-height: 0.9; f
 </section>
 <section class="how wrap" id="how"><h2>One gear, or a hundred. The same care.</h2><div class="tiles">
   <article class="tile photo w8"><img src="pictures/kerf.webp" width="2200" height="1375" alt="" loading="lazy"><div><h3>A cut as thin as a hair</h3><p>A tenth of a millimetre of light takes the metal away. What stays is your part.</p></div></article>
-  <article class="tile w4"><b>0.1</b><h3>millimetres, every time</h3><p>Measured on the first part and the last.</p></article>
-  <article class="tile w4"><b>3</b><h3>days to your door</h3><p>Drawing in by noon, cut the same evening.</p></article>
+  <article class="tile close w4"><img src="pictures/kerf.webp" width="2200" height="1375" alt="" loading="lazy"><b>0.1</b><h3>millimetres, every time</h3><p>Measured on the first part and the last.</p></article>
+  <article class="tile w4"><b>3</b><h3>days to your door</h3><ol class="days"><li>Drawing in <span>by noon</span></li><li>Cut <span>the same evening</span></li><li>On your bench <span>day three</span></li></ol></article>
   <label class="tile drop w8" id="send"><h3 id="dropsay">Drop your drawing here</h3><p>DXF, SVG or PDF. It stays on your computer: this page is only an example.</p><span class="btn">Choose a file</span><input type="file" id="file" accept=".dxf,.svg,.pdf"></label></div></section>
 <section class="end wrap"><h2>Draw it tonight. Hold it on Friday.</h2><a class="btn" href="#send">Send a drawing</a></section>
 </main>

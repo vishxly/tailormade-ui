@@ -433,6 +433,16 @@ const cases = [
     js('<p style="white-space:nowrap;flex:none" data-fixed>days</p><p style="white-space:nowrap;flex:none">Mon</p>'),
     'no fail',
   ],
+  [
+    'a button with no room for another language',
+    '<!doctype html><html lang="en"><title>Desk</title><meta name="viewport" content="width=device-width"><body style="margin:0"><main style="padding:16px"><h1>Desk</h1><button type="button" style="display:block;box-sizing:border-box;width:112px;height:48px;padding:0 4px;white-space:nowrap;font-size:16px">Add a singer</button></main></body></html>',
+    'long-text',
+  ],
+  [
+    'a short date that needs no room for a monster word',
+    js('<p style="flex:none;width:120px;white-space:nowrap">Wed 4 Mar</p>'),
+    '!long-text',
+  ],
   ['very long word, app screen', js('<p style="white-space:nowrap;flex:none">Short label</p>'), 'long-text'],
   [
     'very long word, website',

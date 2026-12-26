@@ -31,7 +31,15 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 0; bord
 .night { display: grid; grid-template-columns: minmax(0, 1fr) 380px; gap: 60px 110px; align-items: center; padding: 140px 0; }
 .night ul { display: grid; gap: 0; margin-top: 44px; }
 .night li { padding: 24px 0; border-top: 1px solid #ffffff1f; }
-.night li p { max-width: 28em; margin-top: 4px; color: var(--grey); }
+.night > div:first-child { align-self: stretch; display: flex; flex-direction: column; }
+.fade { margin: auto 0 0; padding-top: 48px; }
+.fade svg { width: 100%; height: auto; overflow: visible; }
+.fade path { vector-effect: non-scaling-stroke; }
+.fade circle { fill: #fff3e2; filter: drop-shadow(0 0 16px #ffd9b4); }
+.fade dl { position: relative; display: flex; justify-content: space-between; margin-top: 14px; }
+.fade dt { font-size: 24px; line-height: 1.2; font-weight: 550; letter-spacing: -0.025em; } .fade dd { color: var(--grey); }
+.fade .now { position: absolute; left: 64.5%; translate: -50% 0; text-align: center; } .fade div:last-child { text-align: end; }
+.night li p { max-width: 32em; margin-top: 4px; color: var(--grey); }
 .phone { position: relative; overflow: hidden; width: 380px; max-width: 100%; aspect-ratio: 380 / 780; margin-inline: auto; padding: 74px 28px 28px; border: 9px solid #05040f; border-radius: 62px; background: url(pictures/hush-tall.webp) 50% 60% / cover; box-shadow: 0 0 0 1.5px #4a4380, 0 60px 120px #05041acc; text-align: center; display: flex; flex-direction: column; }
 .phone::before { content: ''; position: absolute; left: 50%; top: 14px; width: 104px; height: 30px; margin-left: -52px; border-radius: 15px; background: #05040f; }
 .phone b { font-size: 82px; line-height: 1; font-weight: 500; letter-spacing: -0.06em; }
@@ -58,7 +66,11 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 0; bord
   .mixer label { flex: 1 1 28%; font-size: 15px; }
   .night { grid-template-columns: minmax(0, 1fr); padding: 80px 0; }
   .night .phone { width: 330px; }
+  .fade dt { font-size: 21px; } .fade dd { font-size: 16px; }
   .price { padding: 110px 0 80px; }
+}
+@media (min-width: 600px) and (max-width: 860px) {
+  .night li { display: grid; grid-template-columns: 2fr 3fr; gap: 24px; }
 }
 </style>
 </head>
@@ -72,11 +84,12 @@ input[type=range]::-moz-range-thumb { width: 24px; height: 24px; border: 0; bord
     <label>Water<input type="range" id="water" min="0" max="100" value="70"></label><label>Wind<input type="range" id="wind" min="0" max="100" value="35"></label><label>Rain<input type="range" id="rain" min="0" max="100" value="0"></label></div>
 </section>
 <section class="night wrap" id="night">
-  <div><h2>It fades out when you do</h2><ul><li><h3>Mix your own night</h3><p>More rain, less wind. Hush remembers what worked.</p></li><li><h3>It listens for your breath</h3><p>When it slows down, the sound does too. Nothing is recorded.</p></li><li><h3>It wakes you with light</h3><p>The sky on your phone turns to morning before the birds start.</p></li></ul></div>
+  <div><h2>It fades out when you do</h2><ul><li><h3>Mix your own night</h3><p>More rain, less wind. Hush remembers what worked.</p></li><li><h3>It listens for your breath</h3><p>When it slows down, the sound does too. Nothing is recorded.</p></li><li><h3>It wakes you with light</h3><p>The sky on your phone turns to morning before the birds start.</p></li></ul>
+    <figure class="fade"><svg viewBox="0 0 750 210" aria-hidden="true"><defs><linearGradient id="f" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#8f6fd8" stop-opacity=".6"/><stop offset="1" stop-color="#5a3a86" stop-opacity="0"/></linearGradient><linearGradient id="l" gradientUnits="userSpaceOnUse" x1="0" x2="750"><stop offset=".645" stop-color="#fff3e2"/><stop offset=".645" stop-color="#fff3e2" stop-opacity=".45"/></linearGradient></defs><path fill="url(#f)" d="M0 26C8 26 12 196 20 196C29 196 33 30 42 30C53 30 57 191 67 191C79 191 83 35 95 35C108 35 113 186 126 186C140 186 146 42 160 42C176 42 183 178 199 178C217 178 224 50 242 50C262 50 269 169 289 169C312 169 320 61 343 61C368 61 377 157 402 157C430 157 440 75 468 75C499 75 511 141 542 141C577 141 590 93 624 93C663 93 678 118 716 118C730 118 736 112 750 112V210H0Z"/><path fill="none" stroke="url(#l)" stroke-width="3" d="M0 26C8 26 12 196 20 196C29 196 33 30 42 30C53 30 57 191 67 191C79 191 83 35 95 35C108 35 113 186 126 186C140 186 146 42 160 42C176 42 183 178 199 178C217 178 224 50 242 50C262 50 269 169 289 169C312 169 320 61 343 61C368 61 377 157 402 157C430 157 440 75 468 75C499 75 511 141 542 141C577 141 590 93 624 93C663 93 678 118 716 118C730 118 736 112 750 112"/><circle cx="484" cy="81" r="12"/></svg><dl><div><dt>22:54</dt><dd>Lights out</dd></div><div class="now"><dt>23:14</dt><dd>Slower breath</dd></div><div><dt>23:25</dt><dd>Silence</dd></div></dl></figure></div>
   <div class="phone" role="img" aria-label="The app at night: 23:14, water and wind, eleven minutes left"><b>23:14</b><div class="left"><strong>Water and wind</strong><div></div><span>Fades out in 11 minutes</span></div></div>
 </section>
 <section class="tiles wrap" aria-label="More">
-  <article class="tile breath w5"><div class="orb" aria-hidden="true"></div><h3>Breathe with the moon</h3><p>In as it grows, out as it shrinks.</p></article>
+  <article class="tile breath w5"><svg class="orb" viewBox="0 0 1 1" aria-hidden="true"></svg><h3>Breathe with the moon</h3><p>In as it grows, out as it shrinks.</p></article>
   <article class="tile sleep w7"><h3>Last night</h3><p class="big" style="color:var(--ink)">7 h 42</p><p>Asleep after nine minutes, awake once.</p>
     <svg viewBox="0 0 700 230" aria-hidden="true"><defs><linearGradient id="g" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffb99a" stop-opacity=".85"/><stop offset="1" stop-color="#5a3a86" stop-opacity="0"/></linearGradient></defs><path fill="url(#g)" d="M0 60C40 60 50 176 98 176S150 84 196 84s46 112 100 112 44-124 96-124 46 96 96 96 48-116 92-116 40 26 120 14V230H0Z"/><path fill="none" stroke="#fff3e2" stroke-width="3.5" d="M0 60C40 60 50 176 98 176S150 84 196 84s46 112 100 112 44-124 96-124 46 96 96 96 48-116 92-116 40 26 120 14"/></svg></article>
 </section>

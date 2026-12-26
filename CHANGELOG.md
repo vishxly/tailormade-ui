@@ -2,6 +2,13 @@
 
 The number is in `SKILL.md` under `metadata`. First digit: parts or commands work differently and old pages need changes. Second: something new. Third: repairs.
 
+## 0.16.0, 26 December 2026
+
+- **A new example, the Hallowby Honey House** (`examples/showcase/honey/`): the page that went through the climb, finished and ready to open. An invented business.
+- **Table:** search finds "Zoé" for "zoe" and several words in any columns, found letters are marked, columns can be hidden (`columns(keys)`, `picker: true`). With 50,000 rows the first key of a search takes 94 ms instead of 1,357, and sorting by text a fraction of what it did.
+- **The check tries long words where they can really occur:** names and texts still get one endless word, buttons, labels and dates only the two fifths more that another language needs. On one screen 20 reports became 8, all of them worth a look.
+- **Six samples without holes:** the empty areas the check found on our own pages are filled with something true.
+
 ## 0.15.1, 26 December 2026
 
 - **The climb takes references** (`references/studio.md`): principles from award-winning pages, nothing copied. In the test the page rose by half a point in two rounds, to 9.3, and stood first beside three of them with four of four judges. A work tool climbed from 8.5 to 8.9; it also got new faults, so a finishing pass now always follows.

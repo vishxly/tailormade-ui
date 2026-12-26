@@ -15,7 +15,7 @@ that look made for their subject.
 | [![Handover, rotas for care homes](site/pictures/show-handover.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/handover.html) | [![Kerbside, a bike repair van](site/pictures/show-kerbside.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/kerbside.html) |
 | [![Sendwell, webhooks](site/pictures/show-sendwell.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/sendwell.html) | [![Cadence, a team calendar](site/pictures/show-cadence.webp)](https://vishxly.github.io/tailormade-ui/examples/showcase/cadence.html) |
 
-Eight made-up products. Every picture is drawn by code, with real light: no photographs, no stock, no 3D program. Click one to use it.
+Nine made-up products. Every picture is drawn by code, most of them with real light: no photographs, no stock, no 3D program. Click one to use it.
 
 And the other half, screens people work in all day:
 
@@ -33,7 +33,7 @@ And the other half, screens people work in all day:
 - **Colours that are safe by construction.** One brand colour becomes a full light and dark set with the contrast worked out.
 - **Real pictures first.** `photos.mjs` lays free photographs out on one numbered sheet, so your agent chooses by looking. `render.mjs` draws what no camera can take.
 - **One idea per design.** It teaches how to find something in the subject that carries the fact people came for.
-- **Complete examples:** eight websites, eight screens of one app that share a single theme file, and two galleries of parts. All pass the check.
+- **Complete examples:** nine websites, eight screens of one app that share a single theme file, and two galleries of parts. All pass the check.
 - **Little to read.** One short list for websites, one for work screens; the rest only when a question comes up. No hooks, no background tasks.
 
 **Which model do you use?** In our blind test a smaller model (Claude Sonnet 5.6) made clearly better pages with this skill: 7.8 out of 10, against 6.8 without a skill and 6.8 with ui-ux-pro-max. The largest (Claude Opus 5.6) designs as well on its own.

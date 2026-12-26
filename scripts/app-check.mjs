@@ -400,7 +400,12 @@ try {
           );
           list.forEach(e => {
             const t = kids(e)[0];
-            if (t.data.trim().length < 60 && /[a-z]{2}/i.test(t.data)) t.data = t.data.trimEnd() + long;
+            const said = t.data.trim();
+            if (said.length >= 60 || !/[a-z]{2}/i.test(said)) return;
+            // Words of the product itself (buttons, labels, headings of columns, "2 days", "Wed 4") grow by two fifths in another language.
+            // What people type, such as a name, may be one word of any length
+            const own = !${site} && (e.closest('button,label,legend,th,nav,[role=tab],[role=columnheader]') || (/\\d/.test(said) && said.length < 16));
+            t.data = t.data.trimEnd() + (own ? ' ' + 'mehrwortig'.repeat(4).slice(0, Math.max(3, Math.ceil(said.length * 0.4))) : long);
           });
           await new Promise(r => setTimeout(r, 250));
           const id = e => '<' + e.tagName.toLowerCase() + '> ' + e.textContent.trim().slice(0, 32),

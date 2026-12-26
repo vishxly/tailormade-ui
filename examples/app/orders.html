@@ -37,6 +37,7 @@ const table = dataTable($('table'), {
   label: 'Orders', noun: ['order', 'orders'], sort: { key: 'ship', dir: 1 },
   columns: [{ key: 'name', label: 'Customer', width: '28%' }, { key: 'id', label: 'Order', hide: 'tablet' }, { key: 'status', label: 'Status', render: (_, o) => tag(o), width: '19%', hide: 'phone' }, { key: 'ship', label: 'Ship by', type: 'number', format: date, width: '88px' }, { key: 'items', label: 'Items', type: 'number', hide: 'tablet', width: '84px' }, { key: 'total', label: 'Total', type: 'number', format: money, width: '108px' }],
   sub: tag, bulk: [{ label: 'Mark packed', run: r => change(r, 'Packed') }, { label: 'Put on hold', run: r => change(r, 'On hold') }], onOpen: show,
+  picker: true, onColumns: keys => localStorage.setItem('orders-columns', keys),
   empty: { text: 'Orders from your shop arrive here as soon as a customer pays.', action: 'Copy shop link', onAction: () => toast('Shop link copied') }, error: { onAction: load }, onClear: () => { $('q').value = ''; tab = 'All'; tabs(); keep(); },
 });
 function change(list, to) { const was = list.map(o => [o, o.status]); list.forEach(o => { o.status = to; }); table.clearSelection(); refresh(); table.flash(list.map(o => o.id)); toast(`${list.length.toLocaleString()} ${list.length === 1 ? 'order' : 'orders'} ${to === 'Packed' ? 'marked packed' : 'put on hold'}`, { action: 'Undo', onAction: () => { was.forEach(([o, s]) => { o.status = s; }); refresh(); } }); if (side.isOpen) show(open); }
@@ -52,6 +53,7 @@ function load() { table.status('loading'); $('late').textContent = 'Loading…';
 $('q').value = params.get('q') || ''; $('q').oninput = () => { table.query($('q').value); keep(); };
 menu($('more'), () => [{ label: 'Compact rows', hint: document.body.dataset.density ? 'On' : 'Off', run: () => { document.body.toggleAttribute('data-density'); if (document.body.hasAttribute('data-density')) document.body.dataset.density = 'compact'; table.refresh(); } }, { label: 'Reload orders', run: load }]);
 $('find').onclick = commands([...TABS.map(t => ({ label: `Show ${t.toLowerCase()} orders`, hint: 'Filter', run: () => { tab = t; tabs(); apply(); keep(); } })), { label: 'Search orders', hint: 'Field', run: () => $('q').focus() }]);
+table.columns(localStorage.getItem('orders-columns')?.split(','));
 tabs();
 if (wanted === 'loading') { table.status('loading'); $('late').textContent = 'Loading…'; } else if (wanted === 'empty') { orders.length = 0; tabs(); table.set([]); $('late').textContent = 'Nothing to send yet'; } else if (wanted === 'error') { table.status('error'); $('late').textContent = 'Last loaded at 09:12'; } else { table.set(orders); apply(); refresh(); if ($('q').value) table.query($('q').value); }
 </script>
