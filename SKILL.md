@@ -33,7 +33,7 @@ Measured in blind tests (`evals/results.md` in the repository): **the largest mo
   While you build, take only what you do not have: tested parts for tables, calendars, Gantt, charts and menus (`app-kit.md`), real light and material (`render.md`), free photographs (`scripts/photos.mjs`), and the project's own notes if there are any (`memory.md`).
   **When the look matters,** take the way that cannot end below your own page: a plain page and two drafts, fresh eyes choose, and every step has to win (`studio.md`, "Three drafts beside a plain page"). In our test on four jobs: 8.6 on average, the same model alone 8.3 and 7.8, never worse.
   **Come back when it is finished, for one finishing pass.** The look is good: do not restyle, make nothing smaller, paler or more careful.
-  1. Keep a copy. Let one fresh reviewer name its best thing, which you leave alone, and its three worst from the pictures alone, one of them on the phone. Use the page wrongly: `refine.md`, sections 3 and 4, nothing else of it.
+  1. Keep a copy. Let one fresh reviewer name its best thing, which you leave alone, and its three worst from the pictures alone, one of them on the phone; give them the list "What reviewers mark down most" in `refine.md`. Then use the page wrongly: sections 3 and 4 there, nothing else of it.
   2. Run the check once: `node <skill>/scripts/app-check.mjs <page>`, for websites with `--site`; without anything that loads, `--states none`.
   3. Repair the causes of what you found, of every FAIL and every `craft` line, in the page's own style. Run it once more.
   4. Put old and new side by side at 1440 and 390 wide. What looks worse than before goes back.

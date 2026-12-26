@@ -271,7 +271,7 @@ try {
       for (const t of v.first)
         add(
           /unknown|fit|look|craft/.test(k) ? 'LOOK' : 'FAIL',
-          /^Colour alone/.test(t) ? 'colour-only' : rule[k] || 'check-by-eye',
+          /^Colour alone/.test(t) ? 'colour-only' : /^Empty area/.test(t) ? 'empty-area' : rule[k] || 'check-by-eye',
           (say[k] || '') + t,
           at,
         );

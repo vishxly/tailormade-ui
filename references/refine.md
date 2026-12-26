@@ -51,6 +51,21 @@ Old pages break here, and nobody tells the owner. Try each one that applies, in 
 - Words on a picture: 4.5:1 at the worst spot, for every width, or a calm ground behind them.
 - In grey: can you still tell the states apart? Does every field and button say what it is and which state it is in?
 
+### What reviewers mark down most
+
+1,182 remarks from 394 blind judgements, most frequent first. Go through them with the pictures in front of you; the first alone is three in ten of all remarks on pages that got 8.4 or more.
+
+1. **Empty areas:** half the width blank beside a calendar or a form, a left column with nothing in it but a heading, a grid with one place missing. The check measures them (`empty-area`). Give the neighbour the width, put there what belongs to it (the price, the summary, the rule), or make it one calmer column.
+2. **Plain below the opening, like a template.** The idea of the first screen ends there. Carry its material, a second picture as good as the first, or its colour through to the last line.
+3. **The phone page is too long.** Short facts in two columns, long lists folded after the first five, less space between sections.
+4. **Too much at once:** two bands of strong colour in a row, a picture in the panel of a tool, a texture beside numbers.
+5. **The opening takes the whole screen.** What comes next should show its first line within 900px, and 844px on a phone.
+6. **The phone is cramped:** buttons that almost touch, a menu that hides half its entries, tables squeezed instead of set anew.
+7. **Names cut off or wrapped badly,** so that one card or row is taller than its neighbours.
+8. **What matters is no stronger than the rest:** the number the day turns on, the button for the next step, the rule beside the choice it belongs to.
+9. **Something people know has moved or is gone** (improved pages).
+10. **The second and third picture are weaker than the first,** or the same drawing stands twice.
+
 ## 4. Repair, ask, or leave
 
 | Repair it, and say so | Ask first, and offer it | Leave |

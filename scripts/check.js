@@ -805,6 +805,76 @@
       seen(`A bar of ${Math.round(rect(bar).height)}px stays at the top and hides what one jumps to. html { scroll-padding-top: ${Math.round(rect(bar).height) + 12}px }`, bar);
   }
 
+  // A hole: a large area with nothing in it beside something tall. The remark reviewers make most often
+  if (!small) {
+    const step = 20,
+      cols = Math.floor(wide / step),
+      rows = Math.min(700, Math.ceil(root.scrollHeight / step)),
+      grid = new Uint8Array(cols * rows),
+      put = b => {
+        const x0 = Math.max(0, Math.floor((b.left + scrollX) / step)),
+          x1 = Math.min(cols, Math.ceil((b.right + scrollX) / step)),
+          y0 = Math.max(0, Math.floor((b.top + scrollY) / step)),
+          y1 = Math.min(rows, Math.ceil((b.bottom + scrollY) / step));
+        for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) grid[y * cols + x] = 1;
+      };
+    const ends = [];
+    for (const e of all) {
+      const s = getComputedStyle(e);
+      if (s.position === 'fixed' || e.closest('[aria-hidden=true]:not(svg,img,canvas)')) continue;
+      const pic = e.matches('img,video,canvas,iframe,svg,input,select,textarea,button,meter,progress,hr') || /url\(/.test(s.backgroundImage);
+      // rows of a table and small coloured bars are filled too
+      if ((pic || e.matches('tr,[role=row]') || (edged(s) && rect(e).height <= 60)) && rect(e).width > 6 && rect(e).height > 6) {
+        put(rect(e));
+        if (rect(e).width < wide * 0.95) ends.push([rect(e).left, rect(e).right]);
+      }
+      if (hasText(e) && !e.closest('svg'))
+        for (const n of e.childNodes)
+          if (n.nodeType === 3 && n.data.trim()) {
+            const r = document.createRange();
+            r.selectNodeContents(n);
+            for (const b of r.getClientRects()) if (b.width > 1) (put(b), ends.push([b.left, b.right]));
+          }
+    }
+    if (ends.length > 8) {
+      // the width the page itself uses, without the margins
+      const l = ends.map(x => x[0]).sort((a, b) => a - b)[Math.floor(ends.length * 0.05)],
+        r = ends.map(x => x[1]).sort((a, b) => b - a)[Math.floor(ends.length * 0.05)],
+        c0 = Math.ceil(l / step),
+        c1 = Math.floor(r / step),
+        need = Math.max(14, Math.ceil((c1 - c0) * 0.28)), // 280px, or over a quarter of the page
+        high = new Array(cols).fill(0);
+      // sum[y][x]: how many filled cells lie left of x in row y
+      const sum = new Uint16Array((cols + 1) * rows);
+      for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) sum[y * (cols + 1) + x + 1] = sum[y * (cols + 1) + x] + grid[y * cols + x];
+      const filled = (y, a, b) => sum[y * (cols + 1) + b] - sum[y * (cols + 1) + a];
+      let best = null;
+      for (let y = 0; y < rows; y++) {
+        for (let x = c0; x < c1; x++) high[x] = grid[y * cols + x] ? 0 : high[x] + 1;
+        for (let x = c0; x < c1; x++) {
+          let h = high[x];
+          for (let q = x; q < c1 && h >= 14; q++) {
+            h = Math.min(h, high[q]);
+            const w = q - x + 1;
+            if (h < 14 || w < need || w > (c1 - c0) * 0.85 || (best && w * h <= best.w * best.h)) continue;
+            if (y + 1 < rows && !filled(y + 1, x, q + 1)) continue; // it goes on further down: look at it there
+            // something tall has to stand beside it, otherwise it is only the space between two sections
+            let beside = 0,
+              twin = 0; // as empty on the other side: something stands in the middle on purpose
+            for (let k = y - h + 1; k <= y; k++) {
+              beside += filled(k, c0, x) + filled(k, q + 1, c1) > 0;
+              twin += !filled(k, c0 + c1 - 1 - q, c0 + c1 - x);
+            }
+            if (beside > h * 0.55 && twin < h * 0.6) best = { x, y: y - h + 1, w, h };
+          }
+        }
+      }
+      if (best) {
+        const near = all.filter(e => /^H[1-4]$|^LEGEND$|^CAPTION$/.test(e.tagName) && rect(e).top + scrollY < best.y * step + 60).sort((a, b) => rect(b).top - rect(a).top)[0];
+        seen(`Empty area of ${best.w * step}x${best.h * step}px at ${best.x * step}, ${best.y * step}, with content only beside it. Widen what stands there, put something true into it, or close it up`, near || document.body);
+      }
+    }
+  }
   out.craft.unshift(...often); // first, because people see these before the rest
 
   const heads = [...document.querySelectorAll('h1,h2,h3,h4,h5,h6')]
