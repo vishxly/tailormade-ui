@@ -354,7 +354,7 @@ and has a far harder job. The people drawn on our page are invented; a real clie
 | ui-ux-pro-max | 7.7 | 7.3 | 8.1 | 8.1 | 7.7 | **14** |
 
 All four judges put both climbed states before everything else, two the last one first, two the one before it: the third round brought next to nothing. The gain is smaller than for the website, and 9 is not reached. The decoration went, the urgent clocks became the list itself, the chart became busier. **And it works no better than before:** still 13 of 14 tasks,
-the tester met four new faults (a double tap on the phone lands on the next clock's button), and our own check lists 20 failures, 11 of them texts that run out of their box when a very long word is put in. A finishing pass has to follow a climb.
+the tester met four other faults on the way (one is certainly new: a double tap on the phone lands on the button for the next clock), and our own check lists 20 failures, more than before the climb. A finishing pass has to follow a climb.
 
 ## Coverage: shadcn/ui, BoardUI, 21st.dev, Vibrant Design
 
