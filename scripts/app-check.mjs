@@ -238,10 +238,10 @@ try {
           cells.push((Math.max(own, under) + 0.05) / (Math.min(own, under) + 0.05));
         }
         cells.sort((a, b) => a - b);
-        return { text: p.text, need: p.need, shadow: p.shadow, worst: cells.length ? cells[Math.floor(cells.length * 0.1)] : null };
+        return { text: p.text, need: p.need, shadow: p.shadow || p.size > 120, worst: cells.length ? cells[Math.floor(cells.length * 0.1)] : null };
       });
     })()`);
-    for (const p of seen)
+    for (const p of seen) // with a shadow behind them, or as tall as a picture, words may still be easy to read: ask
       if (p.worst != null && p.worst < p.need - 0.1)
         add(p.shadow ? 'LOOK' : 'FAIL', 'contrast-on-picture', `Words on a picture or gradient: ${p.text}: ${p.worst.toFixed(1)} at the worst spot, needs ${p.need}. A calmer or darker ground there, or another place`, at);
     return new Set(seen.filter(p => p.worst != null).map(p => p.text));
