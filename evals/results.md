@@ -314,7 +314,21 @@ and three from round fifteen, the honey house.
 | Apple, AirPods Pro | 8.5 | 8.9 | 8.6 | 7.9 | 8.3 |
 | Linear | 8.5 | 8.6 | 8.0 | 8.2 | 8.9 |
 
-First with four of four judges. It became clearly more beautiful and a little less clear: the price form comes later now, and all four judges named the empty half beside it. One page, one try.
+First with four of four judges. It became clearly more beautiful and a little less clear: the price form comes later now, and all four judges named the empty half beside it.
+
+**A fourth round** went through the counted list "What reviewers mark down most" (`references/refine.md`) and the new measurement of empty areas. It won 3 to 0. Four more new judges, again first with all four:
+
+| | Overall | Looks | Clear | Phone | Craft |
+|---|---|---|---|---|---|
+| **Honey house after four rounds** | **9.2** | **9.3** | **9.3** | **9.1** | **9.0** |
+| After three rounds | 8.9 | 9.2 | 8.7 | 9.0 | 8.5 |
+| Stripe | 8.8 | 9.0 | 8.4 | 8.7 | 8.7 |
+| Apple, AirPods Pro | 8.4 | 8.9 | 8.3 | 7.7 | 8.2 |
+| Linear | 8.3 | 8.3 | 7.9 | 8.0 | 8.7 |
+| The same model alone | 8.0 | 7.9 | 8.8 | 8.3 | 7.8 |
+
+The first page of ours above 9 in every point. The marks of different line-ups cannot be compared, the distances can: 0.2 ahead of Stripe after three rounds, 0.45 after four, 1.2 ahead of the same model alone. **What this is not:** one page, one try, four judges who are AI agents and saw still pictures. Stripe's page lives from movement, serves millions
+and has a far harder job. The people drawn on our page are invented; a real client would have to replace or approve them.
 
 ## Coverage: shadcn/ui, BoardUI, 21st.dev, Vibrant Design
 

@@ -22,7 +22,7 @@ The owner's aim: a model that makes an 8 alone should make a 9.8 with the skill.
 | Step | Overall | What it needs |
 |---|---|---|
 | 1 | 8.6, every time | **Reached on four new jobs:** 8.7, 8.7, 8.5, 8.5. Repeat on more |
-| 2 | 9.0 | Repair what the judges still marked down at 8.6: the page moves too far from the old one, the menu ends up under a tall picture, smaller pictures are weak (signal levers that look like pens), long names are squeezed in rows |
+| 2 | 9.0 | **Reached on one page** by the climb (`references/studio.md`): 9.2, and above 9 in every point. Repeat on a work tool, an improved page and with a smaller model. Then: repair what the judges still marked down at 8.6: the page moves too far from the old one, the menu ends up under a tall picture, smaller pictures are weak (signal levers that look like pens), long names are squeezed in rows |
 | 3 | 9.3 | Every picture on the page as good as the first one. Every section gets drafts and a choice, not only the opening. Three rounds of repairs with new reviewers |
 | 4 | 9.5 and more | People as judges, a designer's eye for the last pass, real photographs and facts from the owner. Unknown whether AI judges give such marks at all: first show them pages that professionals admire, and see what those get |
 

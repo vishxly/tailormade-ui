@@ -7,6 +7,7 @@ The number is in `SKILL.md` under `metadata`. First digit: parts or commands wor
 The rule above all others: never worse than the same model without this skill. In a blind test on four new jobs it held in eight of eight comparisons (`evals/results.md`, round fifteen).
 
 - **`references/studio.md`: a plain page takes part to the end.** Made without anything from this skill, it stands beside two drafts of ours; fresh reviewers choose the first screen, then the finished page, and ours goes on only when it wins. Every later step has to win too.
+- **The climb** (`references/studio.md`), for a page that has to be the best there is: bold rounds that each have to win, the last one through the list of what reviewers mark down most. In the first test one page went past 9 in every point and stood first with four of four judges beside Stripe, Apple and Linear. About eleven helpers a round.
 - **The finishing pass starts with a fresh reviewer** who names the best thing, which stays, and the worst, which goes. 8.6 instead of 8.2 on four pages, first with all twelve judges.
 - **The check measures words on pictures, gradients and drawings:** it takes the words away, looks at what lies behind them, and compares. Until now it only said "look at it yourself". Two such places on our own landing page are repaired.
 - **The check finds empty areas** beside something tall, the remark reviewers make most often: three in ten on our best pages. `references/refine.md` lists the ten things they mark down most, counted from 1,182 remarks.
