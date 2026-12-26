@@ -63,6 +63,19 @@ and ours goes on only where fresh eyes prefer it. About a dozen helpers; say so 
 
 Without helpers make the plain page first, then a second one from question c, and choose from the pictures alone, on another day if you can. That is weaker: say so.
 
+## The climb: from good to the page one shows around
+
+When a good page stands and the user wants the best there is. In our test one page went from 8.8 to 9.2 in three rounds, each round won three votes to none, and in the end it stood before Stripe's own page with four of four judges (`evals/results.md`). About eleven helpers and 25 minutes for each round; say so.
+
+1. `studio.mjs keep page page-1`, `studio.mjs shoot climb/1 page --reviewers 2`.
+2. **Two fresh reviewers,** both with the client's words: "This is a good page, about an 8.5. What separates it from the one page of the year that everybody in the trade shows to others? Not small repairs: the four to six steps that would change most, boldest first, one of them for the phone. A section or a picture may be made anew; the facts and
+   what the client asked for stay. And its best thing, which must stay at least as strong." One looks at pictures, drama, rhythm and one unforgettable moment, the other at craft, type, order, use, and at sections that are merely correct.
+3. **One builder** chooses the two or three steps that change most and does them completely, at the level of the best thing on the page. What would make the page fuller without making it better is left out. `app-check.mjs` at the end.
+4. **Three fresh reviewers** choose between old and new without knowing which is which. With two of three votes the new one stays, otherwise go back.
+5. Again from 1, up to three rounds. The last one goes through "What reviewers mark down most" in `refine.md` instead: boldness costs a little clearness (9.3 to 8.9 in our test), and this brings it back.
+
+What the climb adds is drawn or told by you: people, scenes, a machine. Say in the report what the client has to check or replace.
+
 ## Repair rounds, for a page that already stands
 
 Studio mode without the three versions, for a page you have just built or improved. It costs more than the page itself; say so, or do it when asked for the best. On three test pages it brought half a point, nothing and one point out of ten.

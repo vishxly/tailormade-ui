@@ -303,6 +303,19 @@ and three from round fifteen, the honey house.
 - **This does not say that our page is as good as Stripe's.** Judges saw still pictures; the famous pages live from movement and film, and in our pictures some of Apple's and Linear's media had not appeared. A page for one small business has an easier task. AI judges.
 - A page's mark depends on what stands beside it: the same honey page got 8.7 among its rivals and 9.0 here.
 
+**The climb.** The same honey page then went through three bold rounds (`references/studio.md`, "The climb"). Every round had to win: 3 votes to 0, three times. Then four new judges saw it beside its own state before and the famous pages again:
+
+| | Overall | Looks | Clear | Phone | Craft |
+|---|---|---|---|---|---|
+| **Honey house after three rounds** | **9.2** | **9.4** | 8.9 | **9.3** | 9.0 |
+| Stripe | 9.0 | 9.2 | 8.5 | 8.9 | 9.0 |
+| Honey house before | 8.8 | 8.5 | **9.3** | 9.0 | 8.6 |
+| The same model alone | 8.6 | 8.5 | 9.0 | 8.8 | 8.3 |
+| Apple, AirPods Pro | 8.5 | 8.9 | 8.6 | 7.9 | 8.3 |
+| Linear | 8.5 | 8.6 | 8.0 | 8.2 | 8.9 |
+
+First with four of four judges. It became clearly more beautiful and a little less clear: the price form comes later now, and all four judges named the empty half beside it. One page, one try.
+
 ## Coverage: shadcn/ui, BoardUI, 21st.dev, Vibrant Design
 
 Not a judged round. On 22 December 2026 the parts these sites list were compared with ours. Missing and then built: AI chat, ten kinds of chart,
