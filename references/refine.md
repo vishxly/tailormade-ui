@@ -37,13 +37,18 @@ No new library.
 Old pages break here, and nobody tells the owner. Try each one that applies, in the browser:
 
 - Send every form empty, half filled, and with nonsense: letters and minus signs in a number, `3,5`, a date that does not exist or lies ahead, spaces only. Is it refused, in words, beside the field? Is everything that was typed still there?
+- When something is missing or refused, does a result still stand beside it? No price, date or thank-you next to a name that is not there or a day that is closed.
+- Every rule of the client: does the page say it where one decides? What cannot be chosen says why (before the season, closed that day, only on Thursdays).
 - Search for `(`, `+`, `<b>`, `zebra`. Watch the console.
 - Every rule with a number: one below, exactly on it, one above. First and last item, nothing, one, the most. Months with 28 and 31 days.
 - Change something, then filter, search, sort or pick another entry before saving. Is it lost, or written into the wrong one? Undo after a second action.
-- 150 letters without a space, wherever text can come in.
+- 150 letters without a space, wherever text can come in. A `maxlength` that cuts without a word is lost input too: allow more, or say the limit.
+- Does a message vanish by itself before somebody who is interrupted has read it? What one must act on stays until the next action.
 - Delete, then want it back. Click twice quickly. Press Enter in every field.
 - Put the mouse away: reach and work everything, see where you are, and check after every action, delete too, that the focus is not lost. A bar that stays at the top must not cover the field one is in (`scroll-padding-top` on `html`).
 - Every link and menu entry: does the right heading come into view? Does the telephone link ring the number that is printed?
+- **The phone beside the computer:** what is hidden there? Menu entries cut off in a row that scrolls sideways, opening days, a price. What was in sight before must be in sight again.
+- Words on a picture: 4.5:1 at the worst spot, for every width, or a calm ground behind them.
 - In grey: can you still tell the states apart? Does every field and button say what it is and which state it is in?
 
 ## 4. Repair, ask, or leave

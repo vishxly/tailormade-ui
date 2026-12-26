@@ -374,6 +374,7 @@ h1 i {
   justify-content: space-between;
   height: 72px;
   align-items: center;
+  color: var(--ink);
   font-size: 16px;
   font-weight: 600;
 }
@@ -1331,6 +1332,10 @@ details code,
   .shows {
     grid-template-columns: minmax(0, 1fr);
     gap: 26px;
+  }
+  /* the small words under the buttons stand lower here: the sky stays dark that far down */
+  .hero {
+    background: linear-gradient(#03282a, #07494a 16%, #0e6660 34%, #13716a 54%, #4fb09c 64%, #a9dec3 72%, #f8eec4 80%, #f8eec4);
   }
   .pair,
   .three,

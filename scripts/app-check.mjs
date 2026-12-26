@@ -164,8 +164,93 @@ try {
       Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).data, 'base64'),
     );
   };
+  // Words on a picture, a gradient or glass: take the words away, look at what is left behind them, and compare it with their colour, piece by piece
+  const onPictures = async () => {
+    const area = await run(`(async () => {
+      for (const i of document.querySelectorAll('img[loading=lazy]')) i.loading = 'eager';
+      await Promise.race([Promise.all([...document.images].map(i => i.decode().catch(() => 0))), new Promise(r => setTimeout(r, 4000))]);
+      const px = getComputedStyle, cv = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext('2d', { willReadFrequently: true });
+      const rgba = c => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = c; cv.fillRect(0, 0, 1, 1); const d = cv.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+      const inSight = (e, b) => { // scrolled away inside a box, or past the edge of the page: nothing to see there
+        if (b.left < -1 || b.right > document.documentElement.clientWidth + 1) return false;
+        for (let p = e; p && p !== document.body; p = p.parentElement) {
+          if (px(p).overflowX === 'visible' && px(p).overflowY === 'visible') continue;
+          const o = p.getBoundingClientRect();
+          if (b.left < o.left - 1 || b.right > o.right + 1 || b.top < o.top - 1 || b.bottom > o.bottom + 1) return false;
+        }
+        return true;
+      };
+      const covered = e => { // something else lies on it
+        e.scrollIntoView({ block: 'center', behavior: 'instant' });
+        const n = e.getBoundingClientRect();
+        let over = false;
+        for (const o of document.elementsFromPoint(n.left + n.width / 2, n.top + n.height / 2)) {
+          if (o.contains(e) || e.contains(o)) break;
+          if (rgba(px(o).backgroundColor)[3] > 0.9 || o.type === 'range') over = true;
+        }
+        scrollTo({ top: 0, behavior: 'instant' });
+        return over;
+      };
+      window.wasAt = scrollY;
+      scrollTo({ top: 0, behavior: 'instant' });
+      window.onPic = [];
+      for (const m of new Map((window.checkMarks || []).filter(m => m.kind === 'unknown').map(m => [m.e, m])).values()) {
+        const s = px(m.e), c = rgba(s.color), size = parseFloat(s.fontSize);
+        let clear = c[3];
+        for (let p = m.e; p; p = p.parentElement) clear *= +px(p).opacity;
+        if (clear < 0.95 || s.backgroundClip === 'text' || s.mixBlendMode !== 'normal' || [m.e, m.e.parentElement].some(x => x?.getAnimations?.().some(q => q.playState === 'running')) || covered(m.e)) continue; // see-through words: not this simple
+        const boxes = [...m.e.childNodes].filter(n => n.nodeType === 3 && n.data.trim()).flatMap(n => { const r = document.createRange(); r.selectNodeContents(n); return [...r.getClientRects()]; })
+          .filter(b => b.width > 2 && b.height > 2 && inSight(m.e, b)).map(b => [b.left + scrollX, b.top + scrollY, b.width, b.height]);
+        if (boxes.length) window.onPic.push({ text: m.text, c, size, need: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700) ? 3 : 4.5, shadow: s.textShadow !== 'none', boxes });
+      }
+      // words inside a drawing, on websites. Charts have layers of their own
+      for (const t of ${site} ? document.querySelectorAll('svg text') : []) {
+        const s = px(t), c = rgba(s.fill), r = t.getBoundingClientRect(), size = parseFloat(s.fontSize) * (t.getScreenCTM()?.a || 1);
+        if (t.closest('[aria-hidden=true]') && size < 12) continue;
+        if (!t.checkVisibility({ opacityProperty: true, visibilityProperty: true }) || r.width < 3 || c[3] < 0.95 || size < 5 || t.querySelector('textPath') || !inSight(t, r)) continue;
+        if (covered(t)) continue;
+        window.onPic.push({ text: '<text> ' + t.textContent.trim().slice(0, 40), c, size, need: size >= 24 || (size >= 18.66 && +s.fontWeight >= 700) ? 3 : 4.5, shadow: s.paintOrder.startsWith('stroke') && s.stroke !== 'none', boxes: [[r.left + scrollX, r.top + scrollY, r.width, r.height]] });
+      }
+      if (!window.onPic.length) { scrollTo({ top: window.wasAt, behavior: 'instant' }); return null; }
+      const top = Math.max(0, Math.min(...window.onPic.flatMap(p => p.boxes.map(b => b[1]))) - 4), end = Math.max(...window.onPic.flatMap(p => p.boxes.map(b => b[1] + b[3]))) + 4;
+      const st = document.createElement('style'); st.id = 'no-words';
+      st.textContent = '*,*::before,*::after{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;transition:none!important;animation-play-state:paused!important}svg text,svg text *{fill:transparent!important;stroke:transparent!important}';
+      document.head.append(st);
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      return { x: 0, y: Math.floor(top), width: document.documentElement.clientWidth, height: Math.min(9000, Math.ceil(end - top)), scale: 1 };
+    })()`);
+    if (!area) return new Set();
+    const { data } = await send('Page.captureScreenshot', { format: 'jpeg', quality: 92, captureBeyondViewport: true, clip: area });
+    const seen = await run(`(async () => {
+      document.getElementById('no-words')?.remove();
+      scrollTo({ top: window.wasAt, behavior: 'instant' });
+      const i = new Image(); i.src = 'data:image/jpeg;base64,${data}'; await i.decode();
+      const c = Object.assign(document.createElement('canvas'), { width: i.width, height: i.height }).getContext('2d', { willReadFrequently: true }); c.drawImage(i, 0, 0);
+      const lum = v => { const [r, g, b] = v.map(x => ((x /= 255) <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+      return window.onPic.map(p => {
+        const cells = [], w = Math.max(4, Math.round(p.size * 0.6)), own = lum(p.c.slice(0, 3));
+        for (const [x, y, bw, bh] of p.boxes) for (let q = x; q < x + bw - 2; q += w) {
+          const a = Math.round(q), b = Math.round(y - ${area.y} + bh * 0.15), cw = Math.min(w, i.width - a), ch = Math.round(bh * 0.7);
+          if (a < 0 || b < 0 || cw < 2 || ch < 2 || b + ch > i.height) continue;
+          const d = c.getImageData(a, b, cw, ch).data, m = [0, 0, 0];
+          for (let k = 0; k < d.length; k += 4) for (let n = 0; n < 3; n++) m[n] += d[k + n];
+          const under = lum(m.map(v => v / (d.length / 4)));
+          cells.push((Math.max(own, under) + 0.05) / (Math.min(own, under) + 0.05));
+        }
+        cells.sort((a, b) => a - b);
+        return { text: p.text, need: p.need, shadow: p.shadow, worst: cells.length ? cells[Math.floor(cells.length * 0.1)] : null };
+      });
+    })()`);
+    for (const p of seen)
+      if (p.worst != null && p.worst < p.need - 0.1)
+        add(p.shadow ? 'LOOK' : 'FAIL', 'contrast-on-picture', `Words on a picture or gradient: ${p.text}: ${p.worst.toFixed(1)} at the worst spot, needs ${p.need}. A calmer or darker ground there, or another place`, at);
+    return new Set(seen.filter(p => p.worst != null).map(p => p.text));
+  };
   const basics = async () => {
+    await run('window.checkMarks = []; 0');
     const r = await run(base);
+    const measured = await onPictures();
+    r.unknown.first = r.unknown.first.filter(t => !measured.has(t)); // what was measured needs no eye
     const rule = {
         contrast: 'contrast',
         targets: 'target-size',

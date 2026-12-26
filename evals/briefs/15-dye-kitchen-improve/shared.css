@@ -1,0 +1,7 @@
+body { margin: 8px; min-width: 940px; background: #e6e1cc; color: #1c1a12; font: 12px Verdana, Geneva, sans-serif; }
+h1 { margin: 0 0 6px; padding: 5px 8px; background: #5b4a86; color: #fff; font-size: 16px; }
+h2 { margin: 10px 0 4px; font-size: 13px; border-bottom: 2px groove #b9b08a; }
+table { width: 100%; border-collapse: collapse; background: #fffdf2; }
+th, td { border: 1px solid #a89f78; padding: 3px 5px; text-align: left; vertical-align: top; }
+th { background: #cfc79f; }
+a { color: #2b2b9c; }

@@ -164,13 +164,17 @@
       fg = rgba(s.color);
     if (!bg) {
       out.unknown.push(id(e));
+      mark('unknown', e, id(e));
       continue;
     }
     const mix = fg.slice(0, 3).map((v, i) => v * fg[3] + bg[i] * (1 - fg[3]));
     const px = parseFloat(s.fontSize),
       need = px >= 24 || (px >= 18.66 && +s.fontWeight >= 700) ? 3 : 4.5,
       r = ratio(mix, bg);
-    if (r < need && over(e, bg.by)) out.unknown.push(id(e));
+    if (r < need && over(e, bg.by)) {
+      out.unknown.push(id(e));
+      mark('unknown', e, id(e));
+    }
     else if (r < need) {
       out.contrast.push(`${id(e)}: ${r.toFixed(2)}, needs ${need}`);
       mark('contrast', e, r);

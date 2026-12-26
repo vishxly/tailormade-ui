@@ -2,6 +2,16 @@
 
 The number is in `SKILL.md` under `metadata`. First digit: parts or commands work differently and old pages need changes. Second: something new. Third: repairs.
 
+## 0.15.0, 26 December 2026
+
+The rule above all others: never worse than the same model without this skill. In a blind test on four new jobs it held in eight of eight comparisons (`evals/results.md`, round fifteen).
+
+- **`references/studio.md`: a plain page takes part to the end.** Made without anything from this skill, it stands beside two drafts of ours; fresh reviewers choose the first screen, then the finished page, and ours goes on only when it wins. Every later step has to win too.
+- **The finishing pass starts with a fresh reviewer** who names the best thing, which stays, and the worst, which goes. 8.6 instead of 8.2 on four pages, first with all twelve judges.
+- **The check measures words on pictures, gradients and drawings:** it takes the words away, looks at what lies behind them, and compares. Until now it only said "look at it yourself". Two such places on our own landing page are repaired.
+- **`studio.mjs` refuses blank pictures,** so that nobody has to choose between pictures that show nothing.
+- `references/refine.md`: seven more ways to use a page wrongly, among them a price beside a name that is missing, limits that cut without a word, and what a phone hides.
+
 ## 0.14.0, 25 December 2026
 
 Four more blind rounds on seven new pages (`evals/results.md`, rounds thirteen and fourteen). A smaller model gains a full point with this skill. The largest model loses half a point by reading it before it designs, so the skill now says who reads what, and when.

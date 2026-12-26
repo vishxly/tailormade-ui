@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Hobday's Fairground Hire, Thornley Moor</title>
+<link rel="stylesheet" href="shared.css">
+</head>
+<body>
+<header>
+<h1>Hobday's Fairground Hire</h1>
+<p>Old rides and stalls for fetes, weddings and school fairs</p>
+<p>Ring Colin: <a href="tel:01632960417">01632 960 417</a></p>
+</header>
+<nav>
+<a href="#rides">Rides and stalls</a> <a href="#room">Room</a> <a href="#cost">Cost</a> <a href="#free">Free days</a> <a href="#day">The day</a>
+<a href="#ask">Questions</a> <a href="#enquiry">Ask us</a> <a href="#find">Find us</a> <a href="rules.html">Rules for the day</a>
+</nav>
+<div class="box" id="welcome">
+<h2>Roll up, roll up!</h2>
+<p>Grandad Hobday bought the helter skelter in 1961 from a showman who was retiring. We still have it, and seven other things we have mended and painted since. We bring them on the lorry, put them up, and take them away again.</p>
+<p>We go anywhere up to 80 miles from Thornley Moor, from Easter to New Year.</p>
+</div>
+<div class="box" id="rides">
+<h2>Our rides and stalls</h2>
+<p id="filters"><button type="button" class="on" data-show="all">Everything</button> <button type="button" data-show="ride">Rides</button> <button type="button" data-show="stall">Stalls</button> <button type="button" data-show="little">For little ones</button></p>
+<p id="count" role="status">Showing 8 of 8</p>
+<div class="thing" data-kind="ride"><div class="pic" style="background:#f9c0a0" aria-hidden="true">🎢</div><h3>Helter skelter</h3>Forty feet of slide, built 1949<br><b>£320</b><div class="note">for the first day</div></div>
+<div class="thing" data-kind="ride"><div class="pic" style="background:#bfe0f5" aria-hidden="true">⛵</div><h3>Swing boats</h3>Four boats, pull the rope yourself<br><b>£210</b><div class="note">for the first day</div></div>
+<div class="thing" data-kind="ride little"><div class="pic" style="background:#f7d5e6" aria-hidden="true">☕</div><h3>Teacup roundabout</h3>Six cups, turned by hand<br><b>£260</b><div class="note">for the first day</div></div>
+<div class="thing" data-kind="stall"><div class="pic" style="background:#d9c39a" aria-hidden="true">🥥</div><h3>Coconut shy</h3>Real coconuts, thirty come with it<br><b>£90</b><div class="note">for the first day</div></div>
+<div class="thing" data-kind="stall little"><div class="pic" style="background:#c4ecd9" aria-hidden="true">🦆</div><h3>Hook a duck</h3>Fifty ducks and eight rods<br><b>£75</b><div class="note">for the first day</div></div>
+<div class="thing" data-kind="stall"><div class="pic" style="background:#f5e08a" aria-hidden="true">🔨</div><h3>Test your strength</h3>Ring the bell if you can<br><b>£85</b><div class="note">for the first day</div></div>
+<div class="thing" data-kind="stall"><div class="pic" style="background:#d5d5d5" aria-hidden="true">🥫</div><h3>Tin can alley</h3>Three shelves and beanbags<br><b>£70</b><div class="note">for the first day</div></div>
+<div class="thing" data-kind="stall little"><div class="pic" style="background:#f3b0b0" aria-hidden="true">🎭</div><h3>Punch and Judy booth</h3>With Uncle Ray, three shows a day<br><b>£140</b><div class="note">for the first day</div></div>
+</div>
+<div class="box" id="room">
+<h2>How much room you need</h2>
+<table class="sizes">
+<tr><th>What</th><th>Ground</th><th>Height</th><th>Power</th><th>To put up</th><th>People to run it</th></tr>
+<tr><th>Helter skelter</th><td>9 m x 9 m</td><td>12 m</td><td>None</td><td>3 hours</td><td>2</td></tr>
+<tr><th>Swing boats</th><td>8 m x 5 m</td><td>4 m</td><td>None</td><td>2 hours</td><td>2</td></tr>
+<tr><th>Teacup roundabout</th><td>7 m x 7 m</td><td>3 m</td><td>None</td><td>2 hours</td><td>1</td></tr>
+<tr><th>Coconut shy</th><td>3 m x 7 m</td><td>2.5 m</td><td>None</td><td>30 minutes</td><td>1</td></tr>
+<tr><th>Hook a duck</th><td>3 m x 3 m</td><td>2.5 m</td><td>One socket</td><td>30 minutes</td><td>1</td></tr>
+<tr><th>Test your strength</th><td>2 m x 3 m</td><td>4 m</td><td>None</td><td>20 minutes</td><td>1</td></tr>
+<tr><th>Tin can alley</th><td>3 m x 5 m</td><td>2.5 m</td><td>None</td><td>30 minutes</td><td>1</td></tr>
+<tr><th>Punch and Judy booth</th><td>2 m x 5 m</td><td>3 m</td><td>One socket</td><td>40 minutes</td><td>Uncle Ray</td></tr>
+</table>
+</div>
+<div class="box" id="cost">
+<h2>What will it cost?</h2>
+<p>Every extra day is half price. The first 20 miles are free, after that it is £1.50 a mile. A quarter of the total is the deposit.</p>
+<form id="calc" autocomplete="off">
+<p><label for="c-item">What would you like?</label> <select id="c-item"><option value="320">Helter skelter</option><option value="210">Swing boats</option><option value="260">Teacup roundabout</option><option value="90">Coconut shy</option><option value="75">Hook a duck</option><option value="85">Test your strength</option><option value="70">Tin can alley</option><option value="140">Punch and Judy booth</option></select></p>
+<p><label for="c-days">How many days?</label> <select id="c-days"><option>1</option><option>2</option><option>3</option><option>4</option></select></p>
+<p><label for="c-miles">How many miles from Thornley Moor?</label> <input type="number" id="c-miles" min="0" max="80" step="any"></p>
+<p><label><input type="checkbox" class="extra" value="45"> Bring a generator (£45)</label><br>
+<label><input type="checkbox" class="extra" value="80"> Send somebody to run it (£80)</label></p>
+<button type="button" id="c-go">Work it out</button>
+</form>
+<p class="answer" id="c-answer" role="status"></p>
+</div>
+<div class="box" id="free">
+<h2>When are we free?</h2>
+<p><button type="button" id="prev">Month before</button> <button type="button" id="next">Month after</button></p>
+<h3 id="month" aria-live="polite"></h3>
+<table class="cal" aria-labelledby="month"><thead><tr><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th></tr></thead><tbody id="days"></tbody></table>
+<p>Pink days say "booked". All the others are free.</p>
+</div>
+<div class="box" id="day">
+<h2>How the day goes</h2>
+<ol><li>The lorry comes at 7 in the morning.</li><li>Colin puts everything up and signs the check sheet.</li><li>You open when you like, but we stop at 9 at night.</li><li>We pack up and sweep the ground.</li></ol>
+</div>
+<div class="box" id="ask">
+<h2>Things people ask</h2>
+<div class="q">What if it rains?</div><div class="a">The stalls carry on. The helter skelter stops when the mats get wet. If you call it off the day before, you only lose the deposit.</div>
+<div class="q">Are you insured?</div><div class="a">Yes, for five million pounds. Ask and Colin will send you the paper.</div>
+<div class="q">Can the lorry go on grass?</div><div class="a">Yes if it is firm. The lorry weighs 7 tons and needs a gate 3 metres wide.</div>
+<div class="q">Do you bring prizes?</div><div class="a">Coconuts yes, other prizes no. We can tell you where we buy ours.</div>
+</div>
+<div class="box" id="enquiry">
+<h2>Ask us</h2>
+<form id="enq" novalidate>
+<table class="form">
+<tr><td>Your name</td><td><input type="text" name="name" autocomplete="name"></td></tr>
+<tr><td>Email</td><td><input type="email" name="email" autocomplete="email"></td></tr>
+<tr><td>Date of your event</td><td><input type="date" name="date"></td></tr>
+<tr><td>What for</td><td><select name="item"><option>Helter skelter</option><option>Swing boats</option><option>Teacup roundabout</option><option>Coconut shy</option><option>Hook a duck</option><option>Test your strength</option><option>Tin can alley</option><option>Punch and Judy booth</option></select></td></tr>
+<tr><td>Message</td><td><textarea name="message" rows="4" cols="30"></textarea></td></tr>
+</table>
+<p>We need your name and email. The rest is up to you.</p>
+<button type="submit">Send to Colin</button>
+</form>
+<p class="answer" id="e-answer" role="alert"></p>
+</div>
+<div class="box" id="find">
+<h2>Where to find us</h2>
+<p>The Old Tram Shed, Wetherby Lane, Thornley Moor. The yard is open Tuesday to Friday, 9 to 4.</p>
+<p>Phone <a href="tel:01632960471">01632 960 417</a> or write to <a href="mailto:colin@hobdaysfairground.example">colin@hobdaysfairground.example</a></p>
+</div>
+<footer>Hobday's Fairground Hire, since 1961. Page made by our Janet.</footer>
+<script src="app.js"></script>
+</body>
+</html>

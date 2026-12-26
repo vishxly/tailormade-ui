@@ -44,15 +44,24 @@ Repeat up to four times:
 A tester who has seen neither code nor talk writes ten tasks from the brief alone, before opening the page: the main job, the deciding facts, a mistake and its repair, empty and wrong input, keyboard only, the
 phone, an 80-letter word, honesty. Then does them with a real mouse and keyboard. Repair every failure. Last, `app-check.mjs` with `--site` for a website.
 
-## Three drafts, one chosen: the small studio
+## Three drafts beside a plain page: never worse than without this skill
 
-For any page whose look matters, new or improved, when the whole studio would be too much. It guards against the weak day: the same model with the same brief was judged 6.7 once and 7.8 once, and cannot tell which of the two it is having.
+For any page whose look matters, new or improved, and for every model. The same model with the same brief was judged 6.7 once and 7.8 once and cannot tell which of the two it is having; and advice can cost more than it brings. So a plain page, made without this skill, takes part to the end,
+and ours goes on only where fresh eyes prefer it. About a dozen helpers; say so once.
 
-1. **Three drafts of only what one sees first,** on a computer and on a phone: the opening of a website, the main screen of a tool with its real rows. In `drafts/a`, `drafts/b`, `drafts/c`, each an `index.html`, each by a fresh helper who gets the user's words, the page as it is if there is one,
-   and nothing about the others. No finish below the first screen, no script beyond what shows. Without helpers make them one after the other: three ideas, not three shades of one.
-2. `node <skill>/scripts/studio.mjs shoot drafts/round drafts/a drafts/b drafts/c --reviewers 2 --first`
-3. **Two fresh reviewers,** each with their own folder and the user's words: "Which one would you have built, for these people? What is its best thing, which must survive, and its worst, which must go?" Then `reveal`. If they disagree, a third decides.
-4. **Build that one through.** The best thing stays as large and as strong as it was in the draft. Take nothing from the others, except one thing that both reviewers named. Everything below keeps the level of the first screen. Then section 4 of `SKILL.md`, and delete `drafts`.
+1. **The plain page.** A fresh helper makes the whole page from the user's words (and the page as it is, if there is one), into `drafts/plain`. It gets nothing from this folder and does not know that there are others.
+2. **At the same time, two drafts of only what one sees first,** on a computer and on a phone: the opening of a website, the main screen of a tool with its real entries. `drafts/b` and `drafts/c`, each by a fresh helper who gets the user's words, about ten minutes, the tools (`render.md`, `photos.mjs`) and one question:
+   - **b:** What would a stranger tell a friend about this page tomorrow?
+   - **c:** What can only this customer show or say, and how does it look when it is real?
+
+   A page that exists keeps its signature colour at the top, its menu in sight without scrolling, the labels where they stand: give the helpers the paragraph "In its place means" from `refine.md`.
+3. **The choice.** `node <skill>/scripts/studio.mjs shoot drafts/round drafts/plain drafts/b drafts/c --reviewers 3 --first`. Three fresh reviewers, each with their own folder and the user's words: "Which one would you have built, for these people? What is its best thing, which must survive, and its worst, which must go?" Then `reveal`.
+4. **Plain has won?** It is built already: go to 6. **Otherwise build the chosen draft through.** Its best thing stays as large and as strong as it was. Every further picture is as good as the first one, or there is none. Everything below keeps the level of the first screen.
+5. **The whole pages against each other:** `shoot drafts/final drafts/plain drafts/ours --reviewers 3`, "Which one serves this client better, on the computer and on the phone together? The best thing of each, and its two or three worst, with the place." Ours goes on with at least two of three votes. Otherwise the plain one does.
+6. **The finishing pass** on the winner (`SKILL.md`, section 1), with the reviewers' words: its best thing stays untouched, its worst things are repaired first, above all what is hidden or hard on the phone. `keep` it first, then two fresh reviewers compare. If one prefers the older state and none the newer, go back to it, and repair only what nobody can see.
+7. Say in the report which one won, with the votes. Delete `drafts`.
+
+Without helpers make the plain page first, then a second one from question c, and choose from the pictures alone, on another day if you can. That is weaker: say so.
 
 ## Repair rounds, for a page that already stands
 

@@ -325,6 +325,23 @@ const cases = [
     'LOOK',
   ],
   [
+    'pale words on a picture',
+    js('<div style="flex:none;padding:20px;background:linear-gradient(90deg,#fff,#cfd8dc)"><p style="margin:0;color:#8a979d;font-size:16px">Open from eight to four, closed on Sundays</p></div>'),
+    'contrast-on-picture',
+  ],
+  [
+    'pale words inside a drawing',
+    '<!doctype html><html lang="en" style="color-scheme:light dark"><title>Office</title><meta name="viewport" content="width=device-width"><body style="margin:0"><main><h1>Harbour office</h1><svg width="320" height="120" role="img" aria-label="The harbour"><rect width="320" height="120" fill="#e8b96a"/><text x="20" y="60" font-size="17" fill="#fff4dc">The old dairy</text></svg></main></body></html>',
+    'contrast-on-picture',
+    'FAIL',
+    '--site',
+  ],
+  [
+    'dark words on a picture',
+    '<!doctype html><html lang="en" style="color-scheme:light dark"><title>Office</title><meta name="viewport" content="width=device-width"><body style="margin:0"><main style="padding:20px;background:linear-gradient(90deg,#fff,#cfd8dc)"><h1 style="color:#10181c">Harbour office</h1><p style="margin:0;color:#10181c;font-size:16px">Open from eight to four, closed on Sundays</p></main></body></html>',
+    '!contrast-on-picture',
+  ],
+  [
     'a form with a field called children',
     js(ask.replace('<textarea', '<input name="children" aria-label="Children" class="a-input" style="font-size:16px"><textarea'), 'ask.onsubmit = e => { e.preventDefault(); out.textContent = m.value ? "Thank you, we will write back" : "Please write a message"; if (!m.value) m.focus(); }'),
     'no fail',
@@ -578,6 +595,8 @@ const check = ([name, html, want, level = 'FAIL', states = 'none', words = /./],
       done([
         want === 'no fail'
           ? !found.some(f => f.level === 'FAIL')
+          : want?.startsWith('!')
+            ? !found.some(f => f.rule === want.slice(1)) // this one must not come
           : want
             ? found.some(f => f.rule === want && f.level === level && words.test(f.text))
             : !found.length,

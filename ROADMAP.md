@@ -1,6 +1,6 @@
 # What is still missing
 
-State: version 0.14.0, 25 December 2026. Goal: 9 out of 10 or more in every judged point, honestly measured. Best so far: 8.6 overall, 9.1 for looks (`evals/results.md`, round fourteen). The first point of each list matters most.
+State: version 0.15.0, 26 December 2026. Goal: 9 out of 10 or more in every judged point, honestly measured. Best so far: 8.6 overall on four new jobs, 9.1 for looks on two (`evals/results.md`, rounds fourteen and fifteen). The first point of each list matters most.
 
 ## The rule above all others: never worse than without the skill
 
@@ -11,7 +11,7 @@ However good a model gets on its own, with the skill it has to be better, and ne
 3. **Faults can only become fewer.** The check runs before and after: nothing new may appear.
 4. **We measure how often it wins, not only the average.** Target: at least 9 of 10 pages better than the same model alone, none clearly worse, over 20 or more pages, for a smaller and for the largest model.
 
-Today: with three drafts better on 2 of 2 pages, with six of six judges. In the quick way, the largest model was worse with us. The quick way for it must therefore stay "design alone, finish with us".
+**Built in on 26 December** (`references/studio.md`). First result: four new jobs, eight of eight comparisons with the same model alone at least as good, by 0.03 to 1.3 points. Twice the plain page itself went on. Still to do: 16 more pages, a smaller model, and a lead that is clear every time instead of a tie.
 
 What nobody can promise is a 10: reviewers hardly ever give one, and two reviewers differ by a few tenths on the same page. The winning rate is the honest measure.
 
@@ -21,20 +21,20 @@ The owner's aim: a model that makes an 8 alone should make a 9.8 with the skill.
 
 | Step | Overall | What it needs |
 |---|---|---|
-| 1 | 8.6, every time | The result with three drafts holds on new pages, and the rule above is built in |
+| 1 | 8.6, every time | **Reached on four new jobs:** 8.7, 8.7, 8.5, 8.5. Repeat on more |
 | 2 | 9.0 | Repair what the judges still marked down at 8.6: the page moves too far from the old one, the menu ends up under a tall picture, smaller pictures are weak (signal levers that look like pens), long names are squeezed in rows |
 | 3 | 9.3 | Every picture on the page as good as the first one. Every section gets drafts and a choice, not only the opening. Three rounds of repairs with new reviewers |
 | 4 | 9.5 and more | People as judges, a designer's eye for the last pass, real photographs and facts from the owner. Unknown whether AI judges give such marks at all: first show them pages that professionals admire, and see what those get |
 
-Step 4 comes with a question to settle early: **where is the top of the scale?** If famous, admired pages get 9.0 from our judges, then 9.0 is the ceiling of this measure, and 9.8 has to be measured in another way: how often people prefer ours.
+**The top of the scale is about 9,** measured on 26 December: Stripe 9.0, Apple's AirPods Pro 8.6, Linear 8.5, our honey page 9.0 beside them (`evals/results.md`). So above 9 the marks stop telling pages apart. From there on we measure how often fresh reviewers, and one day people, prefer ours.
 
 Two things can reach the full mark now, because they are counted and not judged: hidden faults repaired (56 of 56 once) and failures of the check (0).
 
 ## To prove
 
-1. **Three drafts and a blind choice** rest on two pages, one build each, not tested against the hidden lists. Repeat on two or three new pages, two builds each, with testers. If it holds, it becomes the first advice for the largest models.
+1. **The rule above** holds on four jobs. Repeat on more, and with a smaller model. Why did two of four drafts win as a first screen and lose as a finished page? Perhaps the plain page's maker thinks of the whole from the start: let the drafts' maker build the whole page too.
 2. **Smaller models** gain a full point when they improve a page. Not tested: a page from nothing, a large app, a still smaller model.
-3. **The finishing pass** found 37 faults on four pages of our own tests. Try it on finished pages of other makers.
+3. **The finishing pass** with a reviewer in front of it brought 0.45 points on four pages, first with all twelve judges. Try it on finished pages of other makers, and see whether a second one brings anything.
 4. **People as judges.** So far all judges and testers are AI agents. Three to five people who use such pages would tell more.
 5. **The project memory** brought 9 against 8.5 with one builder each. Its real case is untested: several sessions, with corrections by the owner, in a React or Tailwind project.
 6. **Other browsers and devices:** Safari, Firefox, a real iPhone and Android phone, a screen reader.
@@ -42,8 +42,8 @@ Two things can reach the full mark now, because they are counted and not judged:
 
 ## To build or repair
 
-1. **Drafts keep too little of the old page:** 7.7 for "still the same page", 8.9 without a skill. The menu went down below a tall picture. Say in `references/studio.md` what an improved page must keep, then test it.
-2. **`scripts/studio.mjs` must refuse blank pictures.** After an interrupted run reviewers got empty pictures, and only one noticed enough to vote.
+1. **Improved pages still move furthest from the old look** when a draft wins: swatches in a dosing sheet that push the names aside. Reviewers of the first screen should be asked what people who know the page would miss.
+2. **Forms:** a result still stands beside a missing name on the honey page after two passes. The check should fill a form half and look for a price or a thank-you.
 3. **The check** reports its longest invented word in fixed labels and buttons as a fault; several builders lost time on it. It should count only where people's own words can stand. It also cannot open an address with a part after `#`.
 4. **Table:** edit in the cells, hide columns, find "Zoé" when somebody types "zoe", find two words from two columns.
 5. **Gantt and calendar:** refuse a move that breaks a rule, count in hours, one row for each person in the week.

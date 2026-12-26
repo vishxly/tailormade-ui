@@ -77,7 +77,13 @@ try {
     save = (file, clip) =>
       b
         .send('Page.captureScreenshot', { format: 'png', ...(clip ? { captureBeyondViewport: true, clip: { ...clip, scale: 1 } } : {}) })
-        .then(r => fs.writeFileSync(file, Buffer.from(r.data, 'base64'))),
+        .then(r => {
+          const png = Buffer.from(r.data, 'base64');
+          // One colour from edge to edge packs to almost nothing. Nobody can choose between pictures that show nothing
+          const { width, height } = clip || (/phone/.test(file) ? { width: 390, height: 844 } : { width: 1440, height: 900 });
+          if (!/page-[2-9]|page-\d\d|^3-phone/.test(path.basename(file)) && png.length < width * height * 0.006) throw new Error(`${path.basename(file)} is blank: does the page load?`);
+          fs.writeFileSync(file, png);
+        }),
     go = async url => {
       const loaded = new Promise(r => b.on('Page.loadEventFired', r));
       await b.send('Page.navigate', { url: 'about:blank' });

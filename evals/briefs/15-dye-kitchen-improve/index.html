@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dye kitchen - dosing sheet</title>
+<link rel="stylesheet" href="shared.css">
+<style>
+  #msg { height: 18px; padding: 3px 8px; background: #fff; border: 2px inset #ccc; font-weight: bold; }
+  .cols { display: flex; gap: 10px; }
+  .left { width: 56%; }
+  .right { width: 44%; }
+  .bar { padding: 5px; background: #d8d2b4; border: 2px outset #eee; margin: 5px 0; }
+  button { font: 12px Verdana, sans-serif; min-height: 24px; min-width: 24px; }
+  input { font: 12px Verdana, sans-serif; padding: 3px; }
+  th button { background: none; border: 0; padding: 0; font-weight: bold; text-decoration: underline; cursor: pointer; }
+  #jars tr { cursor: pointer; }
+  #jars tr:hover { background: #ffff99; }
+  .num { text-align: right; }
+  .pct { width: 48px; text-align: right; }
+  .short { background: #ee9090; }
+  #log { margin: 0; padding: 4px 4px 4px 24px; background: #fffdf2; border: 2px inset #ccc; }
+  #log li { padding: 2px 0; }
+  dialog { background: #e6e1cc; border: 3px outset #ddd; width: 300px; }
+  dialog p { margin: 8px 0; }
+  #err { color: #a00000; }
+</style>
+</head>
+<body>
+<h1>Dye kitchen - dosing sheet</h1>
+<div id="msg"></div>
+<div class="cols">
+  <div class="left">
+    <h2>Jars</h2>
+    <form class="bar"><label>Find <input id="find" name="find" autocomplete="off"></label> name or shelf. Click a jar to put it in the bath.</form>
+    <table>
+      <thead><tr>
+        <th aria-sort="ascending"><button type="button" data-key="no">No.</button></th>
+        <th><button type="button" data-key="name">Dyestuff</button></th>
+        <th><button type="button" data-key="shelf">Shelf</button></th>
+        <th><button type="button" data-key="g">In jar</button></th>
+        <th>Fill up</th>
+      </tr></thead>
+      <tbody id="jars"></tbody>
+    </table>
+  </div>
+  <div class="right">
+    <h2>Bath <span id="bathno"></span></h2>
+    <div class="bar"><label>Dry wool <input id="wool" size="7" value="1000" autocomplete="off"> g</label></div>
+    <table>
+      <thead><tr><th>Dyestuff</th><th>Per cent</th><th>Weigh</th><th>Out</th></tr></thead>
+      <tbody id="bath"></tbody>
+      <tfoot><tr><th>Total</th><th class="num" id="sumpct"></th><th class="num" id="sumg"></th><th></th></tr></tfoot>
+    </table>
+    <div class="bar">
+      <button type="button" id="weigh">Weigh out</button>
+      <button type="button" id="undo">Undo last</button>
+      <button type="button" id="empty">Empty bath</button>
+      <br>Keys: W weigh out, U undo last, / find
+    </div>
+    <p><a href="rules.html">Kitchen rules</a></p>
+  </div>
+</div>
+<h2>Log</h2>
+<ul id="log"></ul>
+
+<dialog id="dlg" aria-labelledby="dlgname">
+  <form method="dialog" id="fill">
+    <h2 id="dlgname"></h2>
+    <p><label>Put in (g) <input id="amount" size="8" autocomplete="off"></label></p>
+    <p><label>Lot <input id="lot" size="20" autocomplete="off"></label></p>
+    <p>If the amount in the jar is not known, empty the jar first.</p>
+    <p id="err" role="alert"></p>
+    <button>Fill up</button> <button type="button" id="cancel">Cancel</button>
+  </form>
+</dialog>
+<script src="app.js"></script>
+</body>
+</html>

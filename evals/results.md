@@ -8,7 +8,7 @@
 - ui-ux-pro-max and frontend-design were not in round two. Other skills were not tested at all.
 - Several website rules were added after round two from the judges' notes, and have not been tested since.
 
-**In short, 25 December 2026.** A smaller model makes clearly better pages with this skill (round fourteen). The largest model designs as well or better without our advice; three drafts with a blind choice and our render tool put it ahead of itself, and our check finds the faults it overlooked.
+**In short, 26 December 2026.** With a plain page taking part to the end, the result was never worse than the same model alone: eight of eight comparisons, 8.6 on average against 8.3 and 7.8 (round fifteen). **The day before:** A smaller model makes clearly better pages with this skill (round fourteen). The largest model designs as well or better without our advice; three drafts with a blind choice and our render tool put it ahead of itself, and our check finds the faults it overlooked.
 
 ## How it was done
 
@@ -250,6 +250,58 @@ by a large model (Claude Opus 5.6) and by a smaller one (Claude Sonnet 5.6). Nob
 - **So the skill now says who should read what, and when** (`SKILL.md`, section 1).
 - In the table the scores of the large model come from two line-ups; the pages without a skill were in both and got 8.0 each time.
 - Two pages of one kind of job, improving what exists. AI judges and testers.
+
+## Round fifteen: never worse than without the skill
+
+26 December 2026. The rule from `ROADMAP.md`, built into `references/studio.md`: a plain page, made without this skill, takes part to the end; ours goes on only when fresh reviewers prefer the finished page; every later step has to win too. Four new jobs by outside agents (`briefs/15-…`): two pages from nothing,
+two to improve. Against it: the same model alone, twice (one of them is the plain page that took part), and ui-ux-pro-max. All by Claude Opus 5.6, everybody had 40 minutes for a page. Four judges and a tester for each.
+
+| Overall | **tailormade-ui** | alone, first | alone, second | ui-ux-pro-max | What went on |
+|---|---|---|---|---|---|
+| New website (honey house) | **8.7** | 8.7 | 8.4 | 7.7 | the plain page, 3 of 3 votes |
+| New work tool (tower clocks) | **8.7** | 8.6 | 7.6 | 7.4 | ours, 2 of 3 |
+| Improve a website (fairground hire) | 8.5 | 8.3 | 8.3 | **8.8** | the plain page, 3 of 3 |
+| Improve a work tool (dye kitchen) | **8.5** | 7.7 | 7.2 | 7.2 | ours, 3 of 3 |
+| **Average** | **8.6** | 8.3 | 7.8 | 7.8 | |
+| Hidden points passed of 56 | 51 | 50 | 49 | **52** | |
+
+- **The rule holds: in eight of eight comparisons ours was at least as good as the same model alone,** by 0.03 to 1.3 points. The smallest leads are ties: there the plain page itself went on, and only the finishing pass was ours.
+- **It was needed.** Our drafts won three of four first votes clearly, one by two to one, and then lost on two of four jobs as finished pages. Without the rule we would have delivered the weaker page twice.
+- **Lost to ui-ux-pro-max on the fairground page,** with all four judges: our phone menu hid five of nine links in a row that scrolls sideways. Our reviewers' words never reached the finisher.
+- **Hidden points: no advantage.** The finishing pass missed a price beside a name that was not there, silent limits of 50 and 60 letters, and messages that vanish after five seconds. All of it is now in `references/refine.md`, section 3.
+- It takes about 15 helpers instead of one. One job of each kind. AI judges and testers.
+
+**The repair, the same day.** The finishing pass now starts with a fresh reviewer who names the best thing, which stays, and the worst three to five, and its list of things to try is longer. One such pass over our four pages, judged by three new judges for each against the state before and ui-ux-pro-max:
+
+| Overall | Before | **After** | ui-ux-pro-max |
+|---|---|---|---|
+| New website | 8.4 | **8.7** | 7.9 |
+| New work tool | 8.3 | **8.7** | 7.4 |
+| Improve a website | 8.0 | **8.7** | 8.5 |
+| Improve a work tool | 8.0 | **8.4** | 7.5 |
+| **Average** | 8.2 | **8.6** | 7.8 |
+| Hidden points of 56 | 51 | **53** | 52 |
+
+First with all twelve judges, the fairground page too. Two limits: the list was made longer after we had seen what the testers found on these very pages, so the hidden points say little; and these judges saw three versions, the others four, so the two tables cannot be compared with each other.
+One of the missed points, pale words on a picture, the check can now measure itself; it found two such places on our own landing page.
+
+## Where is the top of the scale?
+
+26 December 2026. Our judges have never given a page 9.5, so we asked what they give to pages that professionals admire. Three new judges saw six pages under shuffled letters, with the request to judge each for its own purpose, not for its size or name: Stripe, Linear and Apple's AirPods Pro as they were that day,
+and three from round fifteen, the honey house.
+
+| | Overall | Looks | Clear | Phone | Craft |
+|---|---|---|---|---|---|
+| Honey house, tailormade-ui after the second finishing pass | **9.0** | 8.9 | **9.3** | **9.2** | 8.7 |
+| Stripe | **9.0** | **9.3** | 8.4 | 8.8 | **9.1** |
+| Apple, AirPods Pro | 8.6 | 9.0 | 8.6 | 8.0 | 8.4 |
+| Linear | 8.5 | 8.6 | 7.9 | 8.2 | 9.0 |
+| Honey house, the same model alone | 8.4 | 8.4 | 8.7 | 8.6 | 8.1 |
+| Honey house, ui-ux-pro-max | 8.4 | 8.2 | 9.1 | 8.7 | 8.0 |
+
+- **About 9 is the practical top of this scale.** A 9.5 overall would mean clearly more than Stripe gets.
+- **This does not say that our page is as good as Stripe's.** Judges saw still pictures; the famous pages live from movement and film, and in our pictures some of Apple's and Linear's media had not appeared. A page for one small business has an easier task. AI judges.
+- A page's mark depends on what stands beside it: the same honey page got 8.7 among its rivals and 9.0 here.
 
 ## Coverage: shadcn/ui, BoardUI, 21st.dev, Vibrant Design
 
