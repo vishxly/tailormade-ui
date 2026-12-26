@@ -4,7 +4,7 @@ The number is in `SKILL.md` under `metadata`. First digit: parts or commands wor
 
 ## 0.15.1, 26 December 2026
 
-- **The climb takes references** (`references/studio.md`): principles from award-winning pages, nothing copied. In the test the page rose by half a point in two rounds, to 9.3, and stood first beside three of them with four of four judges.
+- **The climb takes references** (`references/studio.md`): principles from award-winning pages, nothing copied. In the test the page rose by half a point in two rounds, to 9.3, and stood first beside three of them with four of four judges. A work tool climbed from 8.5 to 8.9; it also got new faults, so a finishing pass now always follows.
 
 ## 0.15.0, 26 December 2026
 

@@ -343,6 +343,19 @@ First with four of four judges. **Two things to know.** Juries of professionals 
 The first page of ours above 9 in every point. The marks of different line-ups cannot be compared, the distances can: 0.2 ahead of Stripe after three rounds, 0.45 after four and after six, 1.2 ahead of the same model alone. **What this is not:** one page, one try, four judges who are AI agents and saw still pictures. Stripe's page lives from movement, serves millions
 and has a far harder job. The people drawn on our page are invented; a real client would have to replace or approve them.
 
+**The same climb for a work tool.** The tower clocks tool of round fifteen, three rounds, with principles from six admired tools (among them Flighty's airport board, Things and Raycast). The rounds won 2 to 1, 2 to 1 and 3 to 0. Four new judges:
+
+| | Overall | Looks | Clear | Phone | Craft | Hidden tasks of 14 |
+|---|---|---|---|---|---|---|
+| **After three rounds** | **8.9** | **9.0** | **9.0** | **8.8** | 8.6 | 13 |
+| After two rounds | 8.8 | 8.9 | 8.9 | 8.5 | **8.8** | |
+| Before the climb | 8.5 | 8.5 | 8.8 | 8.0 | 8.3 | 13 |
+| The same model alone, first and second | 8.1, 7.7 | 7.7, 7.5 | 8.7, 7.9 | 8.6, 8.3 | 7.7, 7.8 | 13, 13 |
+| ui-ux-pro-max | 7.7 | 7.3 | 8.1 | 8.1 | 7.7 | **14** |
+
+All four judges put both climbed states before everything else, two the last one first, two the one before it: the third round brought next to nothing. The gain is smaller than for the website, and 9 is not reached. The decoration went, the urgent clocks became the list itself, the chart became busier. **And it works no better than before:** still 13 of 14 tasks,
+the tester met four new faults (a double tap on the phone lands on the next clock's button), and our own check lists 20 failures, 11 of them texts that run out of their box when a very long word is put in. A finishing pass has to follow a climb.
+
 ## Coverage: shadcn/ui, BoardUI, 21st.dev, Vibrant Design
 
 Not a judged round. On 22 December 2026 the parts these sites list were compared with ours. Missing and then built: AI chat, ten kinds of chart,

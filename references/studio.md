@@ -76,6 +76,8 @@ When a good page stands and the user wants the best there is. In our test one pa
    Then: which of these does ours lack, and how would each look here, in our own material? The builder and the reviewers get the principles. Nothing is taken over, neither text nor picture, code or layout.
 6. Again from 1, three to six rounds. The last one goes through "What reviewers mark down most" in `refine.md` instead: boldness costs a little clearness (9.3 to 8.9 in our test), and this brings it back.
 
+**Afterwards always the finishing pass** (`SKILL.md`, section 1). Bold rounds make new faults: after three of them our work tool still failed one hidden task of fourteen and had four faults it did not have before. For a tool two bold rounds are enough; the reviewers look as somebody who is called away every ten minutes, and ornament counts as a fault.
+
 What the climb adds is drawn or told by you: people, scenes, a machine. Say in the report what the client has to check or replace.
 
 ## Repair rounds, for a page that already stands
